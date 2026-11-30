@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 데일리 트렌드 | 실전 AI 사용법 · 매일 1분 AI 브리핑</title>
+  <meta name="description" content="매일 아침 1분, 직장인·일반인을 위한 실전 AI 사용법과 핵심 AI 이슈 브리핑 아카이브" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <style>
+    :root {
+      --bg-grid: #E8EFFA;
+      --navy: #0F172A;
+      --slate: #475569;
+      --cobalt: #2563EB;
+      --cobalt-dark: #1D4ED8;
+      --ice: #F1F5FF;
+      --yellow: #FACC15;
+      --yellow-soft: #FEF08A;
+      --white: #FFFFFF;
+      --border: 3px solid #0F172A;
+      --shadow: 0 7px 0 #0F172A;
+      --shadow-sm: 0 4px 0 #0F172A;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+      color: var(--navy);
+      background-color: var(--bg-grid);
+      background-image:
+        radial-gradient(ellipse 900px 460px at 50% 0%, rgba(37, 99, 235, 0.18), transparent 70%),
+        linear-gradient(to right, rgba(15, 23, 42, 0.085) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.085) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
+      letter-spacing: -0.028em;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      min-height: 100vh;
+      padding-bottom: 72px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 18px 16px 0;
+    }
+
+    /* Sticky Top Nav */
+    .topbar {
+      position: sticky;
+      top: 12px;
+      z-index: 50;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    .topbar-inner {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      border-radius: 999px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 900;
+      font-size: 16px;
+    }
+    .brand-bolt {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--cobalt);
+      color: var(--yellow);
+      border: 2px solid var(--navy);
+      font-size: 14px;
+    }
+    .nav-pills { display: flex; align-items: center; gap: 8px; }
+    .nav-pill {
+      font-size: 13px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--ice);
+      border: 2px solid transparent;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .nav-pill:hover { border-color: var(--navy); transform: translateY(-1px); }
+    .nav-pill.cta { background: var(--yellow); border: 2px solid var(--navy); }
+
+    /* Hero Brand Card */
+    .hero-card {
+      margin-top: 18px;
+      background-color: var(--cobalt-dark);
+      background-image:
+        radial-gradient(ellipse 680px 380px at 85% 10%, rgba(96, 165, 250, 0.36), transparent 68%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 36px 36px, 36px 36px;
+      color: var(--white);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      border-radius: 26px;
+      padding: 26px 24px;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--white);
+      color: var(--cobalt-dark);
+      border: 2.5px solid var(--navy);
+      box-shadow: 0 3px 0 var(--navy);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 900;
+    }
+    .live-chip {
+      font-size: 12px;
+      font-weight: 800;
+      color: #DBEAFE;
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .hero-title {
+      margin-top: 16px;
+      font-size: clamp(26px, 5vw, 38px);
+      font-weight: 900;
+      line-height: 1.22;
+    }
+    .hero-title .hl { color: var(--yellow); }
+    .hero-sub {
+      margin-top: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #DBEAFE;
+      line-height: 1.5;
+      max-width: 640px;
+    }
+    .social-row {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      color: var(--navy);
+      border: 2.5px solid var(--navy);
+      box-shadow: 0 4px 0 var(--navy);
+      border-radius: 14px;
+      padding: 9px 15px;
+      font-size: 14px;
+      font-weight: 900;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .social-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--navy); }
+    .social-btn.yellow { background: var(--yellow); }
+    .social-dot { width: 9px; height: 9px; border-radius: 50%; }
+
+    /* Section Header */
+    .section-block { margin-top: 32px; }
+    .section-head {
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title {
+      font-size: 22px;
+      font-weight: 900;
+    }
+    .section-sub {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--slate);
+      margin-top: 3px;
+    }
+    .more-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--white);
+      color: var(--navy);
+      border: 2.5px solid var(--navy);
+      box-shadow: 0 4px 0 var(--navy);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 13.5px;
+      font-weight: 900;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .more-btn:hover { background: var(--yellow); transform: translateY(-1px); }
+
+    /* 2-Column Card Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    @media (max-width: 720px) {
+      .cards-grid { grid-template-columns: 1fr; }
+      .nav-pills .hide-sm { display: none; }
+    }
+
+    /* Clickable Practical Guide Card */
+    .guide-card {
+      background: var(--white);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      border-radius: 22px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+      text-align: left;
+    }
+    .guide-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 0 var(--navy);
+    }
+
+    /* Briefing Issue Card */
+    .briefing-card {
+      background: var(--white);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      border-radius: 22px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-badge {
+      font-size: 12px;
+      font-weight: 900;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 2px solid var(--navy);
+    }
+    .card-badge.guide { background: var(--navy); color: var(--yellow); }
+    .card-badge.brief { background: var(--cobalt); color: var(--white); }
+    .card-date {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--slate);
+      font-variant-numeric: tabular-nums;
+    }
+    .card-title {
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.32;
+    }
+    .hl-mark {
+      background-image: linear-gradient(transparent 54%, var(--yellow-soft) 54%, var(--yellow-soft) 95%, transparent 95%);
+      padding: 0 3px;
+    }
+    .guide-desc {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #334155;
+      line-height: 1.55;
+    }
+    .guide-preview-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .mini-tag {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--cobalt-dark);
+      background: var(--ice);
+      border: 1.5px solid #BFDBFE;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .open-cta {
+      margin-top: auto;
+      background: var(--yellow);
+      color: var(--navy);
+      border: 2.5px solid var(--navy);
+      box-shadow: 0 3px 0 var(--navy);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .summary-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .summary-list li {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1E293B;
+      line-height: 1.52;
+      padding-left: 16px;
+      position: relative;
+    }
+    .summary-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cobalt);
+    }
+    .why-box {
+      background: var(--ice);
+      border-left: 4px solid var(--cobalt);
+      border-radius: 0 12px 12px 0;
+      padding: 10px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1E3A8A;
+      line-height: 1.45;
+    }
+    .card-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1.5px dashed #CBD5E1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .source-link {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--cobalt-dark);
+    }
+    .source-link:hover { text-decoration: underline; }
+
+    /* Contact Card */
+    .contact-card {
+      margin-top: 34px;
+      background: var(--white);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      border-radius: 22px;
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--yellow);
+      color: var(--navy);
+      border: 2.5px solid var(--navy);
+      box-shadow: 0 4px 0 var(--navy);
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 900;
+    }
+    .footer-note {
+      margin-top: 26px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--slate);
+    }
+
+    /* Modals (Detail Modal & More List Modal) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 760px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--white);
+      border: 3.5px solid var(--navy);
+      box-shadow: 0 12px 0 var(--navy);
+      border-radius: 26px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: relative;
+    }
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid #E2E8F0;
+    }
+    .modal-close {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 2.5px solid var(--navy);
+      background: var(--ice);
+      font-size: 18px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .modal-close:hover { background: var(--yellow); }
+
+    .detail-section {
+      background: var(--ice);
+      border: 2px solid #BFDBFE;
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+    .detail-section.usecase {
+      background: #FEFCE8;
+      border-color: #FDE047;
+    }
+    .detail-label {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--cobalt-dark);
+      margin-bottom: 10px;
+    }
+    .detail-section.usecase .detail-label { color: #854D0E; }
+
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .step-list li {
+      display: flex;
+      gap: 10px;
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+    .step-badge {
+      background: var(--cobalt);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 6px;
+      height: fit-content;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .prompt-box {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+    .copy-btn {
+      background: var(--yellow);
+      color: var(--navy);
+      border: none;
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 12.5px;
+      font-weight: 900;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .modal-search {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--ice);
+      border: 2px solid #BFDBFE;
+      border-radius: 14px;
+      padding: 10px 14px;
+    }
+    .modal-search input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--navy);
+      color: var(--yellow);
+      border: 2px solid var(--yellow);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 900;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand-mini">
+        <span class="brand-bolt">⚡</span>
+        <span>AI 데일리 트렌드</span>
+      </a>
+      <nav class="nav-pills">
+        <a href="#guides" class="nav-pill hide-sm">실전 사용법</a>
+        <a href="#briefings" class="nav-pill hide-sm">AI 브리핑</a>
+        <a href="#contact" class="nav-pill cta">협업 문의</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <!-- Hero Brand Card -->
+    <section class="hero-card">
+      <div class="hero-top">
+        <span class="hero-badge">⚡ AI 데일리 트렌드 · GUIDE HUB</span>
+        <span class="live-chip" id="updated-chip">매일 아침 07:30 자동 업데이트</span>
+      </div>
+      <h1 class="hero-title">
+        영상·카드뉴스에 다 못 담은<br />
+        <span class="hl">실전 AI 사용법</span> &amp; 데일리 브리핑
+      </h1>
+      <p class="hero-sub">
+        네모 박스를 누르면 단계별 사용법과 실무 활용 팁이 바로 열려요.
+      </p>
+      <div class="social-row">
+        <a class="social-btn yellow" href="https://www.youtube.com/@ai_daily_trend" target="_blank" rel="noopener">
+          <span class="social-dot" style="background:#EF4444;"></span> 유튜브 쇼츠
+        </a>
+        <a class="social-btn" href="https://www.instagram.com/ai.daily.trend/" target="_blank" rel="noopener">
+          <span class="social-dot" style="background:#EC4899;"></span> 인스타그램
+        </a>
+        <a class="social-btn" href="https://www.threads.com/@ai.daily.trend" target="_blank" rel="noopener">
+          <span class="social-dot" style="background:#0F172A;"></span> 스레드
+        </a>
+      </div>
+    </section>
+
+    <!-- Section 1: Practical Guides (Top 2 + More Modal) -->
+    <section class="section-block" id="guides">
+      <div class="section-head">
+        <div>
+          <div class="section-title-wrap">
+            <h2 class="section-title">⚡ 실전 사용법</h2>
+          </div>
+          <p class="section-sub">카드를 누르면 실제 사용법·활용 예시·복사 프롬프트를 자세히 볼 수 있어요</p>
+        </div>
+        <button class="more-btn" id="more-guides-btn" type="button">더보기 (0) →</button>
+      </div>
+      <div class="cards-grid" id="guides-grid"></div>
+    </section>
+
+    <!-- Section 2: AI Briefings (Top 2 + More Modal) -->
+    <section class="section-block" id="briefings">
+      <div class="section-head">
+        <div>
+          <div class="section-title-wrap">
+            <h2 class="section-title">📰 AI 브리핑</h2>
+          </div>
+          <p class="section-sub">오늘 꼭 알아야 할 빅테크 발표와 핵심 AI 이슈만 3줄로 정리했어요</p>
+        </div>
+        <button class="more-btn" id="more-briefings-btn" type="button">더보기 (0) →</button>
+      </div>
+      <div class="cards-grid" id="briefings-grid"></div>
+    </section>
+
+    <!-- Contact Card -->
+    <section class="contact-card" id="contact">
+      <div>
+        <div style="font-size:18px; font-weight:900;">✉️ 협업 · 제휴 · 툴 소개 문의</div>
+        <div style="font-size:14px; font-weight:600; color:#475569; margin-top:4px;">
+          브랜드 협업 및 AI 서비스 소개 문의는 메일로 편하게 보내주세요.
+        </div>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="contact-btn" id="copy-email-btn" type="button">메일 주소 복사</button>
+        <a class="social-btn" href="mailto:kangseungyeop.ai@gmail.com">메일 보내기 →</a>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      © 2026 AI 데일리 트렌드 (@ai.daily.trend) · 매일 아침 1분 AI 브리핑
+    </footer>
+  </main>
+
+  <!-- Modal 1: Practical Guide Detail Modal -->
+  <div class="modal-backdrop" id="detail-modal">
+    <div class="modal-box" id="detail-modal-box"></div>
+  </div>
+
+  <!-- Modal 2: "More" Archive Modal (All Guides or All Briefings) -->
+  <div class="modal-backdrop" id="more-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3 id="more-modal-title" style="font-size:22px; font-weight:900;"></h3>
+          <p id="more-modal-sub" style="font-size:13.5px; font-weight:600; color:#475569; margin-top:4px;"></p>
+        </div>
+        <button class="modal-close" id="close-more-modal" type="button">✕</button>
+      </div>
+      <div class="modal-search">
+        <span>🔍</span>
+        <input id="more-search-input" type="text" placeholder="키워드로 빠르게 찾기..." />
+      </div>
+      <div class="cards-grid" id="more-modal-grid"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">복사되었습니다!</div>
+
+  <script>
+    const state = {
+      guides: [],
+      briefings: [],
+      email: "kangseungyeop.ai@gmail.com",
+      moreMode: "guides",
+      moreQuery: "",
+    };
+
+    function esc(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 1800);
+    }
+
+    function copyText(text, msg = "복사되었습니다!") {
+      navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => showToast("복사에 실패했어요"));
+    }
+
+    function renderTitle(title, hl) {
+      const safe = esc(title);
+      if (hl && safe.includes(esc(hl))) {
+        return safe.replace(esc(hl), `<span class="hl-mark">${esc(hl)}</span>`);
+      }
+      return safe;
+    }
+
+    function guideCardHtml(g) {
+      const hasPrompt = Boolean(g.copy_prompt);
+      return `
+        <button class="guide-card" type="button" data-guide-id="${esc(g.id)}">
+          <div class="card-meta">
+            <span class="card-badge guide">${esc(g.category || g.badge || "실전 사용법")}</span>
+            <span class="card-date">${esc(g.date)}</span>
+          </div>
+          <h3 class="card-title">${renderTitle(g.title, g.highlight)}</h3>
+          <p class="guide-desc">${esc(g.one_liner || "")}</p>
+          <div class="guide-preview-tags">
+            <span class="mini-tag">사용법 ${(g.how_to || []).length}단계</span>
+            <span class="mini-tag">활용 팁 ${(g.use_cases || []).length}가지</span>
+            ${hasPrompt ? '<span class="mini-tag">프롬프트 포함</span>' : ""}
+          </div>
+          <div class="open-cta">
+            <span>눌러서 사용법 · 활용법 보기</span>
+            <span>→</span>
+          </div>
+        </button>
+      `;
+    }
+
+    function briefingCardHtml(b) {
+      const sumHtml = (b.summary || []).map((s) => `<li>${esc(s)}</li>`).join("");
+      const whyHtml = b.why_it_matters
+        ? `<div class="why-box">💡 왜 중요한가? ${esc(b.why_it_matters)}</div>`
+        : "";
+      return `
+        <article class="briefing-card">
+          <div class="card-meta">
+            <span class="card-badge brief">${esc(b.badge || b.category || "AI 브리핑")}</span>
+            <span class="card-date">${esc(b.date)}</span>
+          </div>
+          <h3 class="card-title">${renderTitle(b.title, b.highlight)}</h3>
+          <ul class="summary-list">${sumHtml}</ul>
+          ${whyHtml}
+          <div class="card-footer">
+            <span style="font-size:12px; font-weight:700; color:#64748B;">${esc(b.source_name || "")}</span>
+            ${b.source_url ? `<a class="source-link" href="${esc(b.source_url)}" target="_blank" rel="noopener">원문 보기 ↗</a>` : ""}
+          </div>
+        </article>
+      `;
+    }
+
+    function openGuideDetail(id) {
+      const g = state.guides.find((item) => item.id === id);
+      if (!g) return;
+      const stepsHtml = (g.how_to || [])
+        .map((s, i) => `<li><span class="step-badge">STEP ${i + 1}</span><span>${esc(s)}</span></li>`)
+        .join("");
+      const usesHtml = (g.use_cases || [])
+        .map((u) => `<li><span style="color:#CA8A04; font-weight:900;">✓</span><span>${esc(u)}</span></li>`)
+        .join("");
+      const promptHtml = g.copy_prompt
+        ? `<div class="prompt-box">
+             <span>${esc(g.copy_prompt)}</span>
+             <button class="copy-btn" id="detail-copy-prompt" type="button">프롬프트 복사</button>
+           </div>`
+        : "";
+
+      const box = document.getElementById("detail-modal-box");
+      box.innerHTML = `
+        <div class="modal-header">
+          <div>
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+              <span class="card-badge guide">${esc(g.category || "실전 사용법")}</span>
+              <span class="card-date">${esc(g.date)}</span>
+            </div>
+            <h3 style="font-size:23px; font-weight:900; line-height:1.3;">${renderTitle(g.title, g.highlight)}</h3>
+            <p style="font-size:14.5px; font-weight:600; color:#475569; margin-top:8px;">${esc(g.one_liner || "")}</p>
+          </div>
+          <button class="modal-close" id="close-detail-modal" type="button">✕</button>
+        </div>
+
+        <div class="detail-section">
+          <div class="detail-label">⚡ 어떻게 사용하나요? (따라 하기)</div>
+          <ol class="step-list">${stepsHtml}</ol>
+        </div>
+
+        ${usesHtml ? `
+          <div class="detail-section usecase">
+            <div class="detail-label">💡 이렇게 활용해 보세요!</div>
+            <ul class="step-list">${usesHtml}</ul>
+          </div>` : ""}
+
+        ${promptHtml}
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding-top:6px;">
+          <span style="font-size:13px; font-weight:700; color:#64748B;">출처 · ${esc(g.source_name || "")}</span>
+          ${g.source_url ? `<a class="social-btn yellow" href="${esc(g.source_url)}" target="_blank" rel="noopener">공식 사이트 바로가기 ↗</a>` : ""}
+        </div>
+      `;
+
+      document.getElementById("detail-modal").classList.add("open");
+      document.getElementById("close-detail-modal").addEventListener("click", () => {
+        document.getElementById("detail-modal").classList.remove("open");
+      });
+      const cpBtn = document.getElementById("detail-copy-prompt");
+      if (cpBtn) {
+        cpBtn.addEventListener("click", () => copyText(g.copy_prompt, "프롬프트를 복사했어요!"));
+      }
+    }
+
+    function bindGuideClicks(container) {
+      container.querySelectorAll("[data-guide-id]").forEach((el) => {
+        el.addEventListener("click", () => openGuideDetail(el.dataset.guideId));
+      });
+    }
+
+    function renderMainSections() {
+      const guidesGrid = document.getElementById("guides-grid");
+      guidesGrid.innerHTML = state.guides.slice(0, 2).map(guideCardHtml).join("");
+      bindGuideClicks(guidesGrid);
+      document.getElementById("more-guides-btn").textContent = `더보기 (${state.guides.length}) →`;
+
+      const briefGrid = document.getElementById("briefings-grid");
+      briefGrid.innerHTML = state.briefings.slice(0, 2).map(briefingCardHtml).join("");
+      document.getElementById("more-briefings-btn").textContent = `더보기 (${state.briefings.length}) →`;
+    }
+
+    function renderMoreModalGrid() {
+      const grid = document.getElementById("more-modal-grid");
+      const q = state.moreQuery.trim().toLowerCase();
+      if (state.moreMode === "guides") {
+        const list = state.guides.filter((g) => {
+          if (!q) return true;
+          return [g.title, g.category, g.one_liner, ...(g.how_to || []), ...(g.use_cases || [])]
+            .join(" ").toLowerCase().includes(q);
+        });
+        grid.innerHTML = list.length
+          ? list.map(guideCardHtml).join("")
+          : `<div style="grid-column:1/-1; text-align:center; padding:28px; font-weight:800; color:#64748B;">검색 결과가 없어요.</div>`;
+        bindGuideClicks(grid);
+      } else {
+        const list = state.briefings.filter((b) => {
+          if (!q) return true;
+          return [b.title, b.category, b.why_it_matters, ...(b.summary || [])]
+            .join(" ").toLowerCase().includes(q);
+        });
+        grid.innerHTML = list.length
+          ? list.map(briefingCardHtml).join("")
+          : `<div style="grid-column:1/-1; text-align:center; padding:28px; font-weight:800; color:#64748B;">검색 결과가 없어요.</div>`;
+      }
+    }
+
+    function openMoreModal(mode) {
+      state.moreMode = mode;
+      state.moreQuery = "";
+      document.getElementById("more-search-input").value = "";
+      if (mode === "guides") {
+        document.getElementById("more-modal-title").textContent = `⚡ 실전 사용법 전체 보기 (${state.guides.length})`;
+        document.getElementById("more-modal-sub").textContent = "원하는 카드를 누르면 단계별 사용법과 활용 예시가 열립니다.";
+      } else {
+        document.getElementById("more-modal-title").textContent = `📰 AI 브리핑 전체 보기 (${state.briefings.length})`;
+        document.getElementById("more-modal-sub").textContent = "매일 아침 정리한 핵심 AI 이슈 아카이브입니다.";
+      }
+      renderMoreModalGrid();
+      document.getElementById("more-modal").classList.add("open");
+    }
+
+    async function init() {
+      try {
+        const res = await fetch("./data/posts.json");
+        const data = await res.json();
+        state.guides = data.guides || [];
+        state.briefings = data.briefings || [];
+        if (data.brand && data.brand.email) state.email = data.brand.email;
+        const latestDate = (state.briefings[0] && state.briefings[0].date) || (state.guides[0] && state.guides[0].date);
+        if (latestDate) {
+          document.getElementById("updated-chip").textContent = `최근 업데이트 · ${latestDate}`;
+        }
+      } catch (e) {
+        console.error("Failed to load posts.json", e);
+      }
+      renderMainSections();
+    }
+
+    document.getElementById("more-guides-btn").addEventListener("click", () => openMoreModal("guides"));
+    document.getElementById("more-briefings-btn").addEventListener("click", () => openMoreModal("briefings"));
+    document.getElementById("close-more-modal").addEventListener("click", () => {
+      document.getElementById("more-modal").classList.remove("open");
+    });
+    document.getElementById("more-search-input").addEventListener("input", (e) => {
+      state.moreQuery = e.target.value;
+      renderMoreModalGrid();
+    });
+
+    // Close modals when clicking backdrop or pressing Escape
+    ["detail-modal", "more-modal"].forEach((id) => {
+      const el = document.getElementById(id);
+      el.addEventListener("click", (e) => {
+        if (e.target === el) el.classList.remove("open");
+      });
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        const dm = document.getElementById("detail-modal");
+        if (dm.classList.contains("open")) {
+          dm.classList.remove("open");
+        } else {
+          document.getElementById("more-modal").classList.remove("open");
+        }
+      }
+    });
+
+    document.getElementById("copy-email-btn").addEventListener("click", () => {
+      copyText(state.email, "메일 주소를 복사했어요!");
+    });
+
+    init();
+  </script>
+</body>
+</html>
