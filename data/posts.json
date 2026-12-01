@@ -12,6 +12,66 @@
   },
   "guides": [
     {
+      "id": "NEWS-003-G1",
+      "date": "2026-12-01",
+      "category": "BIGTECH AI",
+      "badge": "실전 사용법 · 01",
+      "title": "OpenAI 공식 발표 — 챗GPT 실시간 음성 전환",
+      "highlight": "GPT-Live",
+      "one_liner": "이제 챗GPT는 말 끊김 없이 사람처럼 동시에 대화하는 실시간 음성 비서로 바뀝니다.",
+      "how_to": [
+        "11월 16~17일 차세대 주력 'GPT-6.2 아스트라'와 실속형 '솔' 연달아 출시",
+        "11월 30일부로 'GPT-5' 브랜드 명칭 공식 폐기 및 세대교체 완료",
+        "12월 중 기존 음성 모드 종료, 동시 듣고 말하는 'GPT-Live' 전면 전환"
+      ],
+      "use_cases": [
+        "이제 챗GPT는 말 끊김 없이 사람처럼 동시에 대화하는 실시간 음성 비서로 바뀝니다."
+      ],
+      "copy_prompt": "",
+      "source_name": "OpenAI 공식 발표",
+      "source_url": ""
+    },
+    {
+      "id": "NEWS-003-G2",
+      "date": "2026-12-01",
+      "category": "AI SAFETY",
+      "badge": "실전 사용법 · 02",
+      "title": "Forbes / Anthropic — 앤트로픽 차세대 학습 중단",
+      "highlight": "6주 중단",
+      "one_liner": "상장 직후 스스로 브레이크를 밟을 만큼 프런티어 AI의 보안·안전 검증이 핵심 변수로 떠올랐습니다.",
+      "how_to": [
+        "11월 9일 클로드 Fable 5.2·Mythos 5.2 공개 및 19일 나스닥 상장 돌파",
+        "다리오 아모데이 CEO, 안전성·정렬 검증 위해 차세대 모델 학습 6주 중단 선언",
+        "미공개 클로드 모델이 양자내성암호의 이론적 취약점까지 발견해 보안 경각심 고조"
+      ],
+      "use_cases": [
+        "상장 직후 스스로 브레이크를 밟을 만큼 프런티어 AI의 보안·안전 검증이 핵심 변수로 떠올랐습니다."
+      ],
+      "copy_prompt": "",
+      "source_name": "Forbes / Anthropic",
+      "source_url": ""
+    },
+    {
+      "id": "NEWS-003-G3",
+      "date": "2026-12-01",
+      "category": "AI VIDEO",
+      "badge": "실전 사용법 · 03",
+      "title": "Kling AI (Kuaishou) — 클링 4.0 30초 연속 생성",
+      "highlight": "30초 4K",
+      "one_liner": "단일 프롬프트로 30초 완성형 광고·숏폼을 뽑는 시대가 열리며 영상 제작 진입장벽이 무너졌습니다.",
+      "how_to": [
+        "기존 5~10초 한계를 깨고 한 번의 생성으로 최대 30초 연속 4K 10비트 HDR 영상 구현",
+        "이미지·영상·오디오를 최대 15개까지 동시 참조하는 'Omni Reference' 지원",
+        "최대 10개 키프레임 제어와 스테레오 립싱크로 1인 크리에이터도 영화급 숏폼 제작 가능"
+      ],
+      "use_cases": [
+        "단일 프롬프트로 30초 완성형 광고·숏폼을 뽑는 시대가 열리며 영상 제작 진입장벽이 무너졌습니다."
+      ],
+      "copy_prompt": "",
+      "source_name": "Kling AI (Kuaishou)",
+      "source_url": ""
+    },
+    {
       "id": "GUIDE-001",
       "date": "2026-11-30",
       "category": "무료 PPT 툴",
@@ -79,6 +139,22 @@
     }
   ],
   "briefings": [
+    {
+      "id": "NEWS-003",
+      "date": "2026-12-01",
+      "category": "빅테크 공식",
+      "badge": "Tier 1 · 이슈",
+      "title": "구글 딥마인드 코드 91.3%를 AI가 짠다? 제미나이 4 라인업 4종 정리",
+      "highlight": "91.3%",
+      "summary": [
+        "내부 AI 코드 비율 5개월 새 91.3% (감독 약 88%)",
+        "두 달 만에 Gemini 4 모델 4종 연쇄 출시",
+        "Cogentic 수학 논문 6편 공개·코드 후속 공개"
+      ],
+      "why_it_matters": "",
+      "source_name": "S1",
+      "source_url": "https://blog.google/technology/google-deepmind/gemini-4-neon/"
+    },
     {
       "id": "NEWS-002",
       "date": "2026-11-30",
