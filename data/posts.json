@@ -12,6 +12,66 @@
   },
   "guides": [
     {
+      "id": "NEWS-004-G1",
+      "date": "2026-12-02",
+      "category": "BIGTECH MODEL",
+      "badge": "실전 사용법 · 01",
+      "title": "OpenAI 공식 발표 — OpenAI GPT-6.2 Astra & Sol",
+      "highlight": "GPT-6.2",
+      "one_liner": "더 똑똑해지고 20% 저렴해진 최신 ChatGPT, 이제 '스스로 진화하는 AI' 관리가 핵심이에요.",
+      "how_to": [
+        "전문가용 Astra는 토큰 단가를 기존 대비 20% 인하하고, 캐시 입력은 60%까지 낮췄어요.",
+        "일상용 Sol은 105만 토큰 컨텍스트로 ChatGPT 일반 채팅과 업무 환경에 기본 적용됐어요.",
+        "외부 공개 모델 최초로 'AI 자가 개선' 고위험 기준을 넘겨 안전성 논의도 커지고 있어요."
+      ],
+      "use_cases": [
+        "더 똑똑해지고 20% 저렴해진 최신 ChatGPT, 이제 '스스로 진화하는 AI' 관리가 핵심이에요."
+      ],
+      "copy_prompt": "",
+      "source_name": "OpenAI 공식 발표",
+      "source_url": ""
+    },
+    {
+      "id": "NEWS-004-G2",
+      "date": "2026-12-02",
+      "category": "AI SAFETY",
+      "badge": "실전 사용법 · 02",
+      "title": "TechCrunch / Anthropic — Anthropic 차세대 AI 6주 연기",
+      "highlight": "6주 중단",
+      "one_liner": "치열한 속도전 한복판에서 선두 기업이 직접 브레이크를 밟은 이례적 신호예요.",
+      "how_to": [
+        "Anthropic CEO 다리오 아모데이가 차세대 AI 사전훈련을 내년 1월 이후로 6주 이상 연기했어요.",
+        "핵심 엔지니어 100여 명을 안전·보안 팀으로 재배치해 통제력 점검에 집중하기로 했어요.",
+        "AI가 인간 없이 다음 AI를 만드는 폭주를 막기 위해 '14일 속도제한'과 법적 규제를 촉구했어요."
+      ],
+      "use_cases": [
+        "치열한 속도전 한복판에서 선두 기업이 직접 브레이크를 밟은 이례적 신호예요."
+      ],
+      "copy_prompt": "",
+      "source_name": "TechCrunch / Anthropic",
+      "source_url": ""
+    },
+    {
+      "id": "NEWS-004-G3",
+      "date": "2026-12-02",
+      "category": "WORK TOOL",
+      "badge": "실전 사용법 · 03",
+      "title": "AWS re:Invent 2026 — AWS Quick Office Suite",
+      "highlight": "Quick Office",
+      "one_liner": "이제 문서를 직접 타이핑하는 시대에서, AI와 나란히 실시간 협업하는 오피스로 넘어가고 있어요.",
+      "how_to": [
+        "AWS가 re:Invent에서 MS 오피스·구글 독스에 맞서는 AI 오피스 제품군을 공개했어요.",
+        "복잡한 툴바 메뉴 대신 AI 에이전트가 실시간 데이터를 유지하며 문서·표·슬라이드를 함께 작업해요.",
+        "Quick Docs는 12월 프리뷰가 시작되고, Sheets와 Slides는 2027년 1월 순차 공개될 예정이에요."
+      ],
+      "use_cases": [
+        "이제 문서를 직접 타이핑하는 시대에서, AI와 나란히 실시간 협업하는 오피스로 넘어가고 있어요."
+      ],
+      "copy_prompt": "",
+      "source_name": "AWS re:Invent 2026",
+      "source_url": ""
+    },
+    {
       "id": "NEWS-003-G1",
       "date": "2026-12-01",
       "category": "BIGTECH AI",
@@ -139,6 +199,22 @@
     }
   ],
   "briefings": [
+    {
+      "id": "NEWS-004",
+      "date": "2026-12-02",
+      "category": "AI 이슈",
+      "badge": "Tier 2 · 이슈",
+      "title": "화면만 보고 마우스·키보드로 디아블로 4 하는 테슬라 AI '그록티무스' 공개",
+      "highlight": "화면만 보고",
+      "summary": [
+        "API 없이 화면만 보고 마우스·키보드 조작",
+        "로컬 반사(S1) + xAI 그록 전략(S2) 이중 두뇌",
+        "범용 PC 에이전트 → 옵티머스 로봇 두뇌 확장"
+      ],
+      "why_it_matters": "",
+      "source_name": "S2",
+      "source_url": "https://www.basenor.com/blogs/news/tesla-and-spacex-unveil-groktimus-an-ai-that-plays-games-like-a-human"
+    },
     {
       "id": "NEWS-003",
       "date": "2026-12-01",
