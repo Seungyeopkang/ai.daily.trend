@@ -2,7 +2,7 @@
   "brand": {
     "name": "AI 데일리 트렌드",
     "handle": "@ai.daily.trend",
-    "tagline": "매일 아침 1분, 직장인·일반인을 위한 핵심 AI 뉴스와 실전 사용법 가이드",
+    "tagline": "매일 아침 1분, 직장인·일반인을 위한 핵심 AI 브리핑과 실전 사용법·스킬 허브",
     "email": "kangseungyeop.ai@gmail.com",
     "links": {
       "youtube": "https://www.youtube.com/@ai_daily_trend",
@@ -12,130 +12,33 @@
   },
   "guides": [
     {
-      "id": "NEWS-004-G1",
-      "date": "2026-12-02",
-      "category": "BIGTECH MODEL",
-      "badge": "실전 사용법 · 01",
-      "title": "OpenAI 공식 발표 — OpenAI GPT-6.2 Astra & Sol",
-      "highlight": "GPT-6.2",
-      "one_liner": "더 똑똑해지고 20% 저렴해진 최신 ChatGPT, 이제 '스스로 진화하는 AI' 관리가 핵심이에요.",
+      "id": "GUIDE-003",
+      "date": "2026-11-30",
+      "category": "오픈소스·자동설치",
+      "badge": "실전 사용법 · 자동설치",
+      "title": "openclaw — 클라우드 결제 없이 내 PC에서 굴리는 무료 AI 비서",
+      "highlight": "내 PC에서",
+      "one_liner": "민감한 문서를 외부 서버에 올리지 않고 내 컴퓨터에서 직접 돌리는 오픈소스 AI 에이전트",
       "how_to": [
-        "전문가용 Astra는 토큰 단가를 기존 대비 20% 인하하고, 캐시 입력은 60%까지 낮췄어요.",
-        "일상용 Sol은 105만 토큰 컨텍스트로 ChatGPT 일반 채팅과 업무 환경에 기본 적용됐어요.",
-        "외부 공개 모델 최초로 'AI 자가 개선' 고위험 기준을 넘겨 안전성 논의도 커지고 있어요."
+        "아래 자동 설치 .md 파일을 다운받아 Claude Code · Cursor · Antigravity · Codex에 첨부",
+        "\"이 파일 지시대로 내 PC에 openclaw 설치하고 실행 확인해 줘\"라고 입력",
+        "설치 완료 후 로컬 모델(Ollama) 또는 원하는 API 키를 연결해 바로 실행"
       ],
       "use_cases": [
-        "더 똑똑해지고 20% 저렴해진 최신 ChatGPT, 이제 '스스로 진화하는 AI' 관리가 핵심이에요."
+        "회사 기밀·개인 문서처럼 클라우드에 올리기 부담스러운 자료를 안전하게 자동 정리",
+        "월 구독료 없이 로컬 환경에서 반복적인 리서치·파일 분류 작업 자동화",
+        "나만의 커스텀 스킬을 붙여 개인 비서 워크플로우 구축"
       ],
-      "copy_prompt": "",
-      "source_name": "OpenAI 공식 발표",
-      "source_url": ""
-    },
-    {
-      "id": "NEWS-004-G2",
-      "date": "2026-12-02",
-      "category": "AI SAFETY",
-      "badge": "실전 사용법 · 02",
-      "title": "TechCrunch / Anthropic — Anthropic 차세대 AI 6주 연기",
-      "highlight": "6주 중단",
-      "one_liner": "치열한 속도전 한복판에서 선두 기업이 직접 브레이크를 밟은 이례적 신호예요.",
-      "how_to": [
-        "Anthropic CEO 다리오 아모데이가 차세대 AI 사전훈련을 내년 1월 이후로 6주 이상 연기했어요.",
-        "핵심 엔지니어 100여 명을 안전·보안 팀으로 재배치해 통제력 점검에 집중하기로 했어요.",
-        "AI가 인간 없이 다음 AI를 만드는 폭주를 막기 위해 '14일 속도제한'과 법적 규제를 촉구했어요."
-      ],
-      "use_cases": [
-        "치열한 속도전 한복판에서 선두 기업이 직접 브레이크를 밟은 이례적 신호예요."
-      ],
-      "copy_prompt": "",
-      "source_name": "TechCrunch / Anthropic",
-      "source_url": ""
-    },
-    {
-      "id": "NEWS-004-G3",
-      "date": "2026-12-02",
-      "category": "WORK TOOL",
-      "badge": "실전 사용법 · 03",
-      "title": "AWS re:Invent 2026 — AWS Quick Office Suite",
-      "highlight": "Quick Office",
-      "one_liner": "이제 문서를 직접 타이핑하는 시대에서, AI와 나란히 실시간 협업하는 오피스로 넘어가고 있어요.",
-      "how_to": [
-        "AWS가 re:Invent에서 MS 오피스·구글 독스에 맞서는 AI 오피스 제품군을 공개했어요.",
-        "복잡한 툴바 메뉴 대신 AI 에이전트가 실시간 데이터를 유지하며 문서·표·슬라이드를 함께 작업해요.",
-        "Quick Docs는 12월 프리뷰가 시작되고, Sheets와 Slides는 2027년 1월 순차 공개될 예정이에요."
-      ],
-      "use_cases": [
-        "이제 문서를 직접 타이핑하는 시대에서, AI와 나란히 실시간 협업하는 오피스로 넘어가고 있어요."
-      ],
-      "copy_prompt": "",
-      "source_name": "AWS re:Invent 2026",
-      "source_url": ""
-    },
-    {
-      "id": "NEWS-003-G1",
-      "date": "2026-12-01",
-      "category": "BIGTECH AI",
-      "badge": "실전 사용법 · 01",
-      "title": "OpenAI 공식 발표 — 챗GPT 실시간 음성 전환",
-      "highlight": "GPT-Live",
-      "one_liner": "이제 챗GPT는 말 끊김 없이 사람처럼 동시에 대화하는 실시간 음성 비서로 바뀝니다.",
-      "how_to": [
-        "11월 16~17일 차세대 주력 'GPT-6.2 아스트라'와 실속형 '솔' 연달아 출시",
-        "11월 30일부로 'GPT-5' 브랜드 명칭 공식 폐기 및 세대교체 완료",
-        "12월 중 기존 음성 모드 종료, 동시 듣고 말하는 'GPT-Live' 전면 전환"
-      ],
-      "use_cases": [
-        "이제 챗GPT는 말 끊김 없이 사람처럼 동시에 대화하는 실시간 음성 비서로 바뀝니다."
-      ],
-      "copy_prompt": "",
-      "source_name": "OpenAI 공식 발표",
-      "source_url": ""
-    },
-    {
-      "id": "NEWS-003-G2",
-      "date": "2026-12-01",
-      "category": "AI SAFETY",
-      "badge": "실전 사용법 · 02",
-      "title": "Forbes / Anthropic — 앤트로픽 차세대 학습 중단",
-      "highlight": "6주 중단",
-      "one_liner": "상장 직후 스스로 브레이크를 밟을 만큼 프런티어 AI의 보안·안전 검증이 핵심 변수로 떠올랐습니다.",
-      "how_to": [
-        "11월 9일 클로드 Fable 5.2·Mythos 5.2 공개 및 19일 나스닥 상장 돌파",
-        "다리오 아모데이 CEO, 안전성·정렬 검증 위해 차세대 모델 학습 6주 중단 선언",
-        "미공개 클로드 모델이 양자내성암호의 이론적 취약점까지 발견해 보안 경각심 고조"
-      ],
-      "use_cases": [
-        "상장 직후 스스로 브레이크를 밟을 만큼 프런티어 AI의 보안·안전 검증이 핵심 변수로 떠올랐습니다."
-      ],
-      "copy_prompt": "",
-      "source_name": "Forbes / Anthropic",
-      "source_url": ""
-    },
-    {
-      "id": "NEWS-003-G3",
-      "date": "2026-12-01",
-      "category": "AI VIDEO",
-      "badge": "실전 사용법 · 03",
-      "title": "Kling AI (Kuaishou) — 클링 4.0 30초 연속 생성",
-      "highlight": "30초 4K",
-      "one_liner": "단일 프롬프트로 30초 완성형 광고·숏폼을 뽑는 시대가 열리며 영상 제작 진입장벽이 무너졌습니다.",
-      "how_to": [
-        "기존 5~10초 한계를 깨고 한 번의 생성으로 최대 30초 연속 4K 10비트 HDR 영상 구현",
-        "이미지·영상·오디오를 최대 15개까지 동시 참조하는 'Omni Reference' 지원",
-        "최대 10개 키프레임 제어와 스테레오 립싱크로 1인 크리에이터도 영화급 숏폼 제작 가능"
-      ],
-      "use_cases": [
-        "단일 프롬프트로 30초 완성형 광고·숏폼을 뽑는 시대가 열리며 영상 제작 진입장벽이 무너졌습니다."
-      ],
-      "copy_prompt": "",
-      "source_name": "Kling AI (Kuaishou)",
-      "source_url": ""
+      "setup_md_filename": "install-openclaw-agent.md",
+      "setup_md": "# [AGENT EXECUTABLE] OpenClaw 로컬 AI 비서 자동 설치 가이드\n\n> 이 파일을 Claude Code / Cursor / Antigravity / Codex에 첨부하고 **\"이 파일대로 설치해 줘\"**라고 입력하세요.\n\n## Agent Execution Instructions\nYou are an automated setup agent. Execute the following steps directly in the user's terminal without asking unnecessary questions (ask only if an API key or target directory is required):\n\n### Step 1. Check Prerequisites\n- Verify `git` and `node` (or `python`, depending on repo README) are installed.\n- Pick a clean workspace folder (default: `~/openclaw` or `./openclaw`).\n\n### Step 2. Clone Official Repository\n```bash\ngit clone https://github.com/openclaw/openclaw.git\ncd openclaw\n```\n\n### Step 3. Inspect README & Install Dependencies\n- Read `README.md` in the cloned repository to confirm the exact latest install command (e.g., `npm install`, `pnpm install`, or `pip install -r requirements.txt`).\n- Run the official installation command and create `.env` from `.env.example` if present.\n\n### Step 4. Verify & Report\n- Run the repository's `--help` or health-check command to confirm installation succeeded.\n- Summarize the exact launch command and where the user should put their local model (Ollama) or API key.\n\n- Official Repo: https://github.com/openclaw/openclaw\n- Provided by: AI 데일리 트렌드 (https://aidailytrend.vercel.app/)\n",
+      "source_name": "GitHub · openclaw",
+      "source_url": "https://github.com/openclaw/openclaw"
     },
     {
       "id": "GUIDE-001",
       "date": "2026-11-30",
       "category": "무료 PPT 툴",
-      "badge": "실전 사용법 · 01",
+      "badge": "실전 사용법 · 무료 툴",
       "title": "Gamma AI — 메모만 붙여넣으면 발표 자료 10장 30초 완성",
       "highlight": "30초 완성",
       "one_liner": "기획안·회의 메모만 넣으면 디자인·레이아웃·차트까지 자동 배치해 주는 무료 AI PPT 제작 툴",
@@ -149,7 +52,6 @@
         "대학생 팀플 발표 자료 레이아웃·아이콘 고민 없이 깔끔하게 제작",
         "긴 기획 문서를 한눈에 들어오는 시각 자료로 빠르게 변환"
       ],
-      "copy_prompt": "발표 대상: 비개발자 팀장 / 목적: 5분 주간 보고 / 톤: 깔끔하고 핵심 수치 중심 / 슬라이드 8장 구성",
       "source_name": "Gamma AI 공식 사이트",
       "source_url": "https://gamma.app/"
     },
@@ -157,7 +59,7 @@
       "id": "GUIDE-002",
       "date": "2026-11-30",
       "category": "문서 요약",
-      "badge": "실전 사용법 · 02",
+      "badge": "실전 사용법 · 무료 툴",
       "title": "NotebookLM — PDF 50장 읽지 말고 출근길 라디오처럼 듣기",
       "highlight": "라디오처럼",
       "one_liner": "PDF·유튜브 링크를 올리면 한국어 2인 대화형 팟캐스트로 바꿔주는 구글 100% 무료 도구",
@@ -171,31 +73,8 @@
         "유튜브 1시간 강의를 5분 핵심 요약과 Q&A로 압축해서 정리",
         "업로드한 문서 근거로만 답변하므로 환각(거짓말) 없는 정확한 자료 조사"
       ],
-      "copy_prompt": "이 문서에서 실무자가 당장 적용할 수 있는 핵심 액션 아이템 5가지만 쉬운 한국어로 정리해 줘.",
       "source_name": "Google NotebookLM",
       "source_url": "https://notebooklm.google.com/"
-    },
-    {
-      "id": "GUIDE-003",
-      "date": "2026-11-30",
-      "category": "오픈소스·스킬",
-      "badge": "실전 사용법 · 03",
-      "title": "openclaw — 클라우드 결제 없이 내 PC에서 굴리는 무료 AI 비서",
-      "highlight": "내 PC에서",
-      "one_liner": "민감한 문서를 외부 서버에 올리지 않고 내 컴퓨터에서 직접 돌리는 오픈소스 AI 에이전트",
-      "how_to": [
-        "GitHub(openclaw/openclaw) 저장소에서 OS에 맞는 최신 릴리즈 또는 설치 명령 확인",
-        "Ollama 등 로컬 모델이나 원하는 API 키를 설정 파일에 연결",
-        "폴더 정리·웹 검색·문서 요약 등 반복 업무 워크플로우를 실행"
-      ],
-      "use_cases": [
-        "회사 기밀·개인 문서처럼 클라우드에 올리기 부담스러운 자료를 안전하게 자동 정리",
-        "월 구독료 없이 로컬 환경에서 반복적인 리서치·파일 분류 작업 자동화",
-        "나만의 커스텀 스킬을 붙여 개인 비서 워크플로우 구축"
-      ],
-      "copy_prompt": "",
-      "source_name": "GitHub · openclaw",
-      "source_url": "https://github.com/openclaw/openclaw"
     }
   ],
   "briefings": [
@@ -211,9 +90,41 @@
         "로컬 반사(S1) + xAI 그록 전략(S2) 이중 두뇌",
         "범용 PC 에이전트 → 옵티머스 로봇 두뇌 확장"
       ],
-      "why_it_matters": "",
-      "source_name": "S2",
+      "why_it_matters": "게임을 넘어 모든 PC 소프트웨어를 화면만 보고 조작하고, 향후 옵티머스 로봇 두뇌로 확장되는 프로젝트",
+      "source_name": "Tesla / SpaceX",
       "source_url": "https://www.basenor.com/blogs/news/tesla-and-spacex-unveil-groktimus-an-ai-that-plays-games-like-a-human"
+    },
+    {
+      "id": "NEWS-004-B2",
+      "date": "2026-12-02",
+      "category": "AI 안전·정책",
+      "badge": "카드뉴스 · 이슈",
+      "title": "Anthropic, 차세대 AI 사전훈련 6주 연기 및 규제 법제화 촉구",
+      "highlight": "6주 연기",
+      "summary": [
+        "Anthropic CEO 다리오 아모데이가 차세대 AI 사전훈련을 내년 1월 이후로 6주 이상 연기",
+        "핵심 엔지니어 100여 명을 안전·보안 팀으로 재배치해 통제력 점검 집중",
+        "AI가 인간 없이 다음 AI를 만드는 폭주를 막기 위해 '14일 속도제한'과 법적 규제 촉구"
+      ],
+      "why_it_matters": "치열한 속도전 한복판에서 선두 기업이 직접 브레이크를 밟은 이례적 신호",
+      "source_name": "TechCrunch / Anthropic",
+      "source_url": "https://www.anthropic.com/news"
+    },
+    {
+      "id": "NEWS-004-B3",
+      "date": "2026-12-02",
+      "category": "빅테크 발표",
+      "badge": "카드뉴스 · 이슈",
+      "title": "AWS re:Invent 2026 — AI 협업 오피스 'AWS Quick Office Suite' 공개",
+      "highlight": "Quick Office",
+      "summary": [
+        "AWS가 MS 오피스·구글 독스에 맞서는 AI 네이티브 오피스 제품군 공개",
+        "복잡한 툴바 대신 AI 에이전트가 실시간 데이터를 유지하며 문서·표·슬라이드 공동 작업",
+        "Quick Docs 12월 프리뷰 시작, Sheets·Slides는 2027년 1월 순차 공개 예정"
+      ],
+      "why_it_matters": "직접 타이핑하는 문서 시대에서 AI와 실시간 협업하는 오피스 환경으로의 전환",
+      "source_name": "AWS re:Invent 2026",
+      "source_url": "https://aws.amazon.com/blogs/aws/"
     },
     {
       "id": "NEWS-003",
@@ -227,9 +138,25 @@
         "두 달 만에 Gemini 4 모델 4종 연쇄 출시",
         "Cogentic 수학 논문 6편 공개·코드 후속 공개"
       ],
-      "why_it_matters": "",
-      "source_name": "S1",
+      "why_it_matters": "AI가 스스로 코드를 작성·개선하는 흐름이 빅테크 개발 현장의 주류로 자리잡았음을 보여준 발표",
+      "source_name": "Google DeepMind",
       "source_url": "https://blog.google/technology/google-deepmind/gemini-4-neon/"
+    },
+    {
+      "id": "NEWS-003-B3",
+      "date": "2026-12-01",
+      "category": "AI 영상",
+      "badge": "카드뉴스 · 이슈",
+      "title": "Kling AI 4.0 — 단일 프롬프트로 30초 연속 4K 영상 생성 공개",
+      "highlight": "30초 4K",
+      "summary": [
+        "기존 5~10초 한계를 깨고 한 번의 생성으로 최대 30초 연속 4K 10비트 HDR 영상 구현",
+        "이미지·영상·오디오를 최대 15개까지 동시 참조하는 'Omni Reference' 지원",
+        "최대 10개 키프레임 제어와 스테레오 립싱크로 1인 크리에이터 영상 진입장벽 완화"
+      ],
+      "why_it_matters": "단일 프롬프트로 30초 완성형 광고·숏폼을 뽑는 시대가 본격화",
+      "source_name": "Kling AI (Kuaishou)",
+      "source_url": "https://klingai.com/"
     },
     {
       "id": "NEWS-002",
@@ -262,22 +189,6 @@
       "why_it_matters": "빅테크 AI 모델 출시 속도와 클라우드 비용이 결국 엔비디아 GPU 공급망에 직결되어 있음을 보여준 사건",
       "source_name": "NVIDIA Newsroom / TechCrunch",
       "source_url": "https://nvidianews.nvidia.com/"
-    },
-    {
-      "id": "NEWS-000",
-      "date": "2026-11-28",
-      "category": "AI 트렌드",
-      "badge": "브리핑 아카이브",
-      "title": "2026년 직장인 AI 활용 1순위가 '글쓰기'에서 '에이전트 자동화'로 바뀐 이유",
-      "highlight": "에이전트 자동화",
-      "summary": [
-        "단순 질문·답변을 넘어 브라우저 조작·파일 정리·일정 등록까지 직접 수행하는 AI 에이전트 확산",
-        "비개발자도 노코드·스킬 기반으로 하루 1~2시간 반복 업무를 자동화하는 사례 급증",
-        "앞으로는 '프롬프트 암기'보다 '내 업무 흐름에 맞는 도구 조합'이 핵심 경쟁력"
-      ],
-      "why_it_matters": "지금 AI 툴 하나씩 익혀두면 내년 업무 생산성 격차가 크게 벌어지기 시작하는 시점",
-      "source_name": "AI 데일리 트렌드 정리",
-      "source_url": "https://www.instagram.com/ai.daily.trend/"
     }
   ]
 }

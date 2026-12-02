@@ -757,52 +757,10 @@
       return safe;
     }
 
-    function buildSetupMarkdown(g) {
-      const steps = (g.how_to || []).map((s, i) => `${i + 1}. ${s}`).join("\n");
-      const uses = (g.use_cases || []).map((u) => `- ${u}`).join("\n");
-      const starterPrompt = g.copy_prompt
-        ? `\n## 4. 바로 써먹는 예시 요청\n\`\`\`text\n${g.copy_prompt}\n\`\`\`\n`
-        : "";
-      return `# ${g.title} — AI 자동 세팅 가이드
-
-> 제공: **AI 데일리 트렌드 (@ai.daily.trend)** | 업데이트: ${g.date}
-> 공식 링크: ${g.source_url || "공식 사이트 참고"}
-
----
-
-## 🤖 이 파일 사용법 (10초 컷)
-이 \`.md\` 파일을 **ChatGPT, Claude, Gemini, Cursor** 등 사용 중인 AI 채팅창에 그대로 첨부한 뒤 아래 한 줄만 입력하세요:
-
-> **"첨부한 가이드대로 내 업무/상황에 맞게 바로 세팅하고 실행할 수 있게 단계별로 도와줘."**
-
----
-
-## [AI 어시스턴트용 자동 세팅 지시문]
-당신은 친절하고 실무 중심적인 AI 세팅 코치입니다. 사용자가 이 가이드를 첨부하면:
-1. 먼저 사용자의 **목적(직장 업무 / 학업 / 개인 프로젝트)**과 **현재 환경(PC / 모바일 / 사용 중인 툴)**을 2가지 이내로 짧게 질문하세요.
-2. 답변을 받으면 아래 핵심 요약과 단계별 절차를 바탕으로, 사용자가 **복사·클릭만 따라 하면 바로 완료할 수 있도록 맞춤형 세팅 순서와 초안**을 자동으로 작성해 주세요.
-3. 전문 용어는 비개발자도 이해할 수 있는 쉬운 한국어로 설명하세요.
-
----
-
-## 1. 한 줄 핵심 요약
-${g.one_liner || ""}
-
-## 2. 단계별 따라 하기
-${steps}
-
-## 3. 추천 실전 활용법
-${uses}
-${starterPrompt}
----
-*더 많은 무료 AI 가이드: https://aidailytrend.vercel.app/*
-`;
-    }
-
     function downloadSetupMarkdown(g) {
-      const md = buildSetupMarkdown(g);
-      const safeName = String(g.id || "ai-guide").toLowerCase().replace(/[^a-z0-9-_]/g, "") + "-ai-setup-guide.md";
-      const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+      if (!g.setup_md) return;
+      const safeName = g.setup_md_filename || (String(g.id || "ai-skill").toLowerCase().replace(/[^a-z0-9-_]/g, "") + "-install.md");
+      const blob = new Blob([g.setup_md], { type: "text/markdown;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -811,10 +769,11 @@ ${starterPrompt}
       a.click();
       document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast(`${safeName} 다운로드 완료! AI에 그대로 첨부해 보세요.`);
+      showToast(`${safeName} 다운로드 완료! AI 에이전트에 첨부해 바로 설치하세요.`);
     }
 
     function guideCardHtml(g) {
+      const hasMd = Boolean(g.setup_md);
       return `
         <button class="guide-card" type="button" data-guide-id="${esc(g.id)}">
           <div class="card-meta">
@@ -826,10 +785,10 @@ ${starterPrompt}
           <div class="guide-preview-tags">
             <span class="mini-tag">사용법 ${(g.how_to || []).length}단계</span>
             <span class="mini-tag">활용 팁 ${(g.use_cases || []).length}가지</span>
-            <span class="mini-tag">.md 자동 세팅 가이드</span>
+            ${hasMd ? '<span class="mini-tag">⚡ 자동 설치 .md 포함</span>' : ""}
           </div>
           <div class="open-cta">
-            <span>눌러서 사용법 · .md 가이드 받기</span>
+            <span>${hasMd ? "눌러서 사용법 · 자동 설치 .md 받기" : "눌러서 사용법 · 활용 팁 보기"}</span>
             <span>→</span>
           </div>
         </button>
@@ -867,16 +826,18 @@ ${starterPrompt}
       const usesHtml = (g.use_cases || [])
         .map((u) => `<li><span style="color:#CA8A04; font-weight:900;">✓</span><span>${esc(u)}</span></li>`)
         .join("");
-      const mdBoxHtml = `
+      const mdBoxHtml = g.setup_md
+        ? `
         <div class="md-box">
           <div style="flex:1; min-width:220px;">
-            <div style="font-size:14px; font-weight:900; color:#FACC15;">🤖 AI 자동 세팅 가이드 (.md)</div>
+            <div style="font-size:14px; font-weight:900; color:#FACC15;">🤖 AI 에이전트 자동 설치·스킬 파일 (${esc(g.setup_md_filename || "setup.md")})</div>
             <div style="font-size:13px; font-weight:600; color:#CBD5E1; margin-top:4px; line-height:1.45;">
-              다운받아서 ChatGPT·Claude·Gemini에 첨부하면, AI가 내 상황에 맞게 자동으로 세팅해 줘요.
+              Claude Code · Cursor · Antigravity · Codex에 이 파일을 첨부하고 "이 파일대로 설치해 줘"라고 입력하면 자동으로 설치·세팅해 줘요.
             </div>
           </div>
-          <button class="md-btn" id="detail-download-md" type="button">📥 .md 가이드 다운로드</button>
-        </div>`;
+          <button class="md-btn" id="detail-download-md" type="button">📥 자동 설치 .md 받기</button>
+        </div>`
+        : "";
 
       const box = document.getElementById("detail-modal-box");
       box.innerHTML = `
@@ -915,9 +876,10 @@ ${starterPrompt}
       document.getElementById("close-detail-modal").addEventListener("click", () => {
         document.getElementById("detail-modal").classList.remove("open");
       });
-      document.getElementById("detail-download-md").addEventListener("click", () => {
-        downloadSetupMarkdown(g);
-      });
+      const dlBtn = document.getElementById("detail-download-md");
+      if (dlBtn) {
+        dlBtn.addEventListener("click", () => downloadSetupMarkdown(g));
+      }
     }
 
     function bindGuideClicks(container) {
