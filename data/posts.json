@@ -12,6 +12,44 @@
   },
   "guides": [
     {
+      "id": "NEWS-005-G3",
+      "date": "2026-12-03",
+      "content_type": "open_source",
+      "category": "FREE OPEN SOURCE",
+      "badge": "실전 사용법 · 자동설치",
+      "title": "GitHub (17,000+ Stars) — 월 구독료 없이 PC에서 숏츠 자동 편집하는 'AutoClip'",
+      "highlight": "무료 숏폼 자동편집",
+      "one_liner": "유료 숏폼 편집 툴 대신 내 컴퓨터에서 무료로 하이라이트·자막·세로 크롭을 뽑아내는 실용적인 1인 크리에이터 대안이에요.",
+      "how_to": [
+        "FFmpeg 설치 후 `uvx autoclip-mcp` 또는 로컬 CLI/Docker로 AutoClip 실행",
+        "본인 LLM API 키(OpenAI·Gemini·Qwen) 또는 로컬 Ollama 모델 연동",
+        "긴 영상 입력 → AI가 하이라이트 구간 추출 및 화자 추적 9:16 크롭·자막 자동 렌더링"
+      ],
+      "use_cases": [
+        "유료 숏폼 편집 툴 대신 내 컴퓨터에서 무료로 하이라이트·자막·세로 크롭을 뽑아내는 실용적인 1인 크리에이터 대안이에요."
+      ],
+      "workflow": {
+        "input": "긴 유튜브 링크, 팟캐스트 또는 로컬 강의 영상 파일",
+        "output": "화자 추적 9:16 세로 크롭·자막·커버가 완성된 숏츠/릴스 클립 다수",
+        "steps": [
+          "FFmpeg 설치 후 `uvx autoclip-mcp` 또는 로컬 CLI/Docker로 AutoClip 실행",
+          "본인 LLM API 키(OpenAI·Gemini·Qwen) 또는 로컬 Ollama 모델 연동",
+          "긴 영상 입력 → AI가 하이라이트 구간 추출 및 화자 추적 9:16 크롭·자막 자동 렌더링"
+        ],
+        "tool": "AutoClip (GitHub zhouxiaoka/autoclip + FFmpeg)"
+      },
+      "access": {
+        "plan": "MIT 오픈소스 무료 (Windows·Mac 데스크톱 앱 및 CLI 지원)",
+        "price": "무료 (본인 OpenAI·Gemini·Qwen API 키 또는 로컬 Ollama 모델 연동 시 API 실비만 발생)",
+        "region": "글로벌 (로컬 PC 실행, 한국 이용 가능)"
+      },
+      "source_type": "official",
+      "source_name": "GitHub (17,000+ Stars)",
+      "source_url": "https://github.com/zhouxiaoka/autoclip",
+      "setup_md_filename": "ai-skill-install.md",
+      "setup_md": "# AutoClip 로컬 설치 및 AI 에이전트(MCP/Skill) 연동 가이드\n\n> 사전 준비: 시스템 `PATH`에 **FFmpeg / FFprobe** 및 **Python 3.10+ (3.11 권장)** 설치 필요\n\n## 1. AI 에이전트용 빠른 연동 (MCP / Skill)\n```bash\n# uvx로 별도 설치 없이 MCP 서버 즉시 실행\nuvx autoclip-mcp\n\n# Cursor / Claude Code 등에 공식 스킬 추가\nnpx skills add zhouxiaoka/autoclip\n```\n\n## 2. 로컬 CLI 설치 (소스 직접 실행)\n```bash\ngit clone https://github.com/zhouxiaoka/autoclip.git\ncd autoclip\npython3 -m venv .venv\nsource .venv/bin/activate  # Windows PowerShell: .\\.venv\\Scripts\\Activate.ps1\npython -m pip install -r requirements.txt\npython -m pip install --no-deps .\nautoclip --version\n```\n\n## 3. Docker로 웹 UI(localhost:3000) 실행\n```bash\ncp env.example .env  # OpenAI / Gemini / Qwen API 키 또는 로컬 Ollama 설정 입력\nmkdir -p data logs uploads\ndocker compose up -d --build\n```"
+    },
+    {
       "id": "GUIDE-003",
       "date": "2026-11-30",
       "category": "오픈소스·자동설치",
@@ -78,6 +116,75 @@
     }
   ],
   "briefings": [
+    {
+      "id": "NEWS-005-B1",
+      "date": "2026-12-03",
+      "content_type": "update",
+      "category": "AI AGENT",
+      "badge": "카드뉴스 · 이슈",
+      "title": "OpenAI 공식 발표 — 챗GPT Plus에도 24시간 자율 비서 'Dots' 기본 포함",
+      "highlight": "월 $20 24시간 비서",
+      "summary": [
+        "월 $100 이상 Pro 중심이던 24시간 자율 AI 에이전트 'Dots'를 월 $20 Plus 구독자까지 확대 적용했어요.",
+        "전용 클라우드 브라우저에서 가격 변동·일정을 24시간 감시하고 Slack·Google Drive·이메일·iMessage·CarPlay와 연동돼요.",
+        "추가 결제 없이 기본 Dot 1개를 백그라운드 업무 비서로 바로 활용할 수 있어요."
+      ],
+      "why_it_matters": "비싼 Pro 요금제 장벽이 사라지면서 월 2만 원대 구독만으로도 24시간 백그라운드 업무를 AI에게 맡기는 시대가 열렸어요.",
+      "access": {
+        "plan": "ChatGPT Plus·Pro·Business 구독 플랜 기본 포함(Dot 1개 추가 비용 없음)",
+        "price": "월 $20 (ChatGPT Plus 기준, 한국 약 29,000원)",
+        "region": "한국 포함 글로벌 순차 롤아웃"
+      },
+      "source_type": "official",
+      "source_name": "OpenAI 공식 발표",
+      "source_url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"
+    },
+    {
+      "id": "NEWS-005-B2",
+      "date": "2026-12-03",
+      "content_type": "release",
+      "category": "BIG TECH INFRA",
+      "badge": "카드뉴스 · 이슈",
+      "title": "NVIDIA Newsroom — 엔비디아·스페이스X, 우주 태양광 AI 슈퍼컴퓨터 공개",
+      "highlight": "우주 AI 데이터센터",
+      "summary": [
+        "엔비디아와 스페이스X가 공동 설계한 우주 궤도 AI 데이터센터 'Kyber Galaxy'를 GTC 워싱턴 D.C.에서 공개했어요.",
+        "Rubin GPU 72개와 Vera CPU 36개를 묶은 슈퍼컴퓨터를 액체 냉각·전개형 방열판으로 지상 대비 1/3 크기(약 500kg)로 줄였어요.",
+        "2027년부터 100% 태양광 기반 스페이스X Starmind 저궤도 위성에 실려 발사될 예정이에요."
+      ],
+      "why_it_matters": "지상의 막대한 전력과 냉각 한계를 넘기 위해 빅테크가 AI 데이터센터의 무대를 지구 밖 궤도로 넓히고 있어요.",
+      "access": {
+        "plan": "엔터프라이즈·우주 인프라 플랫폼 (일반 소비자 직접 이용 불가)",
+        "price": "미확인 (엔터프라이즈 전용)",
+        "region": "글로벌 (2027년 궤도 시험 발사 예정)"
+      },
+      "source_type": "official",
+      "source_name": "NVIDIA Newsroom",
+      "source_url": "https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex"
+    },
+    {
+      "id": "NEWS-005",
+      "date": "2026-12-03",
+      "content_type": "release",
+      "category": "빅테크 공식",
+      "badge": "Tier 1 · 이슈",
+      "title": "0.39초 응답 구글 제미나이 4 라이브, 70개국어 동시통역 한국 최초 출시",
+      "highlight": "0.39초",
+      "summary": [
+        "첫 응답 0.39초, 기존 3.8 대비 3배 이상 단축",
+        "카메라·화면 보고 AI가 먼저 말 거는 실시간 코칭",
+        "70개국어 2초 미만 동시통역, 미국·한국 최초 출시"
+      ],
+      "why_it_matters": "해외여행·외국어 회의·카메라 실시간 코칭을 별도 버튼 없이 0.39초 반응 속도의 한국어·70개국어 AI 통역 비서로 해결하기",
+      "access": {
+        "plan": "Gemini 앱 무료·유료 구독자 글로벌 순차 적용 / 개발자용 Google AI Studio 및 Gemini Live API 유료 과금",
+        "price": "Gemini 앱 기본 제공(세부 무료/유료 한도 미확인), API 기준 오디오 입력 $3/1M 토큰·출력 $12/1M 토큰(분당 약 $0.023 수준)",
+        "region": "한국 포함 글로벌 순차 적용 (Live Translate는 미국·대한민국 최초 우선 출시)"
+      },
+      "source_type": "official",
+      "source_name": "S1",
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+    },
     {
       "id": "NEWS-004",
       "date": "2026-12-02",
