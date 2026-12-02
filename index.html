@@ -795,11 +795,24 @@
       `;
     }
 
+    function formatSourceBadge(st) {
+      const map = { official: "공식 1차", paper: "논문", firsthand: "제작자 원문", reporting: "언론 보도", social: "SNS" };
+      return map[String(st || "").toLowerCase()] || "";
+    }
+
+    function formatAccessPills(acc) {
+      if (!acc || typeof acc !== "object") return "";
+      const parts = [acc.price, acc.plan, acc.region].filter((v) => v && v !== "미확인");
+      return parts.map((p) => `<span class="mini-tag">${esc(p)}</span>`).join("");
+    }
+
     function briefingCardHtml(b) {
       const sumHtml = (b.summary || []).map((s) => `<li>${esc(s)}</li>`).join("");
       const whyHtml = b.why_it_matters
         ? `<div class="why-box">💡 왜 중요한가? ${esc(b.why_it_matters)}</div>`
         : "";
+      const srcBadge = formatSourceBadge(b.source_type);
+      const accessHtml = formatAccessPills(b.access);
       return `
         <article class="briefing-card">
           <div class="card-meta">
@@ -809,8 +822,9 @@
           <h3 class="card-title">${renderTitle(b.title, b.highlight)}</h3>
           <ul class="summary-list">${sumHtml}</ul>
           ${whyHtml}
+          ${accessHtml ? `<div class="guide-preview-tags">${accessHtml}</div>` : ""}
           <div class="card-footer">
-            <span style="font-size:12px; font-weight:700; color:#64748B;">${esc(b.source_name || "")}</span>
+            <span style="font-size:12px; font-weight:700; color:#64748B;">${esc(b.source_name || "")}${srcBadge ? ` · ${srcBadge}` : ""}</span>
             ${b.source_url ? `<a class="source-link" href="${esc(b.source_url)}" target="_blank" rel="noopener">원문 보기 ↗</a>` : ""}
           </div>
         </article>
@@ -842,16 +856,27 @@
         </div>`
         : "";
 
+      const accessPills = formatAccessPills(g.access);
+      const srcBadge = formatSourceBadge(g.source_type);
+      const wf = g.workflow && (g.workflow.input || g.workflow.output)
+        ? `<div class="guide-preview-tags" style="margin-top:8px;">
+             ${g.workflow.input ? `<span class="mini-tag">입력: ${esc(g.workflow.input)}</span>` : ""}
+             ${g.workflow.output ? `<span class="mini-tag">결과: ${esc(g.workflow.output)}</span>` : ""}
+             ${accessPills}
+           </div>`
+        : (accessPills ? `<div class="guide-preview-tags" style="margin-top:8px;">${accessPills}</div>` : "");
+
       const box = document.getElementById("detail-modal-box");
       box.innerHTML = `
         <div class="modal-header">
           <div>
             <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
               <span class="card-badge guide">${esc(g.category || "실전 사용법")}</span>
-              <span class="card-date">${esc(g.date)}</span>
+              <span class="card-date">${esc(g.date)}${srcBadge ? ` · ${srcBadge}` : ""}</span>
             </div>
             <h3 style="font-size:23px; font-weight:900; line-height:1.3;">${renderTitle(g.title, g.highlight)}</h3>
             <p style="font-size:14.5px; font-weight:600; color:#475569; margin-top:8px;">${esc(g.one_liner || "")}</p>
+            ${wf}
           </div>
           <button class="modal-close" id="close-detail-modal" type="button">✕</button>
         </div>
