@@ -830,12 +830,15 @@
         ? `
         <div class="md-box">
           <div style="flex:1; min-width:220px;">
-            <div style="font-size:14px; font-weight:900; color:#FACC15;">🤖 AI 에이전트 자동 설치·스킬 파일 (${esc(g.setup_md_filename || "setup.md")})</div>
+            <div style="font-size:14px; font-weight:900; color:#FACC15;">🤖 AI 자동 세팅 · 스킬 적용 (${esc(g.setup_md_filename || "setup.md")})</div>
             <div style="font-size:13px; font-weight:600; color:#CBD5E1; margin-top:4px; line-height:1.45;">
-              Claude Code · Cursor · Antigravity · Codex에 이 파일을 첨부하고 "이 파일대로 설치해 줘"라고 입력하면 자동으로 설치·세팅해 줘요.
+              다운로드 없이 <b>복사해서 Claude Code · Cursor · Antigravity · ChatGPT에 그대로 붙여넣으면</b> 자동으로 스킬·도구를 세팅해 줘요.
             </div>
           </div>
-          <button class="md-btn" id="detail-download-md" type="button">📥 자동 설치 .md 받기</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="md-btn" id="detail-copy-md" type="button">📋 복붙해서 바로 세팅</button>
+            <button class="md-btn" id="detail-download-md" type="button">📥 .md 파일 받기</button>
+          </div>
         </div>`
         : "";
 
@@ -876,6 +879,10 @@
       document.getElementById("close-detail-modal").addEventListener("click", () => {
         document.getElementById("detail-modal").classList.remove("open");
       });
+      const cpMdBtn = document.getElementById("detail-copy-md");
+      if (cpMdBtn) {
+        cpMdBtn.addEventListener("click", () => copyText(g.setup_md, "자동 세팅 지시문을 복사했어요! AI 채팅창에 바로 붙여넣으세요."));
+      }
       const dlBtn = document.getElementById("detail-download-md");
       if (dlBtn) {
         dlBtn.addEventListener("click", () => downloadSetupMarkdown(g));
