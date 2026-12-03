@@ -12,6 +12,44 @@
   },
   "guides": [
     {
+      "id": "NEWS-006-G3",
+      "date": "2026-12-04",
+      "content_type": "open_source",
+      "category": "무료 오픈소스 툴",
+      "badge": "실전 사용법 · 자동설치",
+      "title": "GitHub (deepbeepmeep/WanGP) — 구독료 없이 내 PC로 AI 영상 만드는 'WanGP'",
+      "highlight": "WanGP",
+      "one_liner": "월 유료 영상 AI 구독이 부담스럽다면, 내 PC 그래픽카드로 무료로 써볼 수 있는 대표 오픈소스예요.",
+      "how_to": [
+        "GitHub에서 WanGPManager.exe(또는 git clone)로 로컬 환경 설치",
+        "브라우저 UI에서 Wan 2.2·LTX-Video 등 오픈웨이트 모델과 저VRAM 프로필 선택",
+        "프롬프트 입력 및 Turbo Fusion LoRA 가속 옵션으로 영상 생성 실행"
+      ],
+      "use_cases": [
+        "월 유료 영상 AI 구독이 부담스럽다면, 내 PC 그래픽카드로 무료로 써볼 수 있는 대표 오픈소스예요."
+      ],
+      "workflow": {
+        "input": "텍스트 프롬프트 또는 참조 이미지 1장",
+        "output": "워터마크·월 구독료 없는 로컬 생성 AI 영상(MP4) 및 이미지",
+        "steps": [
+          "GitHub에서 WanGPManager.exe(또는 git clone)로 로컬 환경 설치",
+          "브라우저 UI에서 Wan 2.2·LTX-Video 등 오픈웨이트 모델과 저VRAM 프로필 선택",
+          "프롬프트 입력 및 Turbo Fusion LoRA 가속 옵션으로 영상 생성 실행"
+        ],
+        "tool": "WanGP v20.40 (로컬 오픈소스 웹 UI)"
+      },
+      "access": {
+        "plan": "로컬 PC 설치형 (Windows WanGPManager.exe · Linux AppImage / 모델 가중치별 라이선스 별도 확인)",
+        "price": "무료 오픈소스 (구독료 없음)",
+        "region": "글로벌 (한국 사용 가능)"
+      },
+      "source_type": "official",
+      "source_name": "GitHub (deepbeepmeep/WanGP)",
+      "source_url": "https://github.com/deepbeepmeep/WanGP",
+      "setup_md_filename": "ai-skill-install.md",
+      "setup_md": "# WanGP v20.40 로컬 무료 AI 영상 생성기 설치 가이드\n\n## 1. Windows 간편 설치 (비개발자 추천)\n- GitHub Releases 페이지에서 `WanGPManager.exe` 다운로드 후 실행\n- 브라우저 UI가 자동으로 열리면 원하는 모델(예: Wan 2.2 / LTX-Video) 선택 후 1클릭 다운로드\n\n## 2. Git CLI 설치 (개발자 / Linux·Windows 공통)\n```bash\ngit clone https://github.com/deepbeepmeep/WanGP.git\ncd WanGP\npip install -r requirements.txt\npython wgp.py\n```\n\n## 3. 에이전트 자동화 팁 (저VRAM 최적화)\n- VRAM 8~12GB 환경에서는 UI 설정에서 `Low VRAM / Memory Profile`과 `Turbo Fusion LoRA` 옵션을 활성화하세요.\n- 생성 완료된 MP4/PNG 결과물은 `outputs/` 폴더에 자동 저장됩니다."
+    },
+    {
       "id": "NEWS-005-G3",
       "date": "2026-12-03",
       "content_type": "open_source",
@@ -116,6 +154,75 @@
     }
   ],
   "briefings": [
+    {
+      "id": "NEWS-006-B1",
+      "date": "2026-12-04",
+      "content_type": "release",
+      "category": "BigTech AI",
+      "badge": "카드뉴스 · 이슈",
+      "title": "Google DeepMind 공식 블로그 — 구글 딥마인드, 내성 암세포 뚫는 오픈 AI 공개",
+      "highlight": "CellGemma",
+      "summary": [
+        "5억 6,400만 개 단일세포 데이터를 학습한 바이오 AI 'CellGemma'를 Apache 2.0 무료 오픈소스로 공개했습니다.",
+        "수퍼컴퓨터 대신 일반 PC 그래픽카드 1장(약 16GB VRAM)에서 구동될 만큼 가볍게 설계됐습니다.",
+        "100만 개 이상 약물 조합을 가상 실험해, 기존 항암제가 듣지 않던 내성 암세포 치료 후보를 실제 검증해냈습니다."
+      ],
+      "why_it_matters": "일반 GPU 1장 수준의 가벼운 AI가 신약 가상 실험까지 대신하는 단계로 넘어가고 있어요.",
+      "access": {
+        "plan": "오픈웨이트 모델 (연구·개발자용 Hugging Face 공개, 일반 소비자용 웹 앱 제공 여부 미확인)",
+        "price": "무료 (Apache 2.0 오픈소스)",
+        "region": "글로벌 (한국 포함 다운로드 가능)"
+      },
+      "source_type": "official",
+      "source_name": "Google DeepMind 공식 블로그",
+      "source_url": "https://blog.google/technology/ai/cellgemma-predicting-cell-responses-cancer-research/"
+    },
+    {
+      "id": "NEWS-006-B2",
+      "date": "2026-12-04",
+      "content_type": "release",
+      "category": "실무 AI 툴",
+      "badge": "카드뉴스 · 이슈",
+      "title": "Notion 공식 릴리즈 노트 — 노션, 화상회의 자동 녹취·할 일 변환 AI 출시",
+      "highlight": "Notetaker",
+      "summary": [
+        "Zoom·Google Meet 화상회의와 혼자 남긴 음성 메모를 자동 녹취하고 화자까지 구분해 정리해 줍니다.",
+        "회의 요약에서 끝나지 않고 노션 내 프로젝트 문서·할 일 DB·Notion Agent 장기 기억으로 바로 연결됩니다.",
+        "별도 회의록 앱을 구독하지 않아도 한국어 음성 받아쓰기와 액션 아이템 추출을 노션 안에서 끝낼 수 있습니다."
+      ],
+      "why_it_matters": "회의록 정리부터 할 일 배정까지 노션 한 곳에서 이어지는 실무 자동화가 기본 기능이 됐어요.",
+      "access": {
+        "plan": "Business / Enterprise 플랜 정식 포함 (월 1,500 AI 크레딧, 1시간 회의당 약 10크레딧 / Free·Plus는 제한적 체험)",
+        "price": "Business 월 $20 (연 결제 기준)",
+        "region": "글로벌 (한국어 음성 받아쓰기·요약 공식 지원)"
+      },
+      "source_type": "official",
+      "source_name": "Notion 공식 릴리즈 노트",
+      "source_url": "https://www.notion.com/releases/2026-12-01"
+    },
+    {
+      "id": "NEWS-006",
+      "date": "2026-12-04",
+      "content_type": "release",
+      "category": "빅테크 공식",
+      "badge": "Tier 1 · 이슈",
+      "title": "메타 $299 포켓 AI 'Muse Charm' 출시! 폰 없이 항공권 예약까지?",
+      "highlight": "$299",
+      "summary": [
+        "메타 독립형 포켓 AI, $299 출시",
+        "항공권·일정·주문까지 음성 처리",
+        "한국 출시·한국어 지원은 미확인"
+      ],
+      "why_it_matters": "스마트폰을 꺼내지 않고 주머니 속 전용 AI 기기 버튼만 눌러 항공권 가격 추적, 일정 관리, 회의록 정리, 온라인 주문까지 음성으로 바로 맡기기",
+      "access": {
+        "plan": "하드웨어 단품 구매 (미국 온라인 및 Meta Lab 매장 초기 한정 출시)",
+        "price": "$299 USD (미국 Verizon 5G 12개월 데이터 포함, 이후 별도 요금제 필요)",
+        "region": "미국 우선 출시 (한국 정식 출시 및 한국어 지원 여부 미확인)"
+      },
+      "source_type": "official",
+      "source_name": "S1",
+      "source_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEBoOHai-EK8M0Ud41QJcMB0jMjX2Bxinnr45HJWnDbRu1GMQKIGzB61pMBlPyIzpO5WLSD_fr-kWqv5toEi--Pgsq6QaQKrIx5M8T72C8jZvCnacXPnTUOEXGpu-erIkhjHJCCf3fgO6kCnK9qewBCNBFOTVUNFWfUO5eXfl6Sf5zCLS_B0mwfrSVfVAs7bUkfowOP"
+    },
     {
       "id": "NEWS-005-B1",
       "date": "2026-12-03",
