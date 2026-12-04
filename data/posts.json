@@ -12,6 +12,44 @@
   },
   "guides": [
     {
+      "id": "NEWS-007-G3",
+      "date": "2026-12-05",
+      "content_type": "open_source",
+      "category": "OPEN SOURCE MCP",
+      "badge": "실전 사용법 · 자동설치",
+      "title": "GitHub (wrong-nebula/forma) — 블렌더 없이 AI로 3D 만드는 1.7MB 오픈소스 'Forma'",
+      "highlight": "1.7MB 3D",
+      "one_liner": "무거운 3D 툴 설치 없이 1MB대 무료 오픈소스 MCP 연결만으로 AI에게 3D 모델링을 바로 맡길 수 있어요.",
+      "how_to": [
+        "npm으로 @forma-language/forma 및 MCP SDK 설치",
+        "Claude Code 또는 .mcp.json에 `npx forma mcp` 서버 등록",
+        "AI 에이전트에 원하는 3D 형상을 요청해 eval·inspect·export 실행"
+      ],
+      "use_cases": [
+        "무거운 3D 툴 설치 없이 1MB대 무료 오픈소스 MCP 연결만으로 AI에게 3D 모델링을 바로 맡길 수 있어요."
+      ],
+      "workflow": {
+        "input": "만들고 싶은 3D 도형·부품 설명 프롬프트",
+        "output": "검증된 워터타이트 3D 메쉬 파일 (export)",
+        "steps": [
+          "npm으로 @forma-language/forma 및 MCP SDK 설치",
+          "Claude Code 또는 .mcp.json에 `npx forma mcp` 서버 등록",
+          "AI 에이전트에 원하는 3D 형상을 요청해 eval·inspect·export 실행"
+        ],
+        "tool": "wrong-nebula/forma (MCP Server) + Claude Code / Desktop"
+      },
+      "access": {
+        "plan": "완전 무료 오픈소스 (GPL-3.0 라이선스, GitHub·npm 공개)",
+        "price": "무료",
+        "region": "글로벌 (한국 포함 즉시 설치·사용 가능)"
+      },
+      "source_type": "firsthand",
+      "source_name": "GitHub (wrong-nebula/forma)",
+      "source_url": "https://github.com/wrong-nebula/forma",
+      "setup_md_filename": "ai-skill-install.md",
+      "setup_md": "# Forma 3D MCP Server Quick Setup\n\n## 1. 프로젝트 폴더에 패키지 설치\n```bash\nnpm install @forma-language/forma effect@4.1.1 @modelcontextprotocol/sdk@^1.32.2\n```\n\n## 2. Claude Code에 MCP 등록\n```bash\nclaude mcp add forma -- npx forma mcp\n```\n\n## 3. Claude Desktop / `.mcp.json` 설정\n```json\n{\n  \"mcpServers\": {\n    \"forma\": {\n      \"command\": \"npx\",\n      \"args\": [\"forma\", \"mcp\"]\n    }\n  }\n}\n```\n\n## 4. `SKILL.md` 에이전트 실행 규칙 예시\n- 3D 모델링 요청 시 Blender 대신 `forma` MCP 도구(`eval`, `inspect`, `tx`, `export`)를 우선 사용한다.\n- `box | bevel | shell | cut` 파이프 문법으로 워터타이트(watertight) B-rep 형상을 생성하고 `inspect`로 검증한 뒤 `export`로 내보낸다."
+    },
+    {
       "id": "NEWS-006-G3",
       "date": "2026-12-04",
       "content_type": "open_source",
@@ -154,6 +192,75 @@
     }
   ],
   "briefings": [
+    {
+      "id": "NEWS-007-B1",
+      "date": "2026-12-05",
+      "content_type": "security",
+      "category": "BIGTECH SECURITY",
+      "badge": "카드뉴스 · 이슈",
+      "title": "Anthropic 공식 블로그 — 빅테크 8개사, 양자암호 긴급 전환 공동 성명",
+      "highlight": "양자암호",
+      "summary": [
+        "OpenAI·구글·애플·앤트로픽·MS·아마존·클라우드플레어·오라클 등 빅테크 8개사, 12월 2일 포스트 양자 암호(PQC) 긴급 전환 공동 성명 발표",
+        "미 안보기관(NSA·CISA·ONCD) 경고에 맞춰 AI의 수학·암호 분석 가속화로 2030년대로 미뤘던 암호 전환 시한을 즉시 대응으로 앞당김",
+        "NIST 표준(ML-KEM 등) 하이브리드 양자내성암호 도입과 '선 수집 후 해독' 대비를 전 세계 기업·기관에 촉구"
+      ],
+      "why_it_matters": "AI가 수학·암호 분석 속도를 끌어올리면서 기존 인터넷 암호 체계의 교체가 먼 미래가 아닌 당장의 과제가 됐어요.",
+      "access": {
+        "plan": "무료 공개 공동 성명 (NIST PQC 전환 권고)",
+        "price": "무료",
+        "region": "글로벌 공통 (한국 포함)"
+      },
+      "source_type": "official",
+      "source_name": "Anthropic 공식 블로그",
+      "source_url": "https://www.anthropic.com/news/joint-statement-on-transition-to-post-quantum-cryptography"
+    },
+    {
+      "id": "NEWS-007-B2",
+      "date": "2026-12-05",
+      "content_type": "release",
+      "category": "EVERYDAY AI TOOL",
+      "badge": "카드뉴스 · 이슈",
+      "title": "Anthropic 공식 고객센터 — 애플워치 클로드 공식 앱, 무료 플랜도 지원",
+      "highlight": "애플워치",
+      "summary": [
+        "Anthropic, 12월 1일 watchOS 26 이상 지원하는 애플워치 전용 클로드 공식 앱 출시",
+        "유료 결제 없이 무료(Free) 플랜에서도 추가 비용 없이 손목 위 음성 받아쓰기·오디오 응답 지원",
+        "최초 로그인 후 아이폰 없이도 Wi-Fi·셀룰러로 대화하며 캘린더·리마인더·위치 정보 연동 가능"
+      ],
+      "why_it_matters": "아이폰을 꺼내지 않고 손목에 말 한마디로 일정 확인과 AI 질문을 무료로 해결할 수 있게 됐어요.",
+      "access": {
+        "plan": "Free 포함 전 요금제(Free/Pro/Max/Ultra/Team/Enterprise) 추가 비용 없이 지원 (watchOS 26 이상 필요)",
+        "price": "무료 (Free 플랜 포함)",
+        "region": "한국 포함 글로벌 (앱스토어 업데이트로 즉시 이용 가능)"
+      },
+      "source_type": "official",
+      "source_name": "Anthropic 공식 고객센터",
+      "source_url": "https://support.anthropic.com/en/articles/12316520-use-claude-for-apple-watch"
+    },
+    {
+      "id": "NEWS-007",
+      "date": "2026-12-05",
+      "content_type": "release",
+      "category": "AI 이슈",
+      "badge": "Tier 2 · 이슈",
+      "title": "동그라미 치면 바뀌는 3D 게임? 구글 랩스 'Pillowfort' 공개",
+      "highlight": "3D 게임",
+      "summary": [
+        "글·손그림으로 2D·3D 게임 즉시 생성",
+        "화면 일시정지 후 동그라미·낙서로 수정",
+        "무료 프리뷰 · 한국은 대기자 명단 등록"
+      ],
+      "why_it_matters": "코딩 없이 텍스트·손그림과 화면 위 동그라미 표시만으로 나만의 2D·3D 미니게임을 몇 분 만에 만들고 링크·ZIP으로 공유한다.",
+      "access": {
+        "plan": "Google Labs 무료 프리뷰 (18세 이상, 주간·세션별 생성 횟수 제한)",
+        "price": "무료",
+        "region": "미국·인도·일본·멕시코·나이지리아·파키스탄·필리핀 7개국 1차 출시 (한국은 labs.google/pillowfort 대기자 명단 등록 필요)"
+      },
+      "source_type": "official",
+      "source_name": "S2",
+      "source_url": "https://labs.google/pillowfort"
+    },
     {
       "id": "NEWS-006-B1",
       "date": "2026-12-04",
