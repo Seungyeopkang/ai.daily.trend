@@ -12,6 +12,44 @@
   },
   "guides": [
     {
+      "id": "NEWS-008-G1",
+      "date": "2026-12-06",
+      "content_type": "open_source",
+      "category": "OPEN SOURCE AI",
+      "badge": "실전 사용법 · 자동설치",
+      "title": "Hugging Face 공식 모델 카드 — 알리바바 'Qwen4-35B-A3B' 오픈소스 공개",
+      "highlight": "100만 토큰",
+      "one_liner": "월 구독료나 외부 서버 전송 없이 내 노트북·맥에서 100만 토큰 문서와 사진·동영상을 무료로 분석할 수 있는 오픈소스 선택지가 열렸습니다.",
+      "how_to": [
+        "Ollama 또는 MLX/llama.cpp 최신 버전 설치",
+        "Qwen4-35B-A3B 양자화 모델 다운로드 및 실행",
+        "로컬 문서·사진·영상 프롬프트 입력 후 무료 분석"
+      ],
+      "use_cases": [
+        "월 구독료나 외부 서버 전송 없이 내 노트북·맥에서 100만 토큰 문서와 사진·동영상을 무료로 분석할 수 있는 오픈소스 선택지가 열렸습니다."
+      ],
+      "workflow": {
+        "input": "긴 PDF 보고서·이미지·동영상 파일 (최대 100만 토큰 컨텍스트)",
+        "output": "오프라인 로컬 환경에서 생성된 문서 요약·멀티모달 분석 결과",
+        "steps": [
+          "Ollama 또는 MLX/llama.cpp 최신 버전 설치",
+          "Qwen4-35B-A3B 양자화 모델 다운로드 및 실행",
+          "로컬 문서·사진·영상 프롬프트 입력 후 무료 분석"
+        ],
+        "tool": "Alibaba Qwen4-35B-A3B (Ollama / llama.cpp / MLX)"
+      },
+      "access": {
+        "plan": "Apache 2.0 오픈웨이트 (상업적 이용·로컬 자체 호스팅 무료)",
+        "price": "완전 무료 (로컬 실행 시 24~32GB 메모리 Mac/PC 권장)",
+        "region": "글로벌 (한국 이용 가능, Hugging Face·Ollama·MLX 지원)"
+      },
+      "source_type": "official",
+      "source_name": "Hugging Face 공식 모델 카드",
+      "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "setup_md_filename": "ai-skill-install.md",
+      "setup_md": "### Qwen4-35B-A3B 로컬 무료 실행 가이드 (Ollama / Hugging Face)\n\n```bash\n# 1) Ollama 설치 후 최신 버전 업데이트 (macOS / Windows / Linux)\nollama --version\n\n# 2) Hugging Face 공식 모델 확인 및 로컬 실행 (양자화 GGUF 모델 예시)\n# 공식 리포지토리: https://huggingface.co/Qwen/Qwen4-35B-A3B\nollama run hf.co/Qwen/Qwen4-35B-A3B\n\n# 3) Python (transformers / vLLM) 환경에서 직접 로드 시\npip install -U transformers accelerate\n```\n\n- **권장 사양:** 3~4비트 양자화 기준 24~32GB 통합 메모리 Mac 또는 24GB VRAM GPU\n- **라이선스:** Apache 2.0 (개인·상업적 이용 무료)\n"
+    },
+    {
       "id": "NEWS-007-G3",
       "date": "2026-12-05",
       "content_type": "open_source",
@@ -192,6 +230,75 @@
     }
   ],
   "briefings": [
+    {
+      "id": "NEWS-008-B2",
+      "date": "2026-12-06",
+      "content_type": "update",
+      "category": "PRACTICAL TOOL",
+      "badge": "카드뉴스 · 이슈",
+      "title": "Canva 공식 뉴스룸 — Canva Craft, 12장 레퍼런스 AI 디자인 출시",
+      "highlight": "최대 12장",
+      "summary": [
+        "제품 사진·로고·스케치·컬러 팔레트 등 최대 12장의 레퍼런스 이미지를 동시 입력",
+        "단순 스타일 변환이 아닌 AI가 레이아웃·텍스트 배치·이미지 역할을 먼저 설계 후 조합",
+        "결과물을 Canva Magic Layers로 글자와 개체 단위로 바로 수정해 실무 투입 가능"
+      ],
+      "why_it_matters": "내 제품 사진과 로고, 참고 스케치를 한 번에 넣고 글자까지 바로 고칠 수 있어 직장인·셀러·마케터의 홍보물 제작 시간이 크게 줄어듭니다.",
+      "access": {
+        "plan": "Canva Dream Lab 내 글로벌 공식 제공 및 퍼블릭 API 지원 (플랜별 생성 횟수 미확인)",
+        "price": "Canva 무료/유료 플랜별 차등 적용 (세부 생성 한도 미확인)",
+        "region": "글로벌 (한국 이용 가능)"
+      },
+      "source_type": "official",
+      "source_name": "Canva 공식 뉴스룸",
+      "source_url": "https://www.canva.com/newsroom/news/canva-craft-image-references/"
+    },
+    {
+      "id": "NEWS-008-B3",
+      "date": "2026-12-06",
+      "content_type": "update",
+      "category": "PHYSICAL AI",
+      "badge": "카드뉴스 · 이슈",
+      "title": "Tesla 2026 주주총회 공식 영상 — 테슬라, 옵티머스 연 100만 대 라인 구축 완료",
+      "highlight": "연 100만 대",
+      "summary": [
+        "테슬라 2026 연례 주주총회에서 옵티머스 프리몬트 대량 생산 라인 구축·가동 준비(commissioned) 공식 발표",
+        "연간 100만 대 생산 능력을 목표로 설계된 휴머노이드 로봇 전용 라인",
+        "부품 공급망 확충을 거쳐 2027년 4분기 양산 및 외부 판매 시작 목표 제시"
+      ],
+      "why_it_matters": "휴머노이드 로봇이 연구실 시연 단계를 넘어 실제 공장 대량 생산 라인과 구체적인 외부 판매 목표 시점(2027년 말)까지 공개된 전환점입니다.",
+      "access": {
+        "plan": "2027년 4분기 외부 일반 판매 목표 (공식 주총 영상 유튜브 무료 시청 가능)",
+        "price": "소비자 판매 가격 미확인",
+        "region": "프리몬트 공장 생산 라인 구축 완료 (한국 출시 일정 미확인)"
+      },
+      "source_type": "official",
+      "source_name": "Tesla 2026 주주총회 공식 영상",
+      "source_url": "https://www.youtube.com/watch?v=HuN0vGI3xok"
+    },
+    {
+      "id": "NEWS-008",
+      "date": "2026-12-06",
+      "content_type": "release",
+      "category": "빅테크 공식",
+      "badge": "Tier 1 · 이슈",
+      "title": "코딩 몰라도 윈도우에서 말 한마디로 앱 제작? MS 'Copilot Code' 공개",
+      "highlight": "윈도우 앱",
+      "summary": [
+        "말·엑셀·PDF로 윈도우 앱 즉시 제작",
+        "내 PC 로컬 저장 + 실행 전 승인 가드",
+        "현재 미·캐 프리뷰, 한국 일정 미확인"
+      ],
+      "why_it_matters": "코딩을 몰라도 엑셀·CSV·PDF 파일과 말 한마디만으로 일상 가계부·업무 대시보드·파일 정리 미니 툴을 윈도우 PC에서 바로 만들어 쓰기",
+      "access": {
+        "plan": "Windows Insider 프리뷰 + 개인용 Microsoft 365 Premium 또는 Pro 구독 (Copilot 앱 v157.0.4341.60 이상)",
+        "price": "Microsoft 365 Premium/Pro 유료 구독 필요 (세부 한국 요금 미확인)",
+        "region": "미국·캐나다 프리뷰 한정 출시 (한국 출시 일정 미확인)"
+      },
+      "source_type": "official",
+      "source_name": "S1",
+      "source_url": "https://blogs.windows.com/windows-insider/2026/12/04/copilot-code-preview-now-available-to-windows-insiders-build-the-tool-youve-been-wishing-for/"
+    },
     {
       "id": "NEWS-007-B1",
       "date": "2026-12-05",
