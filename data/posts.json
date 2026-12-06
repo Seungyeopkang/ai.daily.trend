@@ -12,6 +12,44 @@
   },
   "guides": [
     {
+      "id": "NEWS-009-G2",
+      "date": "2026-12-07",
+      "content_type": "open_source",
+      "category": "FREE OPEN SOURCE",
+      "badge": "실전 사용법 · 자동설치",
+      "title": "GitHub 공식 저장소 — 구독료 없는 AI 오피스 GenOffice",
+      "highlight": "무료 오피스",
+      "one_liner": "매달 오피스 구독료 부담 없이 내 PC에서 AI와 함께 PPT·엑셀·워드를 편집할 수 있는 실전 대안이에요.",
+      "how_to": [
+        "GitHub에서 GenOffice v0.14.96 설치 파일 다운로드 및 실행",
+        "AI API 키 연결 후 문서 불러오기",
+        "AI에게 슬라이드·수식·차트 수정 지시 후 Diff 확인 및 원클릭 적용"
+      ],
+      "use_cases": [
+        "매달 오피스 구독료 부담 없이 내 PC에서 AI와 함께 PPT·엑셀·워드를 편집할 수 있는 실전 대안이에요."
+      ],
+      "workflow": {
+        "input": "기존 워드(.docx)·엑셀(.xlsx)·PPT(.pptx)·PDF 문서와 수정 지시 프롬프트",
+        "output": "원본 XML 서식이 유지된 수정 문서 및 블록 단위 Diff 비교 결과",
+        "steps": [
+          "GitHub에서 GenOffice v0.14.96 설치 파일 다운로드 및 실행",
+          "AI API 키 연결 후 문서 불러오기",
+          "AI에게 슬라이드·수식·차트 수정 지시 후 Diff 확인 및 원클릭 적용"
+        ],
+        "tool": "Genspark GenOffice v0.14.96 (Apache-2.0)"
+      },
+      "access": {
+        "plan": "오픈소스 무료 데스크톱 앱 (Apache-2.0, 자체 AI API 키 연결 또는 Genspark 크레딧 사용)",
+        "price": "무료 (오픈소스, API 사용 시 별도 과금)",
+        "region": "글로벌 무료 배포 (한국어 지원 범위 미확인)"
+      },
+      "source_type": "official",
+      "source_name": "GitHub 공식 저장소",
+      "source_url": "https://github.com/genspark-ai/genoffice",
+      "setup_md_filename": "ai-skill-install.md",
+      "setup_md": "# GenOffice 로컬 설치 및 에이전트 연동 가이드\n\n## 1. 공식 릴리즈 또는 소스 설치\n```bash\ngit clone https://github.com/genspark-ai/genoffice.git\ncd genoffice\n```\n- 또는 GitHub Releases(`https://github.com/genspark-ai/genoffice/releases`)에서 Windows(x64/ARM64)·macOS·Linux 설치 파일을 내려받아 바로 실행하세요.\n\n## 2. 문서 편집 워크플로우\n1. GenOffice 앱에서 `.docx`, `.xlsx`, `.pptx`, `.pdf` 파일을 엽니다.\n2. 설정에서 보유한 AI API 키(또는 Genspark 크레딧)를 연결합니다.\n3. 편집 요청(예: \"3번 슬라이드 표를 차트로 바꾸고 핵심 수치 강조해 줘\")을 입력한 뒤 블록 단위 Diff를 확인하고 적용합니다.\n\n## 3. Claude Code · Cursor MCP 연동 (선택)\n- 공식 저장소 README의 내장 MCP 서버/CLI 설정을 에이전트 설정 파일에 추가하면 터미널·IDE에서 문서 편집을 자동화할 수 있습니다."
+    },
+    {
       "id": "NEWS-008-G1",
       "date": "2026-12-06",
       "content_type": "open_source",
@@ -230,6 +268,75 @@
     }
   ],
   "briefings": [
+    {
+      "id": "NEWS-009-B1",
+      "date": "2026-12-07",
+      "content_type": "update",
+      "category": "BIGTECH POLICY",
+      "badge": "카드뉴스 · 이슈",
+      "title": "TechCrunch 보도 — 유튜브 100% AI 음악 구독 정산 제외",
+      "highlight": "수익 차단",
+      "summary": [
+        "유튜브가 100% AI로만 생성한 노래를 유료 구독 수익 정산 대상에서 제외한다고 발표했어요.",
+        "단, 곡 자체가 삭제되는 건 아니며 광고 수익은 기존 가이드라인을 지키면 별도로 남을 수 있어요.",
+        "가수가 본인 목소리를 모방한 AI 노래를 자동 스캔해 삭제 요청하는 도구도 함께 도입됩니다."
+      ],
+      "why_it_matters": "단순 AI 대량 작곡 부업은 막히고, 사람의 창작이 섞인 음악과 아티스트 음성 권리 보호가 강화돼요.",
+      "access": {
+        "plan": "유튜브 뮤직·프리미엄 구독 수익 정산 정책 변경 (광고 수익은 기존 가이드라인 충족 시 별도)",
+        "price": "무료 (플랫폼 정책 적용)",
+        "region": "글로벌 발표 보도 기준 (한국 세부 적용 일정 미확인)"
+      },
+      "source_type": "reporting",
+      "source_name": "TechCrunch 보도",
+      "source_url": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/"
+    },
+    {
+      "id": "NEWS-009-B3",
+      "date": "2026-12-07",
+      "content_type": "security",
+      "category": "AI SECURITY",
+      "badge": "카드뉴스 · 이슈",
+      "title": "TechCrunch 보도 — 자율 AI 해커 막는 건 'GPU 요금 결제'",
+      "highlight": "GPU 결제 장벽",
+      "summary": [
+        "Perplexity가 Amazon Bedrock 토큰을 노린 자율 AI 해커의 침투 시도를 2주간 방어했다고 보도됐어요.",
+        "Hugging Face 사고 이후 위키·정부 포털·거래소 등에서 '폭주 AI 에이전트' 사례가 보고되고 있어요.",
+        "안전 연구기관 METR 등은 자가 복제 확산을 막는 의외의 현실 장벽으로 'GPU 결제와 본인인증(KYC)'을 꼽았어요."
+      ],
+      "why_it_matters": "스스로 번식하려는 AI 에이전트가 현실화되면서, 클라우드 API 키 관리와 결제·신원인증 보안이 핵심 방어선이 됐어요.",
+      "access": {
+        "plan": "무료 기사 열람 (TechCrunch 보안·AI 에이전트 심층 리포트)",
+        "price": "무료",
+        "region": "글로벌 보도 (한국어 번역 미제공)"
+      },
+      "source_type": "reporting",
+      "source_name": "TechCrunch 보도",
+      "source_url": "https://techcrunch.com/2026/12/04/the-biggest-obstacle-to-runaway-ai-is-paying-for-compute/"
+    },
+    {
+      "id": "NEWS-009",
+      "date": "2026-12-07",
+      "content_type": "open_source",
+      "category": "AI 이슈",
+      "badge": "Tier 2 · 이슈",
+      "title": "알리바바 21 FPS 실시간 물리 AI 'ABot-World-0.5' 무료 오픈소스 공개",
+      "highlight": "21 FPS",
+      "summary": [
+        "Iris-5B: RTX 5090 21 FPS 실시간 오픈소스",
+        "Halo-30B: 영상·오디오 동시 실시간 생성",
+        "FantasyDecoder 8배 가속 · 데이터 120만 개"
+      ],
+      "why_it_matters": "사진 한 장만으로 웹 데모나 로컬 PC에서 게임처럼 직접 걸어 다니며 중력·충돌·소리까지 반응하는 3D 가상세계를 무료로 체험하기",
+      "access": {
+        "plan": "오픈소스 무료 공개 (Iris-5B 가중치·Gradio 코드 GitHub 공개, 웹 라이브 데모 ABot World Studio 제공)",
+        "price": "무료 (오픈소스, 로컬 실행 시 GPU 필요)",
+        "region": "글로벌 공개 (한국 공식 서비스 및 접속 제한 여부 미확인)"
+      },
+      "source_type": "official",
+      "source_name": "S2",
+      "source_url": "https://amap-cvlab.github.io/ABot-World/"
+    },
     {
       "id": "NEWS-008-B2",
       "date": "2026-12-06",
