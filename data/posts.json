@@ -12,6 +12,82 @@
   },
   "guides": [
     {
+      "id": "NEWS-010-G2",
+      "date": "2026-12-08",
+      "content_type": "open_source",
+      "category": "오픈소스 AI 학습 툴",
+      "badge": "실전 사용법 · 자동설치",
+      "title": "GitHub (HKUDS) — 배울 주제를 게임으로, Game-Anything",
+      "highlight": "게임으로 공부",
+      "one_liner": "지루한 이론 암기 대신 코딩·경제·음악 같은 주제를 말로 게임화해 직접 플레이하며 익히는 무료 오픈소스입니다.",
+      "how_to": [
+        "GitHub 저장소 클론 또는 웹 플랫폼(agx.cool) 접속",
+        "학습하고 싶은 주제와 난이도 입력",
+        "AI가 생성한 게임 규칙·레벨을 직접 플레이하며 개념 체득"
+      ],
+      "use_cases": [
+        "지루한 이론 암기 대신 코딩·경제·음악 같은 주제를 말로 게임화해 직접 플레이하며 익히는 무료 오픈소스입니다."
+      ],
+      "workflow": {
+        "input": "배우고 싶은 학습 주제 또는 개념 설명 (예: 정렬 알고리즘, 화성학)",
+        "output": "웹 브라우저에서 바로 플레이하고 즉각 피드백을 받는 인터랙티브 학습 게임",
+        "steps": [
+          "GitHub 저장소 클론 또는 웹 플랫폼(agx.cool) 접속",
+          "학습하고 싶은 주제와 난이도 입력",
+          "AI가 생성한 게임 규칙·레벨을 직접 플레이하며 개념 체득"
+        ],
+        "tool": "HKUDS/Game-Anything (MIT 오픈소스)"
+      },
+      "access": {
+        "plan": "무료 오픈소스 (MIT 라이선스) + GameHub 웹 플랫폼 무료 체험",
+        "price": "무료 (로컬 실행 시 AI API 비용 별도)",
+        "region": "글로벌·한국 이용 가능"
+      },
+      "source_type": "official",
+      "source_name": "GitHub (HKUDS)",
+      "source_url": "https://github.com/HKUDS/Game-Anything",
+      "setup_md_filename": "ai-skill-install.md",
+      "setup_md": "```bash\n# 1. 저장소 클론 및 이동\ngit clone https://github.com/HKUDS/Game-Anything.git\ncd Game-Anything\n\n# 2. 의존성 설치 및 실행 (저장소 README 기준 환경변수 설정 후 실행)\n# 또는 설치 없이 웹에서 바로 체험: https://agx.cool/\n```"
+    },
+    {
+      "id": "NEWS-010-G3",
+      "date": "2026-12-08",
+      "content_type": "open_source",
+      "category": "AI 에이전트 스킬",
+      "badge": "실전 사용법 · 자동설치",
+      "title": "GitHub (xikhar) — 말·사진으로 6초 픽셀아트, pixelcore",
+      "highlight": "픽셀아트 스킬",
+      "one_liner": "그림 실력이 없어도 터미널 명령어 한 줄로 설치해 레트로 감성 픽셀아트 루프 영상과 게임 리소스를 만들 수 있습니다.",
+      "how_to": [
+        "터미널에서 `npx skills add xikhar/pixelcore` 실행해 스킬 설치",
+        "Claude Code 등 에이전트에 원하는 장면·분위기 또는 참고 이미지 전달",
+        "내장 WebGL2 엔진 렌더링을 거쳐 완성된 루프 애니메이션 저장"
+      ],
+      "use_cases": [
+        "그림 실력이 없어도 터미널 명령어 한 줄로 설치해 레트로 감성 픽셀아트 루프 영상과 게임 리소스를 만들 수 있습니다."
+      ],
+      "workflow": {
+        "input": "텍스트 프롬프트, 참고 사진 또는 거친 스케치",
+        "output": "광원·그림자가 물리적으로 반영된 6초 루프 픽셀아트 애니메이션(GIF/영상)",
+        "steps": [
+          "터미널에서 `npx skills add xikhar/pixelcore` 실행해 스킬 설치",
+          "Claude Code 등 에이전트에 원하는 장면·분위기 또는 참고 이미지 전달",
+          "내장 WebGL2 엔진 렌더링을 거쳐 완성된 루프 애니메이션 저장"
+        ],
+        "tool": "xikhar/pixelcore (MIT 오픈소스 스킬)"
+      },
+      "access": {
+        "plan": "무료 오픈소스 (MIT 라이선스, AI 에이전트 요금은 별도)",
+        "price": "무료",
+        "region": "글로벌·한국 이용 가능"
+      },
+      "source_type": "official",
+      "source_name": "GitHub (xikhar)",
+      "source_url": "https://github.com/xikhar/pixelcore",
+      "setup_md_filename": "ai-skill-install.md",
+      "setup_md": "```bash\n# Claude Code 등 AI 에이전트에 한 줄로 스킬 설치\nnpx skills add xikhar/pixelcore\n```\n\n```markdown\n# 에이전트 프롬프트 예시\n\"비 오는 오후 온실 풍경을 6초 루프 픽셀아트 애니메이션으로 만들어줘\"\n```"
+    },
+    {
       "id": "NEWS-009-G2",
       "date": "2026-12-07",
       "content_type": "open_source",
@@ -268,6 +344,52 @@
     }
   ],
   "briefings": [
+    {
+      "id": "NEWS-010-B1",
+      "date": "2026-12-08",
+      "content_type": "update",
+      "category": "무료 AI 마케팅 툴",
+      "badge": "카드뉴스 · 이슈",
+      "title": "Google 공식 블로그 — 구글 Pomelli 무료 홍보 영상 3종",
+      "highlight": "무료 홍보 영상",
+      "summary": [
+        "매장·제품 사진 몇 장만으로 브랜드 색상과 폰트가 자동 반영된 세로형 멀티씬 홍보 영상(Photo-to-Promo) 제작",
+        "스마트폰 원본 클립을 자동 편집해 자막·배경음악까지 입히는 하이라이트 릴(Highlight Reel) 지원",
+        "정지 사진 1장을 움직이는 SNS용 루핑 영상으로 바꾸는 모션 이미지(Motion Image) 기능 추가"
+      ],
+      "why_it_matters": "유료 편집 툴 없이 가게 사진 몇 장만으로 릴스·쇼츠용 홍보 영상을 바로 뽑아볼 수 있는 구글 무료 도구입니다.",
+      "access": {
+        "plan": "Google Labs 무료 실험 기능 (만 18세 이상)",
+        "price": "무료",
+        "region": "한국 포함 202개 국가·지역 지원 (영어 인터페이스 기준)"
+      },
+      "source_type": "official",
+      "source_name": "Google 공식 블로그",
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/pomelli-features-update/"
+    },
+    {
+      "id": "NEWS-010",
+      "date": "2026-12-08",
+      "content_type": "release",
+      "category": "AI 이슈",
+      "badge": "Tier 2 · 이슈",
+      "title": "알리바바 HappyWan 출시 — 사진 50장 넣고 45초 AI 영상 한 번에",
+      "highlight": "45초 원테이크",
+      "summary": [
+        "단일 패스 최대 45초 연속 생성",
+        "사진·영상·음성 총 70개 동시 참조",
+        "30개+ 언어 대사·BGM 동시 제작"
+      ],
+      "why_it_matters": "짧은 5~10초 컷을 억지로 이어 붙이지 않고, 사진·영상·음성 최대 70개를 한 번에 넣어 대사와 배경음악까지 들어간 45초짜리 완성 영상을 단일 패스로 제작한다.",
+      "access": {
+        "plan": "fal.ai 및 WaveSpeedAI 웹 플레이그라운드·API 종량제 (fal Agent 무료 체험 크레딧 제공)",
+        "price": "초당 종량제: 480p $0.05(45초 약 $2.25), 720p $0.10(45초 약 $4.50), 1080p $0.20~$0.25(45초 약 $9.00) / 출시 첫 주(12월 14일까지) fal API 50% 할인 (원화 정가 미공표)",
+        "region": "글로벌 제공 (한국 접속 가능)"
+      },
+      "source_type": "official",
+      "source_name": "S2",
+      "source_url": "https://www.prnewswire.com/news-releases/fal-launches-alibabas-happywan-ai-video-model-302959545.html"
+    },
     {
       "id": "NEWS-009-B1",
       "date": "2026-12-07",
