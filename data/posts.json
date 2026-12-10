@@ -12,6 +12,82 @@
   },
   "guides": [
     {
+      "id": "NEWS-013-G2",
+      "date": "2026-12-11",
+      "content_type": "howto",
+      "category": "실전 AI 스킬",
+      "badge": "실전 사용법 · 자동설치",
+      "title": "Google 공식 블로그 — 크롬 제미나이, 말로 만든 스킬 '자동 실행'",
+      "highlight": "자동 실행",
+      "one_liner": "매번 긴 프롬프트를 복사해 붙이지 않아도 내 업무 가이드나 식이제한을 크롬에 저장해 두면, 웹서핑 중 제미나이가 상황에 맞춰 알아서 꺼내 적용해 줘요.",
+      "how_to": [
+        "Chrome 데스크톱에서 `chrome://skills` 접속 또는 Gemini 채팅으로 원하는 지침 설명",
+        "PDF·CSV·Markdown 참고 파일 첨부 또는 기존 `SKILL.md` 폴더 가져오기",
+        "스킬별 자동 적용(Auto-use) 옵션을 켜고 웹페이지 탐색 시 자동 실행 확인"
+      ],
+      "use_cases": [
+        "매번 긴 프롬프트를 복사해 붙이지 않아도 내 업무 가이드나 식이제한을 크롬에 저장해 두면, 웹서핑 중 제미나이가 상황에 맞춰 알아서 꺼내 적용해 줘요."
+      ],
+      "workflow": {
+        "input": "내 업무 가이드(PDF/CSV)·취향 조건 또는 오픈 표준 SKILL.md 폴더",
+        "output": "보고 있는 웹페이지 맥락에 맞춰 내 기준이 자동 반영된 요약·비교·초안 결과",
+        "steps": [
+          "Chrome 데스크톱에서 `chrome://skills` 접속 또는 Gemini 채팅으로 원하는 지침 설명",
+          "PDF·CSV·Markdown 참고 파일 첨부 또는 기존 `SKILL.md` 폴더 가져오기",
+          "스킬별 자동 적용(Auto-use) 옵션을 켜고 웹페이지 탐색 시 자동 실행 확인"
+        ],
+        "tool": "Google Chrome (Gemini in Chrome Skills)"
+      },
+      "access": {
+        "plan": "Chrome 데스크톱 Gemini in Chrome 지원 사용자",
+        "price": "별도 유료 요금 언급 없음 (무료·유료 세부 조건 미확인)",
+        "region": "Gemini in Chrome 지원 지역 순차 롤아웃 (한국어·국내 계정 즉시 적용 여부 미확인)"
+      },
+      "source_type": "official",
+      "source_name": "Google 공식 블로그",
+      "source_url": "https://blog.google/products-and-platforms/products/chrome/gemini-chrome-skills-update/",
+      "setup_md_filename": "ai-skill-install.md",
+      "setup_md": "```markdown\n# Chrome Gemini 자동 적용 스킬 설정 (SKILL.md 표준)\n# 1. Chrome 주소창에 `chrome://skills` 입력 후 [Import] 또는 대화로 생성\n# 2. 아래 구조로 폴더를 준비해 가져오면 웹서핑 시 자동 실행(Auto-use) 가능\n\nmy-work-skill/\n├── SKILL.md\n└── references/\n    └── style-guide.pdf   # PDF, CSV, TXT, Markdown 등 참고 파일 첨부\n\n# SKILL.md 예시\n---\nname: weekly-shopping-and-work-filter\ndescription: 쇼핑·레시피·업무 웹페이지를 볼 때 내 기준표(references/)를 자동 대조해 핵심만 요약합니다.\n---\n1. 현재 열려 있는 웹페이지에서 가격·성분·핵심 조건을 추출하세요.\n2. `references/` 폴더의 내 기준표와 비교해 조건에 맞지 않는 항목을 먼저 표시하세요.\n3. 결과는 3줄 핵심 요약과 주의사항 1줄로 정리하세요.\n```"
+    },
+    {
+      "id": "NEWS-013-G3",
+      "date": "2026-12-11",
+      "content_type": "open_source",
+      "category": "오픈소스 AI",
+      "badge": "실전 사용법 · 자동설치",
+      "title": "GitHub (AmphionTeam) — 말 끊어도 0.08초 반응, 무료 음성 AI 'AmphionLive'",
+      "highlight": "0.08초",
+      "one_liner": "AI 말이 끝날 때까지 기다리지 않고 사람처럼 도중에 끼어들어 대화하는 실시간 양방향 음성 비서를 무료 오픈소스로 직접 구축해 볼 수 있어요.",
+      "how_to": [
+        "Linux x64·macOS arm64(또는 Windows WSL 2)와 Node.js 22.19+ 환경 준비",
+        "`git clone https://github.com/AmphionTeam/AmphionLive.git` 후 `./scripts/install.sh` 실행",
+        "PATH 등록 후 0.6B~9B 오픈 가중치 또는 작업 에이전트(Claude Code·Codex CLI)와 연동해 실행"
+      ],
+      "use_cases": [
+        "AI 말이 끝날 때까지 기다리지 않고 사람처럼 도중에 끼어들어 대화하는 실시간 양방향 음성 비서를 무료 오픈소스로 직접 구축해 볼 수 있어요."
+      ],
+      "workflow": {
+        "input": "실시간 마이크 음성 입력 (AI 발화 도중 끼어들기·수정 지시 포함)",
+        "output": "0.08초 단위로 말 끊기에 즉시 반응하며 백그라운드 에이전트 작업까지 동시 처리하는 음성 응답",
+        "steps": [
+          "Linux x64·macOS arm64(또는 Windows WSL 2)와 Node.js 22.19+ 환경 준비",
+          "`git clone https://github.com/AmphionTeam/AmphionLive.git` 후 `./scripts/install.sh` 실행",
+          "PATH 등록 후 0.6B~9B 오픈 가중치 또는 작업 에이전트(Claude Code·Codex CLI)와 연동해 실행"
+        ],
+        "tool": "AmphionLive-1.0 (GitHub / Hugging Face Apache-2.0)"
+      },
+      "access": {
+        "plan": "GitHub 소스코드·설치 스크립트 + Hugging Face 0.6B/1.7B/4B/9B 모델 가중치",
+        "price": "무료 오픈소스 (Apache-2.0 라이선스)",
+        "region": "글로벌 (한국어 지원 여부는 미확인)"
+      },
+      "source_type": "official",
+      "source_name": "GitHub (AmphionTeam)",
+      "source_url": "https://github.com/AmphionTeam/AmphionLive",
+      "setup_md_filename": "ai-skill-install.md",
+      "setup_md": "```bash\n# Prerequisites: Linux x64 or macOS arm64 (Windows는 WSL 2 + WSLg), Node.js 22.19+ 또는 24+\ngit clone https://github.com/AmphionTeam/AmphionLive.git\ncd AmphionLive\n./scripts/install.sh\nexport PATH=\"$HOME/.local/bin:$PATH\"\n```"
+    },
+    {
       "id": "NEWS-012-G3",
       "date": "2026-12-10",
       "content_type": "open_source",
@@ -420,6 +496,52 @@
     }
   ],
   "briefings": [
+    {
+      "id": "NEWS-013-B1",
+      "date": "2026-12-11",
+      "content_type": "release",
+      "category": "AI 영상",
+      "badge": "카드뉴스 · 이슈",
+      "title": "Black Forest Labs 공식 블로그 — 사진·음성 8개 참조, 4K 영상 'FLUX 3.1'",
+      "highlight": "8개 참조",
+      "summary": [
+        "이미지·영상·오디오 등 최대 8개 레퍼런스를 한 번에 조합해 컷이 바뀌어도 인물과 제품 일관성 유지",
+        "720p부터 최대 4K 해상도·24fps, 5~20초 길이 영상과 동기화된 사운드를 동시에 생성",
+        "출시 직후 Design Arena 멀티 이미지·멀티모달 레퍼런스 투 비디오 리더보드 1위 기록"
+      ],
+      "why_it_matters": "장면마다 캐릭터나 제품 얼굴이 달라지던 AI 영상의 약점을 8개 멀티 레퍼런스로 보완해, 1인 마케터와 크리에이터의 고화질 숏폼 제작 장벽을 크게 낮췄어요.",
+      "access": {
+        "plan": "Black Forest Labs API, FLUX Studio, fal.ai, Picsart 등 (무료 플랜 여부 미확인)",
+        "price": "API 기준 초당 약 $0.12부터 (Quality/Fast 모드)",
+        "region": "미확인"
+      },
+      "source_type": "official",
+      "source_name": "Black Forest Labs 공식 블로그",
+      "source_url": "https://bfl.ai/blog/flux-3-1-video"
+    },
+    {
+      "id": "NEWS-013",
+      "date": "2026-12-11",
+      "content_type": "release",
+      "category": "빅테크 공식",
+      "badge": "Tier 1 · 이슈",
+      "title": "앱 꺼도 밤새 일하는 AI 비서? 앤트로픽 클로드 듀엣 150개국 정식 출시",
+      "highlight": "밤새 일하는",
+      "summary": [
+        "앱 꺼도 전용 클라우드 VM에서 백그라운드 작업",
+        "메일·캘린더·Slack 연동 아침 브리핑·초안 작성",
+        "Pro~Team 추가 비용 없음 (한국 지원 미확인)"
+      ],
+      "why_it_matters": "내가 퇴근하고 앱을 닫은 뒤에도 AI가 밤사이 메일·캘린더·자료를 정리해 아침 브리핑으로 먼저 말을 걸어주고 업무 초안까지 만들어두게 하기",
+      "access": {
+        "plan": "Pro, Max, Ultra, Team 유료 플랜 포함 (Enterprise 프라이빗 베타 별도)",
+        "price": "추가 비용 없음 (기존 유료 플랜 기본 사용량 한도 공유)",
+        "region": "150개국 이상 (EEA·영국·스위스 제외, 한국 공식 지원 포함 여부 미확인)"
+      },
+      "source_type": "official",
+      "source_name": "S1",
+      "source_url": "https://claude.com/resources/articles/claude-duet"
+    },
     {
       "id": "NEWS-012-B1",
       "date": "2026-12-10",
