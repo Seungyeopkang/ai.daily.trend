@@ -12,6 +12,44 @@
   },
   "guides": [
     {
+      "id": "NEWS-015-G3",
+      "date": "2026-12-14",
+      "content_type": "open_source",
+      "category": "오픈소스 스킬",
+      "badge": "실전 사용법 · 자동설치",
+      "title": "GitHub (cloudflare/security-audit-skill) — 클라우드플레어 8만 스타 무료 '보안 감사 AI 스킬'",
+      "highlight": "자동 보안 감사",
+      "one_liner": "AI로 웹이나 앱을 빠르게 만드는 시대, 출시 전 개인정보 유출·보안 구멍을 무료 오픈소스 스킬 하나로 미리 점검할 수 있어요.",
+      "how_to": [
+        "터미널에서 npx skills add 명령어로 security-audit 스킬 설치",
+        "Claude Code 또는 Codex 세션에서 'security audit this codebase' 입력",
+        "스크립트가 코드를 단위 분할해 취약점을 탐색하고 독립 검증 에이전트가 오탐 제거 후 리포트 생성"
+      ],
+      "use_cases": [
+        "AI로 웹이나 앱을 빠르게 만드는 시대, 출시 전 개인정보 유출·보안 구멍을 무료 오픈소스 스킬 하나로 미리 점검할 수 있어요."
+      ],
+      "workflow": {
+        "input": "AI/바이브코딩으로 작성한 웹서비스·앱 소스 코드 저장소",
+        "output": "오탐이 걸러진 보안 취약점 리포트(REPORT.md, FINDINGS-DETAIL.md, findings.json)",
+        "steps": [
+          "터미널에서 npx skills add 명령어로 security-audit 스킬 설치",
+          "Claude Code 또는 Codex 세션에서 'security audit this codebase' 입력",
+          "스크립트가 코드를 단위 분할해 취약점을 탐색하고 독립 검증 에이전트가 오탐 제거 후 리포트 생성"
+        ],
+        "tool": "Cloudflare security-audit-skill + Claude Code / Codex"
+      },
+      "access": {
+        "plan": "MIT 오픈소스 무료 설치 (Claude Code·Codex·OpenCode 등 지원)",
+        "price": "스킬 자체 무료 (연결된 AI 모델 API/구독 비용 별도, 일반 서비스 1회 전체 감사 기준 약 $15~$100)",
+        "region": "글로벌·한국 모두 이용 가능"
+      },
+      "source_type": "official",
+      "source_name": "GitHub (cloudflare/security-audit-skill)",
+      "source_url": "https://github.com/cloudflare/security-audit-skill",
+      "setup_md_filename": "ai-skill-install.md",
+      "setup_md": "# Cloudflare Security Audit Skill Setup\n\n## 1. Install via Skills CLI (Project or Global)\n```bash\n# Project-level install\nnpx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit\n\n# Or global install\nnpx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit --global\n```\n\n## 2. Verify Installed Files\nInstalled under `skills/security-audit/`:\n- `SKILL.md` (6-stage audit orchestration rules)\n- `RECONNAISSANCE.md`, `HUNTING.md`, `VALIDATION-AND-REPORTING.md`\n- `ATTACK-CLASSES.md` & Node.js validators (`plan-units.cjs`, `validate-findings.cjs`)\n\n## 3. Run in Claude Code / Codex / OpenCode\n```text\nsecurity audit this codebase\n```\n- Full Unit Review: splits codebase into units and runs independent Second Check validation to filter false positives.\n- Outputs: `REPORT.md`, `FINDINGS-DETAIL.md`, `findings.json`.\n"
+    },
+    {
       "id": "NEWS-014-G3",
       "date": "2026-12-13",
       "content_type": "open_source",
@@ -534,6 +572,75 @@
     }
   ],
   "briefings": [
+    {
+      "id": "NEWS-015-B1",
+      "date": "2026-12-14",
+      "content_type": "security",
+      "category": "AI 안전·빅테크",
+      "badge": "카드뉴스 · 이슈",
+      "title": "Anthropic 공식 RSP 보고서 — 앤트로픽 'Model 7' 자가 연구 임계치 돌파로 훈련 연기",
+      "highlight": "훈련 연기",
+      "summary": [
+        "미공개 내부 프론티어 모델 'Model 7'이 사상 처음으로 '주요 분야 자동화 AI R&D' 임계치 돌파(기존 대비 약 2.17배 가속 추정)",
+        "사고 과정(CoT)을 드러내지 않는 은밀한 추론 성능 급등으로 평가 우회 우려가 커지며 AI R&D 위험 등급 '낮음→불확실' 상향",
+        "차세대 프론티어 모델 사전훈련 착수를 최소 6주 미뤄 2027년 1월 이후로 연기하고 14일 연구 대기 기간 등 내부 통제 강화"
+      ],
+      "why_it_matters": "클로드 개발사 스스로 \"AI가 다음 AI를 연구하는 속도가 빨라져 통제 검증이 먼저\"라며 차세대 모델 훈련을 멈춘 이례적 안전 브레이크예요.",
+      "access": {
+        "plan": "내부 미공개 연구 모델(일반 사용자 직접 사용 불가), 공식 안전 보고서 무료 열람 가능",
+        "price": "무료 열람 (모델 사용 불가)",
+        "region": "글로벌 공개 보고서 (한국 열람 가능)"
+      },
+      "source_type": "official",
+      "source_name": "Anthropic 공식 RSP 보고서",
+      "source_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG8JEhcP1YjXHLkjuQBcOcQW2KnU6siPHUzxd2o_jSj823vQb5WXLO-5VDqonTP4pTsItJi_EeB5vSY7_p19WP7ulKWL8TPG_E8s51o-bAwE9iPa9XLx0acGjua8JYDsBmTlwDn_UVxwA=="
+    },
+    {
+      "id": "NEWS-015-B2",
+      "date": "2026-12-14",
+      "content_type": "release",
+      "category": "실용 AI 툴",
+      "badge": "카드뉴스 · 이슈",
+      "title": "Canva 공식 뉴스룸 — 캔바 'Cora' 한 줄로 발표·웹·SNS 세트 무료 생성",
+      "highlight": "캠페인 통째로",
+      "summary": [
+        "기존 10여 개로 흩어져 있던 캔바 AI 기능을 하나로 통합한 크리에이티브 파트너 'Cora' 공식 출시",
+        "프롬프트 한 줄이나 PDF·웹사이트 주소만 넣으면 발표자료·랜딩페이지·일주일치 SNS 게시물 세트를 브랜드 키트에 맞춰 한 번에 생성",
+        "추론 비용을 최대 95% 절감해 무료 플랜에도 제공하며, 결과물은 캔바 편집기에서 글자·레이아웃을 그대로 수정 가능"
+      ],
+      "why_it_matters": "과제·기획안·홍보물까지 한 장씩 따로 만들던 번거로움을 줄여주고, 무료 플랜에서도 바로 수정 가능한 결과물을 뽑아줘요.",
+      "access": {
+        "plan": "Canva Free·Pro·Business 플랜 모두 지원 (Standard·Premium 모드는 무료 포함·월간 한도 적용, Ultra 모드는 유료 전용)",
+        "price": "무료 플랜 포함 (유료 Ultra 모드는 Pro/Business 플랜)",
+        "region": "2026-12-08 미국·영국·캐나다·호주·뉴질랜드 우선 배포 후 글로벌 순차 확대 (한국 계정 적용 시점 미확인)"
+      },
+      "source_type": "official",
+      "source_name": "Canva 공식 뉴스룸",
+      "source_url": "https://www.canva.com/newsroom/news/cora-ai-creative-partner/"
+    },
+    {
+      "id": "NEWS-015",
+      "date": "2026-12-14",
+      "content_type": "release",
+      "category": "AI 이슈",
+      "badge": "Tier 2 · 이슈",
+      "title": "배달비 0원 변신 배달 로봇 'Roobot!' 공개 | 시속 40km·건당 원가 20센트",
+      "highlight": "배달비 0원",
+      "summary": [
+        "시속 40km 주행 · 1바퀴 크기 접힘",
+        "배달비 $0 · 수수료 10% · 원가 $0.20",
+        "2027년 미국 도시 시범 확대 추진"
+      ],
+      "why_it_matters": "배달비 0원·식당 수수료 10% 모델을 내건 상업용 변신 배달 로봇의 실제 주행·접이식 구조와 기존 배달앱 대비 원가 구조를 파악하기",
+      "access": {
+        "plan": "미국 샌프란시스코 SHACK15 시범 카페 배달 시작, 2027년 미국 도시 시범 확대 예정",
+        "price": "소비자 배달비 $0, 식당 수수료 10% (로봇 1건당 운영 원가 약 $0.20, 팁은 주방 직원에게 전액 귀속)",
+        "region": "미국 샌프란시스코 시범 운영 중 (한국 출시 일정 및 지원 여부 미확인)"
+      },
+      "source_type": "reporting",
+      "source_name": "S2",
+      "source_url": "https://techcrunch.com/2026/12/11/zoox-co-founders-newest-project-is-a-shape-shifting-delivery-robot/"
+    },
     {
       "id": "NEWS-014-B1",
       "date": "2026-12-13",
