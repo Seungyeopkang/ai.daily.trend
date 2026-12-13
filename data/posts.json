@@ -12,6 +12,44 @@
   },
   "guides": [
     {
+      "id": "NEWS-014-G3",
+      "date": "2026-12-13",
+      "content_type": "open_source",
+      "category": "OPEN SOURCE SKILL",
+      "badge": "실전 사용법 · 자동설치",
+      "title": "GitHub (stablyai/orca) — 영상 멈추고 네모 쳐서 AI에게 수정 지시",
+      "highlight": "화면 네모 쳐서 지시",
+      "one_liner": "글로 설명하기 까다로운 영상·UI 수정 요청을 화면에 직접 표시해 여러 AI 에이전트에게 동시에 맡길 수 있는 무료 도구입니다.",
+      "how_to": [
+        "Orca 데스크톱·모바일 앱에 Claude Code·Codex 등 AI 에이전트 계정 연결",
+        "채팅에 연결된 영상을 수정할 장면에서 일시정지 후 프레임에 핀·네모 박스 표시",
+        "한 줄 수정 요청을 보내 여러 에이전트 결과를 비교하고 원하는 변경안 병합"
+      ],
+      "use_cases": [
+        "글로 설명하기 까다로운 영상·UI 수정 요청을 화면에 직접 표시해 여러 AI 에이전트에게 동시에 맡길 수 있는 무료 도구입니다."
+      ],
+      "workflow": {
+        "input": "수정이 필요한 앱 UI 녹화본 또는 작업 영상 + 화면 위 핀·네모 박스 주석",
+        "output": "여러 AI 에이전트가 비교·병합해 반영한 코드 및 UI 수정 결과물",
+        "steps": [
+          "Orca 데스크톱·모바일 앱에 Claude Code·Codex 등 AI 에이전트 계정 연결",
+          "채팅에 연결된 영상을 수정할 장면에서 일시정지 후 프레임에 핀·네모 박스 표시",
+          "한 줄 수정 요청을 보내 여러 에이전트 결과를 비교하고 원하는 변경안 병합"
+        ],
+        "tool": "Orca (stablyai/orca v1.4.307, MIT 오픈소스)"
+      },
+      "access": {
+        "plan": "MIT 라이선스 무료 오픈소스 (데스크톱 및 iOS·Android 지원, 연동할 Claude Code·Codex 등 AI 구독 계정은 별도 필요)",
+        "price": "무료 오픈소스 (연동 AI 모델 구독료 별도)",
+        "region": "로컬 설치형 앱 (한국 사용 제한 여부 미확인)"
+      },
+      "source_type": "firsthand",
+      "source_name": "GitHub (stablyai/orca)",
+      "source_url": "https://github.com/stablyai/orca",
+      "setup_md_filename": "ai-skill-install.md",
+      "setup_md": "# Orca 오픈소스 에이전트 워크스페이스 빠른 설치 가이드\n\n## 1. 저장소 클론 및 설치\n```bash\ngit clone https://github.com/stablyai/orca.git\ncd orca\n```\n\n## 2. 공식 릴리즈(v1.4.307) 앱 실행 및 에이전트 연동\n1. GitHub Releases(`https://github.com/stablyai/orca/releases`)에서 OS(Windows/macOS/Linux)별 설치 파일 다운로드 후 실행\n2. 보유한 AI 코딩 에이전트(Claude Code, Codex 등) 계정 연결 및 사용량 한도 자동 전환 설정\n3. 채팅에 작업 결과 영상이나 UI 녹화본을 첨부한 뒤 원하는 프레임에서 일시정지 → 핀/네모 박스로 수정 영역 표시 후 프롬프트 전달\n"
+    },
+    {
       "id": "NEWS-013-G2",
       "date": "2026-12-11",
       "content_type": "howto",
@@ -496,6 +534,75 @@
     }
   ],
   "briefings": [
+    {
+      "id": "NEWS-014-B1",
+      "date": "2026-12-13",
+      "content_type": "research",
+      "category": "AI RESEARCH",
+      "badge": "카드뉴스 · 이슈",
+      "title": "Meta FAIR 공식 데모 — 뇌 MRI 30초로 보던 영화·대사 복원",
+      "highlight": "30초 뇌 스캔",
+      "summary": [
+        "사람이 영화를 볼 때 찍은 30초 뇌 MRI(fMRI) 스캔만으로 당시 보고 듣던 영상·배경음·대사를 AI로 재구성",
+        "실험자 4명의 약 263시간 영화 시청 뇌 활동 데이터에 V-JEPA·CLIP·CLAP과 영상·오디오 생성 모델을 결합",
+        "메타는 사적 생각이나 기억을 읽는 독심술이 아닌 지각 자극의 큰 맥락을 복원하는 연구 단계라고 명시"
+      ],
+      "why_it_matters": "SF 속 뇌-컴퓨터 인터페이스(BCI)가 단순 이미지 복원을 넘어 영상·소리·대사 맥락까지 재구성하는 단계에 진입했습니다.",
+      "access": {
+        "plan": "연구 데모 웹사이트 무료 열람 (개인 fMRI 업로드 불가, 연구 코드는 논문 동료 심사 통과 후 공개 예정)",
+        "price": "무료 열람",
+        "region": "글로벌(한국 포함 웹 접속 가능)"
+      },
+      "source_type": "official",
+      "source_name": "Meta FAIR 공식 데모",
+      "source_url": "https://aidemos.atmeta.com/brain-perception-decoder"
+    },
+    {
+      "id": "NEWS-014-B2",
+      "date": "2026-12-13",
+      "content_type": "update",
+      "category": "EVERYDAY TOOL",
+      "badge": "카드뉴스 · 이슈",
+      "title": "Google 공식 블로그 — 제미나이 노트북, 환각 93% 줄고 웹 차단 추가",
+      "highlight": "환각 93% 감소",
+      "summary": [
+        "Gemini 4 추론 모델 적용으로 내부 평가(NotebookBench) 기준 환각 93% 감소, 출처 인용 빈도 21% 증가",
+        "스프레드시트·예산 자료 분석 시 AI가 직접 코드를 실행해 기존 대비 2배 더 정확하게 수치 계산",
+        "전 사용자 무료로 '웹 검색 끄기' 스위치 추가 — 내가 올린 PDF·강의자료 안에서만 엄격하게 답변 생성"
+      ],
+      "why_it_matters": "대학생·직장인이 보고서나 시험 공부에 쓸 때 외부 잡음 없이 내 파일 근거로만 정확하게 정리하는 실무 효율이 크게 높아졌습니다.",
+      "access": {
+        "plan": "'웹 검색 끄기' 스위치는 전 사용자 무료 제공, Gemini 4 모델 적용은 Google AI 유료 구독자 순차 배포",
+        "price": "웹 검색 끄기 스위치 무료 (Google AI 유료 플랜 국내 세부 가격 변동 미확인)",
+        "region": "글로벌 순차 배포 (한국 세부 일정 미확인)"
+      },
+      "source_type": "official",
+      "source_name": "Google 공식 블로그",
+      "source_url": "https://blog.google/innovation-and-ai/products/gemini-notebook/better-quality-speed-gemini-notebook/"
+    },
+    {
+      "id": "NEWS-014",
+      "date": "2026-12-13",
+      "content_type": "release",
+      "category": "빅테크 공식",
+      "badge": "Tier 1 · 이슈",
+      "title": "영상·소리 직접 이해하고 24시간 혼자 일하는 챗GPT (GPT-6.3 Astra)",
+      "highlight": "24시간",
+      "summary": [
+        "영상·음성 통째로 네이티브 이해",
+        "코딩 1위(67.3%) · 24시간 자율 실행",
+        "유료 한도 3배 · API 속도 25%↑"
+      ],
+      "why_it_matters": "영상·음성 파일을 그대로 올려 분석하고 최대 24시간짜리 장기 코딩·기획 작업을 챗GPT에 맡겨 끝내기",
+      "access": {
+        "plan": "ChatGPT Plus, Pro, Business, Enterprise 및 Codex 유료 플랜 순차 제공 (사용량 한도 기존 GPT-6.2 대비 3배 확대), Persistent Mode는 Codex 및 Responses API 제공",
+        "price": "API 입력 $8 / 출력 $40 (100만 토큰당, 캐시 입력 $0.40, 배치 50% 할인); ChatGPT 유료 구독 국내 원화 가격 변동은 미확인",
+        "region": "글로벌 순차 제공 (OpenAI Korea 공식 채널 한국어 소개 공개, 한국 세부 순차 배포 일정은 미확인)"
+      },
+      "source_type": "official",
+      "source_name": "S1",
+      "source_url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+    },
     {
       "id": "NEWS-013-B1",
       "date": "2026-12-11",
