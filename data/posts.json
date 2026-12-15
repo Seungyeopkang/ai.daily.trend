@@ -12,6 +12,44 @@
   },
   "guides": [
     {
+      "id": "NEWS-017-G3",
+      "date": "2026-12-16",
+      "content_type": "open_source",
+      "category": "OPEN SOURCE",
+      "badge": "실전 사용법 · 자동설치",
+      "title": "GitHub (walidboulanouar/freefall) — 말로 맥북 화면 클릭하는 무료 AI 'Freefall'",
+      "highlight": "무료 맥북 제어",
+      "one_liner": "고액 유료 구독 없이도 내 맥북에 로컬 AI를 연결해 반복 클릭과 앱 정리를 안전 게이트와 함께 자동화할 수 있습니다.",
+      "how_to": [
+        "1. macOS 터미널에서 Freefall 저장소를 클론하고 `make app`으로 메뉴바 앱 빌드",
+        "2. 앱 실행 후 화면 기록·손쉬운 사용·마이크 권한을 허용하고 Ollama 등 무료 로컬 모델 또는 API 키 연결",
+        "3. 메뉴바에서 말로 작업을 지시하고 위험 작업 승인 게이트·Esc 두 번 긴급 정지로 안전하게 제어"
+      ],
+      "use_cases": [
+        "고액 유료 구독 없이도 내 맥북에 로컬 AI를 연결해 반복 클릭과 앱 정리를 안전 게이트와 함께 자동화할 수 있습니다."
+      ],
+      "workflow": {
+        "input": "맥북에서 수행할 반복 작업 음성/텍스트 지시 (예: 폴더 정리, 브라우저 양식 입력)",
+        "output": "안전 확인 게이트(결제·삭제·전송 전 승인)를 거쳐 백그라운드에서 클릭·타이핑 자동 완료",
+        "steps": [
+          "1. macOS 터미널에서 Freefall 저장소를 클론하고 `make app`으로 메뉴바 앱 빌드",
+          "2. 앱 실행 후 화면 기록·손쉬운 사용·마이크 권한을 허용하고 Ollama 등 무료 로컬 모델 또는 API 키 연결",
+          "3. 메뉴바에서 말로 작업을 지시하고 위험 작업 승인 게이트·Esc 두 번 긴급 정지로 안전하게 제어"
+        ],
+        "tool": "Freefall (MIT Open Source) + Ollama/LM Studio 또는 외부 LLM API"
+      },
+      "access": {
+        "plan": "MIT 오픈소스 (Ollama/LM Studio 로컬 모델 무료 연동 또는 외부 API 키 연동)",
+        "price": "무료 (로컬 모델 연동 시 0원 / 외부 API 키 사용 시 종량제)",
+        "region": "한국 사용 가능 (macOS 14 이상)"
+      },
+      "source_type": "firsthand",
+      "source_name": "GitHub (walidboulanouar/freefall)",
+      "source_url": "https://github.com/walidboulanouar/freefall",
+      "setup_md_filename": "ai-skill-install.md",
+      "setup_md": "```bash\n# 사전 요구사항: macOS 14+, Python 3.11+ (또는 uv), Xcode Command Line Tools\nxcode-select --install\n\n# 1. 저장소 클론 및 이동\ngit clone https://github.com/walidboulanouar/freefall\ncd freefall\n\n# 2. Swift 메뉴바 앱 및 Python 에이전트 빌드\nmake app\n\n# 3. 앱 실행 후 화면 기록·손쉬운 사용·마이크 권한 허용 및 모델(Ollama/API) 연결\nopen app/build/Freefall.app\n```"
+    },
+    {
       "id": "NEWS-016-G3",
       "date": "2026-12-15",
       "content_type": "howto",
@@ -610,6 +648,75 @@
     }
   ],
   "briefings": [
+    {
+      "id": "NEWS-017-B1",
+      "date": "2026-12-16",
+      "content_type": "research",
+      "category": "BIGTECH POLICY",
+      "badge": "카드뉴스 · 이슈",
+      "title": "OpenAI 공식 블로그 — OpenAI, AI 완전 자율 진화 중단 선언",
+      "highlight": "속도 조절",
+      "summary": [
+        "OpenAI 정렬 총괄 카이 첸, 인간 개입 없는 '완전한 재귀적 자기개선(Full RSI)' 비추구 공식 선언",
+        "사내 RSI 팀 명칭을 'Research Intelligence'로 변경하고 인간의 이해·검증 능력 유지를 최우선 원칙으로 명시",
+        "AI 출력과 인간 검증 능력의 격차가 커지면 개발 속도를 늦추거나 중단할 준비가 되어 있다고 발표"
+      ],
+      "why_it_matters": "AI에게 판단을 모두 넘기는 '의존성 함정'을 피하고, 인간이 검증할 수 있는 속도를 지키겠다는 방향 전환입니다.",
+      "access": {
+        "plan": "OpenAI 공식 블로그 공개 아티클 (별도 요금제 없음)",
+        "price": "무료 열람",
+        "region": "글로벌 접속 가능 (영문 원문)"
+      },
+      "source_type": "official",
+      "source_name": "OpenAI 공식 블로그",
+      "source_url": "https://openai.com/index/preserving-human-understanding/"
+    },
+    {
+      "id": "NEWS-017-B2",
+      "date": "2026-12-16",
+      "content_type": "release",
+      "category": "AI VIDEO",
+      "badge": "카드뉴스 · 이슈",
+      "title": "PixVerse 공식 블로그 — 0.1초 단위 제어·60초 2K 'PixVerse V7'",
+      "highlight": "0.1초 타이밍",
+      "summary": [
+        "단일 생성으로 3~60초(롱테이크 베타 기준)·최대 2K 해상도 영상과 맞춤 오디오를 동시 생성",
+        "[0.5s] 같은 0.1초 단위 타임스탬프 프롬프트로 장면 전환·카메라 워크·효과음 타이밍 정밀 제어",
+        "텍스트·이미지·영상·오디오 레퍼런스를 한 번에 조합 가능하며 웹 무료 플랜은 매일 60크레딧 제공"
+      ],
+      "why_it_matters": "짧은 클립을 이어 붙이고 따로 소리 입히던 수고를 줄여, 타임스탬프만으로 30~60초 영상을 한 번에 구성합니다.",
+      "access": {
+        "plan": "웹·모바일 무료 플랜(매일 60크레딧) / 유료 Standard 플랜 / API 종량제",
+        "price": "무료(매일 60크레딧) / 유료 월 $10~ / API 초당 약 $0.036~$0.267",
+        "region": "한국 정식 지원 여부 미확인"
+      },
+      "source_type": "official",
+      "source_name": "PixVerse 공식 블로그",
+      "source_url": "https://pixverse.ai/blog/pixverse-unveils-v7-frontier-ai-video-model-with-greater-speed-precision-and-lower-cost"
+    },
+    {
+      "id": "NEWS-017",
+      "date": "2026-12-16",
+      "content_type": "release",
+      "category": "빅테크 공식",
+      "badge": "Tier 1 · 이슈",
+      "title": "포토샵처럼 악기·가사만 고치는 구글 무료 AI 작곡 툴, Lyria 4 출시",
+      "highlight": "포토샵처럼",
+      "summary": [
+        "구조·BPM 설계 후 45초~5분 48kHz 생성",
+        "드럼·보컬·가사·장르만 골라 부분 수정",
+        "Flow Music 무료 크레딧 · SynthID 적용"
+      ],
+      "why_it_matters": "비전공자도 스마트폰에 흥얼거린 멜로디나 텍스트만으로 48kHz 스튜디오급 5분 완성곡을 만들고, 드럼·보컬·가사 한 줄만 부분 수정해 유튜브·릴스 배경음과 나만의 음원을 직접 제작한다.",
+      "access": {
+        "plan": "Google Flow Music 무료·유료 플랜, Gemini 앱(Google AI Ultra 프리뷰), Gemini API",
+        "price": "Google Flow Music 무료(일일 크레딧·비상업적 용도) / 유료 플랜(외신 보도 기준 연 결제 시 월 약 $6~) / Gemini API 요청당 $0.10",
+        "region": "한국 정식 지원 여부 미확인"
+      },
+      "source_type": "official",
+      "source_name": "S1",
+      "source_url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/"
+    },
     {
       "id": "NEWS-016-B1",
       "date": "2026-12-15",
