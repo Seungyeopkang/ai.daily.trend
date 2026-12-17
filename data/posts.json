@@ -12,6 +12,44 @@
   },
   "guides": [
     {
+      "id": "NEWS-019-G3",
+      "date": "2026-12-18",
+      "content_type": "open_source",
+      "category": "OPEN SOURCE SKILL",
+      "badge": "실전 사용법 · 자동설치",
+      "title": "GitHub (11만+ 스타, HeyGen) — 말로 모션 영상 MP4 무료 제작 'HyperFrames'",
+      "highlight": "무료",
+      "one_liner": "고가 편집 툴을 못 다루는 비개발자·1인 크리에이터도 AI 에이전트에 스킬 한 줄만 설치해 모션 그래픽 MP4를 무료로 뽑을 수 있습니다.",
+      "how_to": [
+        "프로젝트 폴더에서 `npx skills add heygen-com/hyperframes` 실행 후 Core Skills 설치",
+        "Claude Code·Cursor·Gemini CLI 세션을 재시작해 `/hyperframes` 스킬 활성화",
+        "자연어로 10~30초 모션 영상 기획·레이아웃·자막을 지시하고 스튜디오 프리뷰로 확인 후 MP4 렌더링"
+      ],
+      "use_cases": [
+        "고가 편집 툴을 못 다루는 비개발자·1인 크리에이터도 AI 에이전트에 스킬 한 줄만 설치해 모션 그래픽 MP4를 무료로 뽑을 수 있습니다."
+      ],
+      "workflow": {
+        "input": "만들고 싶은 홍보 영상·모션 그래픽 콘셉트와 텍스트 프롬프트",
+        "output": "결정론적(deterministic)으로 렌더링된 고품질 모션 그래픽 MP4 영상 파일",
+        "steps": [
+          "프로젝트 폴더에서 `npx skills add heygen-com/hyperframes` 실행 후 Core Skills 설치",
+          "Claude Code·Cursor·Gemini CLI 세션을 재시작해 `/hyperframes` 스킬 활성화",
+          "자연어로 10~30초 모션 영상 기획·레이아웃·자막을 지시하고 스튜디오 프리뷰로 확인 후 MP4 렌더링"
+        ],
+        "tool": "HyperFrames (HeyGen 오픈소스) + Claude Code / Cursor / Gemini CLI"
+      },
+      "access": {
+        "plan": "무료 오픈소스(Apache-2.0, 로컬 설치 무료 / 클라우드 렌더링 API 별도)",
+        "price": "무료($0)",
+        "region": "글로벌(GitHub 오픈소스, 한국 포함 전 지역 사용 가능)"
+      },
+      "source_type": "official",
+      "source_name": "GitHub (11만+ 스타, HeyGen)",
+      "source_url": "https://github.com/heygen-com/hyperframes",
+      "setup_md_filename": "ai-skill-install.md",
+      "setup_md": "# HyperFrames Agent Skill Setup (Apache-2.0)\n\n## 1. AI 코딩 에이전트(Claude Code / Cursor / Codex / Gemini CLI)에 스킬 설치\n```bash\n# 프로젝트 루트 디렉터리에서 실행 후 'Core Skills' 선택\nnpx skills add heygen-com/hyperframes\n\n# (선택) Gemini CLI 익스텐션으로 설치 시\ngemini extensions install https://github.com/heygen-com/hyperframes --auto-update\n\n# 스킬 최신화(비대화형)\nnpx hyperframes skills update\n```\n\n## 2. 사용 방법\n1. 에이전트 세션을 재시작해 `SKILL.md`와 `/hyperframes` 명령을 인식시킵니다.\n2. 아래처럼 자연어로 모션 영상 제작을 지시합니다:\n   `/hyperframes 를 사용해서 9:16 세로형 10초 제품 소개 모션 그래픽 영상을 만들고 MP4로 렌더링해줘.`\n"
+    },
+    {
       "id": "NEWS-018-G3",
       "date": "2026-12-17",
       "content_type": "open_source",
@@ -686,6 +724,75 @@
     }
   ],
   "briefings": [
+    {
+      "id": "NEWS-019-B1",
+      "date": "2026-12-18",
+      "content_type": "release",
+      "category": "ROBOTICS AI",
+      "badge": "카드뉴스 · 이슈",
+      "title": "Physical Intelligence 공식 발표 — 낯선 주방서 7분 요리하는 로봇 AI 'π1'",
+      "highlight": "10배",
+      "summary": [
+        "언어 모델과 커스텀 비전 인코더에 로봇 행동을 1급 모달리티로 처음부터 공동 사전학습(Action-Native)",
+        "300개 이상 미학습 환경 벤치마크에서 작업 지속 시간 6분 53초(413초) 달성 — 이전 π0.7(39초) 대비 약 10배 향상",
+        "낯선 주방 요리·에스프레소 추출·장보기 정리·빨래 개기·납땜 조립까지 연속 자율 수행 데모 공개"
+      ],
+      "why_it_matters": "물건 하나 집던 로봇이 이제 낯선 집 주방에서 7분 가까이 스스로 요리하고 장본 식재료까지 정리하는 단계에 진입했습니다.",
+      "access": {
+        "plan": "개발자·기업 파트너 API 베타(클라우드 파인튜닝·호스팅 추론)",
+        "price": "미확인(파트너 API 베타, 일반 소비자 가격 미공개)",
+        "region": "미확인(한국 출시 일정 미공개)"
+      },
+      "source_type": "official",
+      "source_name": "Physical Intelligence 공식 발표",
+      "source_url": "https://pi.website/pi1"
+    },
+    {
+      "id": "NEWS-019-B2",
+      "date": "2026-12-18",
+      "content_type": "update",
+      "category": "EVERYDAY AI",
+      "badge": "카드뉴스 · 이슈",
+      "title": "Anthropic 공식 블로그 — 슬랙·지메일서 말로 바로 쓰는 클로드 'Quick Write'",
+      "highlight": "단축키",
+      "summary": [
+        "지메일·슬랙·메신저 입력창에서 단축키를 누르고 말하면 말버릇과 중간 정정(\"3시, 아니 4시\")을 자동 정리해 바로 입력",
+        "음성 지시만으로 상대와 상황에 맞는 톤의 답장을 즉시 작성해 복붙 번거로움 제거",
+        "Mac·Windows·Linux 데스크톱 앱 지원, 무료 플랜에서도 Quick Write와 기본 음성 모드 바로 사용 가능"
+      ],
+      "why_it_matters": "AI 채팅창을 오가며 복붙할 필요 없이 내가 쓰던 메일·슬랙 화면에서 단축키 하나로 말만 하면 문장이 완성됩니다.",
+      "access": {
+        "plan": "Quick Write 받아쓰기·기본 음성 모드: 무료(Free)·Pro·Max·Ultra 지원 / 음성 멀티태스킹·실시간 통역 베타: 유료 플랜",
+        "price": "무료 플랜 포함(유료 Claude Pro 월 $20부터)",
+        "region": "글로벌(받아쓰기 60개·음성 50개 언어 지원, 한국어 세부 범위 미확인)"
+      },
+      "source_type": "official",
+      "source_name": "Anthropic 공식 블로그",
+      "source_url": "https://claude.com/blog/talk-instead-of-type-with-claude-in-more-apps-and-languages"
+    },
+    {
+      "id": "NEWS-019",
+      "date": "2026-12-18",
+      "content_type": "release",
+      "category": "빅테크 공식",
+      "badge": "Tier 1 · 이슈",
+      "title": "인스타에 캡컷급 30초 AI 영상 기본 탑재? 메타 Muse Video 2 공개",
+      "highlight": "캡컷급 AI",
+      "summary": [
+        "사진 20장 참조 · 대사·효과음 동시 30초 영상",
+        "말로 조명·카메라 수정 · 외부 평가 3관왕",
+        "인스타·왓츠앱 무료 순차 적용 · API $0.08/초"
+      ],
+      "why_it_matters": "별도 전문 편집 앱 없이 인스타그램·왓츠앱·Muse 앱에서 레퍼런스 사진과 텍스트만으로 대사·효과음이 들어간 최대 30초짜리 릴스·홍보 영상을 만들고 말로 조명과 카메라 각도를 수정한다.",
+      "access": {
+        "plan": "Meta 앱(인스타그램·왓츠앱·메신저)·Muse 앱 무료 티어(주간 사용량 제한) 및 유료($20/$100) 순차 적용, Meta Model API 종량제",
+        "price": "앱 기본 무료(유료 $20/$100) / API: Muse Video 2 초당 $0.08(30초 약 $2.40), Muse Image 2 장당 $0.01",
+        "region": "글로벌 순차 적용(한국 앱 세부 출시 일정 미확인)"
+      },
+      "source_type": "official",
+      "source_name": "S1",
+      "source_url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/"
+    },
     {
       "id": "NEWS-018-B1",
       "date": "2026-12-17",
