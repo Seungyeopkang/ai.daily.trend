@@ -12,6 +12,44 @@
   },
   "guides": [
     {
+      "id": "NEWS-020-G3",
+      "date": "2026-12-19",
+      "content_type": "open_source",
+      "category": "무료 오픈소스 툴",
+      "badge": "실전 사용법 · 자동설치",
+      "title": "GitHub (fastrepl/anarlog) — AI 봇 초대 없이 무료 회의록 'Anarlog'",
+      "highlight": "봇 없이 무료 회의록",
+      "one_liner": "회의방에 'AI 봇이 입장했습니다' 알림 때문에 눈치 보던 직장인·대학생이 구독료 없이 내 PC에서 안전하게 회의록을 남길 수 있어요.",
+      "how_to": [
+        "Microsoft Store(Windows) 또는 GitHub Releases(macOS/Windows)에서 Anarlog v2.0.17 설치",
+        "설정에서 로컬 AI 엔진(Ollama 또는 LM Studio)이나 개인 API 키 연결",
+        "화상회의 중 녹음 버튼만 누르면 외부 AI 봇 참여 없이 자동 전사·요약 완료"
+      ],
+      "use_cases": [
+        "회의방에 'AI 봇이 입장했습니다' 알림 때문에 눈치 보던 직장인·대학생이 구독료 없이 내 PC에서 안전하게 회의록을 남길 수 있어요."
+      ],
+      "workflow": {
+        "input": "Zoom·Google Meet·Teams 화상회의 시스템 오디오 및 내 마이크 음성",
+        "output": "내 PC 로컬 SQLite에 저장된 실시간 회의 전사본, 핵심 요약 및 액션아이템",
+        "steps": [
+          "Microsoft Store(Windows) 또는 GitHub Releases(macOS/Windows)에서 Anarlog v2.0.17 설치",
+          "설정에서 로컬 AI 엔진(Ollama 또는 LM Studio)이나 개인 API 키 연결",
+          "화상회의 중 녹음 버튼만 누르면 외부 AI 봇 참여 없이 자동 전사·요약 완료"
+        ],
+        "tool": "Anarlog (fastrepl/anarlog) + Ollama / LM Studio"
+      },
+      "access": {
+        "plan": "Windows Microsoft Store·macOS 무료 설치 (v2.0.17, 선택형 클라우드 동기화 Anarlog Pro 별도)",
+        "price": "무료 (MIT 오픈소스, 로컬 Ollama·LM Studio 연동 시 $0)",
+        "region": "글로벌 무료 배포 (한국어 전사 정확도 상세는 미확인)"
+      },
+      "source_type": "official",
+      "source_name": "GitHub (fastrepl/anarlog)",
+      "source_url": "https://github.com/fastrepl/anarlog",
+      "setup_md_filename": "ai-skill-install.md",
+      "setup_md": "# Anarlog (봇 없는 무료 로컬 AI 회의록) 빠른 설치 가이드\n\n## 1. 앱 설치 (Windows / macOS)\n- **Windows (권장):** Microsoft Store에서 `Anarlog` 검색 후 무료 설치 (자동 업데이트 지원, 실행 시 Microsoft Visual C++ Redistributable 필요)\n- **수동 설치 (Windows / macOS):** GitHub Releases에서 `v2.0.17` 이상 설치 파일 다운로드\n  - URL: https://github.com/fastrepl/anarlog/releases\n\n## 2. 로컬 AI(Ollama) 무료 연동 (구독료 $0)\n```bash\n# 1) Ollama 설치 후 요약용 경량 모델 다운로드\nollama pull qwen2.5:7b\n\n# 2) Anarlog 실행 -> Settings -> LLM Provider에서 'Ollama' 선택\n# 3) Local endpoint: http://localhost:11434 입력 후 저장\n```\n\n## 3. 실전 사용법\n1. Zoom / Google Meet / Teams 회의 시작\n2. Anarlog에서 `New Note` -> 녹음 시작 (외부 AI 봇이 회의방에 입장하지 않음)\n3. 회의 종료 시 내 PC 로컬 SQLite에 전사본·핵심 요약·액션아이템 자동 저장\n"
+    },
+    {
       "id": "NEWS-019-G3",
       "date": "2026-12-18",
       "content_type": "open_source",
@@ -724,6 +762,75 @@
     }
   ],
   "briefings": [
+    {
+      "id": "NEWS-020-B1",
+      "date": "2026-12-19",
+      "content_type": "release",
+      "category": "빅테크 신기능",
+      "badge": "카드뉴스 · 이슈",
+      "title": "OpenAI 공식 블로그 — 카메라·화면 보며 동시 대화 'GPT-Live-1.2'",
+      "highlight": "실시간 영상통화 AI",
+      "summary": [
+        "스마트폰 카메라·화면 공유를 실시간으로 보며 동시에 듣고 말하는 풀듀플렉스(Full-Duplex) 모델 출시",
+        "ChatGPT Plus 이상 유료 플랜에 기본 탑재되며, 무료·Go 사용자에게도 음성 전용 경량 모델 'Quip' 제공",
+        "가구 조립·외국어 메뉴판·PC 오류 화면을 비추면 말 끊김 없이 코칭하며 한국어 포함 10종 신규 음성 지원"
+      ],
+      "why_it_matters": "말이 끝날 때까지 기다릴 필요 없이 영상통화하듯 폰 화면과 눈앞 상황을 보여주며 바로 도움받는 시대가 열렸어요.",
+      "access": {
+        "plan": "ChatGPT Plus·Pro·Business·Enterprise(실시간 영상·화면공유+음성), Free·Go(음성 전용 GPT-Live-1.2 Quip)",
+        "price": "ChatGPT 유료 플랜 포함 (무료 플랜은 음성 전용 Quip 무료) / API 음성 $0.05·영상 $0.07(분당)",
+        "region": "글로벌 순차 롤아웃 (한국어 포함 10종 신규 음성 추가, 한국 세부 도입 시점은 미확인)"
+      },
+      "source_type": "official",
+      "source_name": "OpenAI 공식 블로그",
+      "source_url": "https://openai.com/index/introducing-gpt-live-1-2-with-full-duplex-video/"
+    },
+    {
+      "id": "NEWS-020-B2",
+      "date": "2026-12-19",
+      "content_type": "release",
+      "category": "빅테크 모델",
+      "badge": "카드뉴스 · 이슈",
+      "title": "Google 공식 블로그 — 토큰 40% 줄인 초고속 'Gemini Helium'",
+      "highlight": "토큰 40% 절감",
+      "summary": [
+        "기존 Gemini 4 Hydrogen 후속으로 출력 토큰을 40% 이상 줄이면서 최대 약 251 tokens/s 초고속 응답 구현",
+        "100만 토큰 긴 문맥 처리, 자동 영상 이해, 강화된 프롬프트 인젝션 보안 방어 기능 기본 탑재",
+        "개발자 API뿐 아니라 일반 사용자가 매일 쓰는 Gemini 앱과 구글 문서·시트·슬라이드에도 순차 적용"
+      ],
+      "why_it_matters": "매일 쓰는 제미나이 앱과 구글 문서·시트 반응 속도가 빨라져 긴 영상 요약과 업무 정리 대기 시간이 크게 줄어들어요.",
+      "access": {
+        "plan": "Gemini 앱, Google AI Studio, Google Workspace(Docs·Sheets·Slides·Apps Script) 순차 적용 (무료·유료 플랜별 세부 한도는 미확인)",
+        "price": "Gemini 앱·Workspace 포함 / API 입력 $1.50·출력 $7.50(100만 토큰당)",
+        "region": "글로벌 순차 출시 (한국 세부 적용 시점은 미확인)"
+      },
+      "source_type": "official",
+      "source_name": "Google 공식 블로그",
+      "source_url": "https://blog.google/2026/12/introducing-gemini-helium.html"
+    },
+    {
+      "id": "NEWS-020",
+      "date": "2026-12-19",
+      "content_type": "open_source",
+      "category": "AI 이슈",
+      "badge": "Tier 4 · 이슈",
+      "title": "구독료 0원 24시간 AI 비서, 깃허브 27만 스타 Hermes Agent 모바일 앱 출시",
+      "highlight": "27만 스타",
+      "summary": [
+        "GitHub 27.4만+ 스타 · MIT 무료 오픈소스",
+        "PC·모바일 앱 + install.sh 간편 설치",
+        "SKILL.md · MEMORY.md 자가 학습"
+      ],
+      "why_it_matters": "코딩 없이 데스크톱과 스마트폰 앱에서 24시간 백그라운드로 일하고 스스로 업무 스킬을 학습하는 무료 개인 AI 비서 실행하기",
+      "access": {
+        "plan": "오픈소스 무료 (macOS·Windows Microsoft Store·Linux 데스크톱 앱 및 iOS·Android 모바일 앱, 개인 API 키·Ollama·Hermes Cloud 선택 연결)",
+        "price": "무료 (MIT 라이선스, 로컬 Ollama 연동 시 $0 / 클라우드 API·Hermes Cloud 이용 시 별도 과금)",
+        "region": "글로벌 배포 (한국어 세부 UI 지원 범위는 미확인)"
+      },
+      "source_type": "official",
+      "source_name": "S4",
+      "source_url": "https://github.com/NousResearch/hermes-agent"
+    },
     {
       "id": "NEWS-019-B1",
       "date": "2026-12-18",
