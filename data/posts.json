@@ -12,6 +12,44 @@
   },
   "guides": [
     {
+      "id": "NEWS-021-G3",
+      "date": "2026-12-20",
+      "content_type": "open_source",
+      "category": "FREE AI SKILL",
+      "badge": "실전 사용법 · 자동설치",
+      "title": "GitHub (Leonxlnx/cinetic) — 글 한 줄로 1080p60 홍보·숏폼 영상 뽑는 무료 AI 스킬",
+      "highlight": "1080p60",
+      "one_liner": "프리미어나 애프터이펙트 없이도 기획안 텍스트만으로 제품 런칭 영상과 9:16 숏폼을 무료로 뽑아낼 수 있어요.",
+      "how_to": [
+        "터미널에서 npx skills add Leonxlnx/cinetic으로 코딩 에이전트에 스킬 연결",
+        "Claude Code·Codex에 제품 설명과 원하는 영상 비율(16:9 / 9:16) 입력",
+        "에이전트가 대본·모션 그래픽·자막·오디오 싱크를 코드로 생성하고 로컬 렌더링 완료"
+      ],
+      "use_cases": [
+        "프리미어나 애프터이펙트 없이도 기획안 텍스트만으로 제품 런칭 영상과 9:16 숏폼을 무료로 뽑아낼 수 있어요."
+      ],
+      "workflow": {
+        "input": "제품 한 줄 설명 또는 기획안 텍스트",
+        "output": "1080p60 홍보 영상, 9:16 세로 숏폼 컷, 수정 가능한 애니메이션 코드",
+        "steps": [
+          "터미널에서 npx skills add Leonxlnx/cinetic으로 코딩 에이전트에 스킬 연결",
+          "Claude Code·Codex에 제품 설명과 원하는 영상 비율(16:9 / 9:16) 입력",
+          "에이전트가 대본·모션 그래픽·자막·오디오 싱크를 코드로 생성하고 로컬 렌더링 완료"
+        ],
+        "tool": "Cinetic v3.0 + Claude Code / Codex (MIT 오픈소스)"
+      },
+      "access": {
+        "plan": "MIT 라이선스 무료 오픈소스 (Python 3.10+·FFmpeg 로컬 실행, Claude Code·Codex 등 코딩 에이전트 연동)",
+        "price": "무료 (오픈소스)",
+        "region": "글로벌 (한국 사용 가능)"
+      },
+      "source_type": "official",
+      "source_name": "GitHub (Leonxlnx/cinetic)",
+      "source_url": "https://github.com/Leonxlnx/cinetic",
+      "setup_md_filename": "ai-skill-install.md",
+      "setup_md": "# Cinetic v3.0 — AI 모션 영상 제작 스킬 설치 가이드\n\n## 1. 사전 준비\n- Node.js (npx 실행용), Python 3.10+, FFmpeg 설치\n- Claude Code, Codex, Cursor 등 AI 코딩 에이전트 준비\n\n## 2. 스킬 1줄 설치\n```bash\nnpx skills add Leonxlnx/cinetic\n```\n또는 저장소 직접 클론:\n```bash\ngit clone https://github.com/Leonxlnx/cinetic.git\ncd cinetic\n```\n\n## 3. 에이전트 실행 프롬프트 예시\n```text\nCinetic 스킬을 사용해서 우리 서비스의 30초 제품 런칭 모션 영상을 만들어줘.\n- 핵심 메시지: [서비스 한 줄 설명]\n- 출력 포맷: 1080p60 가로본 1개 + 9:16 세로 숏폼 컷 1개\n- 자막과 배경음 싱크 포함, 수정 가능한 애니메이션 코드도 함께 저장해줘.\n```"
+    },
+    {
       "id": "NEWS-020-G3",
       "date": "2026-12-19",
       "content_type": "open_source",
@@ -762,6 +800,75 @@
     }
   ],
   "briefings": [
+    {
+      "id": "NEWS-021-B1",
+      "date": "2026-12-20",
+      "content_type": "research",
+      "category": "AI SCIENCE",
+      "badge": "카드뉴스 · 이슈",
+      "title": "Anthropic 공식 발표 — AI가 2달간 찾은 신약·유전자 가설 1억 달러 검증 지원",
+      "highlight": "1억 달러",
+      "summary": [
+        "두 달간 수천 개 Claude 에이전트가 공개 생물학 데이터를 자율 분석해 신약·유전자 가설 수백 건을 오픈 카탈로그로 공개했어요.",
+        "유전 암호 8글자 판독 가능성, 인간 뇌 미발견 유전자, 바이러스 후 자가면역 질환 RNA 스플라이싱 단서 등 미검증 유망 가설이 담겼습니다.",
+        "실제 실험실 검증을 위해 선정 과제당 현금 12만 달러와 Claude 크레딧 10만 달러 등 총 1억 달러 규모 보조금을 지원해요."
+      ],
+      "why_it_matters": "AI가 챗봇과 코딩을 넘어 수천 개 에이전트로 직접 난치병·생명과학 연구 단서를 발굴하는 단계에 들어섰어요.",
+      "access": {
+        "plan": "웹 카탈로그 무료 열람 / 연구 보조금은 선정 과제당 현금 12만 달러+Claude 크레딧 10만 달러(총 1억 달러, 비영리·학계 대상)",
+        "price": "무료 열람 (연구 보조금 별도 공모)",
+        "region": "글로벌 공개 (한국 열람 가능)"
+      },
+      "source_type": "official",
+      "source_name": "Anthropic 공식 발표",
+      "source_url": "https://www.anthropic.com/conjectures"
+    },
+    {
+      "id": "NEWS-021-B2",
+      "date": "2026-12-20",
+      "content_type": "release",
+      "category": "ROBOTICS",
+      "badge": "카드뉴스 · 이슈",
+      "title": "NVIDIA GEAR Lab 공식 페이지 — 카메라 눈만으로 계단 오르고 문 여는 엔비디아 휴머노이드 AI",
+      "highlight": "카메라만",
+      "summary": [
+        "엔비디아 GEAR 연구팀이 라이다나 사전 3D 지도 없이 머리와 손목 카메라만으로 움직이는 휴머노이드 통합 제어 AI 'SuperSONIC'을 공개했어요.",
+        "온보드 젯슨 토르(Jetson Thor)를 단 유니트리 G1 EDU 로봇이 낯선 실내에서 계단 오르기, 문·서랍 열기, 물건 정리까지 하나의 모델로 수행합니다.",
+        "복잡한 프로그래밍 없이 태블릿 화면 터치 마커나 짧은 텍스트 지시만으로 작업 명령을 내릴 수 있고, 코드와 가중치도 추후 오픈소스로 풀릴 예정이에요."
+      ],
+      "why_it_matters": "사전 지도 없이 카메라만으로 낯선 공간을 누비고 문·서랍까지 여는 범용 가정·현장 로봇 시대가 한 걸음 가까워졌어요.",
+      "access": {
+        "plan": "프로젝트 페이지·기술 보고서 무료 공개 (오픈소스 코드·가중치·태블릿 앱 추후 공개 예정)",
+        "price": "무료 공개 (오픈소스 예정)",
+        "region": "글로벌 공개 (한국 접속 제한 미확인)"
+      },
+      "source_type": "official",
+      "source_name": "NVIDIA GEAR Lab 공식 페이지",
+      "source_url": "https://nvlabs.github.io/SuperSONIC/"
+    },
+    {
+      "id": "NEWS-021",
+      "date": "2026-12-20",
+      "content_type": "release",
+      "category": "빅테크 공식",
+      "badge": "Tier 1 · 이슈",
+      "title": "말하면서 뒤에서 차트·웹·3D까지 동시에 만드는 AI | 미라 무라티 Inkling Interaction",
+      "highlight": "기다리는 AI",
+      "summary": [
+        "화면·카메라 실시간 공유 동시 대화",
+        "약 0.55초 응답 · 차트·웹·3D 병렬 생성",
+        "미국 18+ 무료 · 한국·API 대기자 명단"
+      ],
+      "why_it_matters": "내 PC 화면과 카메라를 AI에게 실시간 공유한 채 말로 대화하면서 동시에 3D 모델·차트·웹페이지 제작까지 백그라운드로 맡기기",
+      "access": {
+        "plan": "1회 최대 6분·일 15회 제한 / Interaction API 대기자 명단(Waitlist)",
+        "price": "무료 프리뷰 (미국 웹 Playground, 결제수단 인증 필요)",
+        "region": "미국 내 18세 이상 우선 공개 (한국 직접 이용 대기자 명단·정식 출시일 미확인)"
+      },
+      "source_type": "official",
+      "source_name": "S1",
+      "source_url": "https://thinkingmachines.ai/news/inkling-interaction/"
+    },
     {
       "id": "NEWS-020-B1",
       "date": "2026-12-19",
