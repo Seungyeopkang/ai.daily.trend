@@ -877,6 +877,29 @@
   ],
   "briefings": [
     {
+      "id": "NEWS-022-B2",
+      "date": "2026-12-22",
+      "content_type": "release",
+      "category": "FRONTIER DEMO",
+      "badge": "카드뉴스 · 이슈",
+      "title": "OpenAI 공식 블로그 — 오픈AI 'GPT-Ada', 말로 CPU·3D 씬 제작",
+      "highlight": "GPT-Ada",
+      "summary": [
+        "OpenAI가 2026년 12월 21일 선별 기업·연구기관용 초청 프로그램 'Voyager'와 첫 프런티어 모델 'GPT-Ada'를 공식 발표했어요.",
+        "텍스트 설명만으로 Blender에서 초당 480회 물리를 계산하는 3D 랠리카 씬을 만들고, RISC-V CPU 코어 설계 후 리눅스 부팅까지 시연했어요.",
+        "로봇 제어 데모에서는 59개 음표 중 12개를 틀리던 피아노 연주를 20분 피드백 만에 오차 0으로 스스로 교정하는 모습을 보여줬어요."
+      ],
+      "why_it_matters": "일반 ChatGPT 뒤편에서 이미 반도체 CPU 설계·물리 기반 3D 씬·로봇 독학 제어까지 다루는 비공개 프런티어 AI가 가동되고 있어요.",
+      "access": {
+        "plan": "초청 전용(Invite-only) 기업·연구 파트너십 프로그램 (Codex, OpenAI API, Amazon Bedrock 제한 프리뷰)",
+        "price": "미확인 (일반 소비자 요금제 미제공)",
+        "region": "글로벌 승인 파트너 대상 (한국 기업 이용 여부는 미확인)"
+      },
+      "source_type": "official",
+      "source_name": "OpenAI 공식 블로그",
+      "source_url": "https://openai.com/index/introducing-openai-voyager"
+    },
+    {
       "id": "NEWS-022-B1",
       "date": "2026-12-21",
       "content_type": "interview",
