@@ -12,6 +12,44 @@
   },
   "guides": [
     {
+      "id": "NEWS-024-G3",
+      "date": "2026-12-23",
+      "content_type": "open_source",
+      "category": "무료 오픈소스·보안",
+      "badge": "실전 사용법 · 자동설치",
+      "title": "GitHub (NVIDIA/NOCA) — 엔비디아 무료 안전 PC 조작 AI 'NOCA'",
+      "highlight": "안전 PC 조작",
+      "one_liner": "AI에게 내 PC 마우스·브라우저를 맡길 때 가장 걱정되던 비밀번호 유출과 엉뚱한 클릭 사고를 엔비디아 오픈소스 보안 구조로 막아줍니다.",
+      "how_to": [
+        "GitHub에서 NVIDIA/NOCA 저장소 클론 및 Operator Host에 LLM 엔드포인트(BYOM) 설정",
+        "에이전트 워커를 OpenShell 샌드박스에 격리하고 Target Machine 컨트롤러(데스크톱·브라우저·터미널) 연결",
+        "화면 변경 시 자동 클릭 거부(Stale Screen Prevention)와 완료 증거 검증을 거쳐 안전하게 작업 위임"
+      ],
+      "use_cases": [
+        "AI에게 내 PC 마우스·브라우저를 맡길 때 가장 걱정되던 비밀번호 유출과 엉뚱한 클릭 사고를 엔비디아 오픈소스 보안 구조로 막아줍니다."
+      ],
+      "workflow": {
+        "input": "자동화할 PC·브라우저 작업 지시 + 사용자 LLM API 키(또는 로컬 모델 엔드포인트)",
+        "output": "시크릿 유출·오클릭 없이 관측 증거가 검증된 안전한 컴퓨터 작업 완료 결과",
+        "steps": [
+          "GitHub에서 NVIDIA/NOCA 저장소 클론 및 Operator Host에 LLM 엔드포인트(BYOM) 설정",
+          "에이전트 워커를 OpenShell 샌드박스에 격리하고 Target Machine 컨트롤러(데스크톱·브라우저·터미널) 연결",
+          "화면 변경 시 자동 클릭 거부(Stale Screen Prevention)와 완료 증거 검증을 거쳐 안전하게 작업 위임"
+        ],
+        "tool": "NVIDIA NOCA (Apache 2.0 오픈소스 + OpenShell 샌드박스)"
+      },
+      "access": {
+        "plan": "Apache 2.0 무료 오픈소스 (BYOM — 사용자 LLM API 키 또는 로컬 모델 연동)",
+        "price": "무료 (연동 모델 API 사용료는 별도)",
+        "region": "전 세계 이용 가능 (한국 로컬/서버 환경 설치 가능)"
+      },
+      "source_type": "official",
+      "source_name": "GitHub (NVIDIA/NOCA)",
+      "source_url": "https://github.com/NVIDIA/NOCA",
+      "setup_md_filename": "ai-skill-install.md",
+      "setup_md": "# NVIDIA NOCA (Open Computer Agent) 설치 및 에이전트 적용 가이드\n\n> **주의:** NOCA는 AI 안전 연구·개발용 실험적 프레임워크입니다. 비밀번호·API 키가 격리된 OpenShell 샌드박스 환경에서 테스트하세요.\n\n## 1. 저장소 클론 및 준비\n```bash\ngit clone https://github.com/NVIDIA/NOCA.git\ncd NOCA\n```\n\n## 2. 핵심 아키텍처 확인 (3-도메인 분리)\n- **OpenShell Sandbox**: 에이전트 워커 실행 (파일·프로세스·네트워크 허용목록 적용, 시크릿 미포함)\n- **Operator Host**: CLI·모델 라우터·인증 시크릿 관리 (BYOM: OpenAI 호환 엔드포인트 / Claude / 로컬 LLM 연동)\n- **Target Machine**: 데스크톱(8000)·브라우저(8001)·터미널(8002) HTTPS 컨트롤러\n\n## 3. 에이전트 안전 규칙 (`SKILL.md` / 하네스 적용 원칙)\n- AI 모델의 자율 판단만 믿지 말고, **화면 변경 감지(Stale Screen Prevention)**와 **결정론적 경계 검사**를 모델 외부 하네스에 강제합니다.\n- 모든 작업 완료 선언 전 **관측 증거(Evidence-Based Completion)** 기록을 필수로 요구합니다.\n- 상세 설치 스크립트 및 컨트롤러 실행 옵션은 공식 저장소(`https://github.com/NVIDIA/NOCA`) README를 따릅니다."
+    },
+    {
       "id": "NEWS-022-G2",
       "date": "2026-12-21",
       "content_type": "open_source",
@@ -876,6 +914,75 @@
     }
   ],
   "briefings": [
+    {
+      "id": "NEWS-024-B1",
+      "date": "2026-12-23",
+      "content_type": "demo",
+      "category": "로보틱스·데모",
+      "badge": "카드뉴스 · 이슈",
+      "title": "Figure AI 공식 발표 — 로봇 400대 24시간 설거지, 5분마다 뇌 업뎃",
+      "highlight": "5분마다 뇌 업뎃",
+      "summary": [
+        "피규어AI가 3세대 휴머노이드(Figure 03) 400대를 가정용 싱크대·식기세척기에 투입한 실세계 강화학습 시설 'The Loop' 공개",
+        "로봇 400대가 24시간 설거지·식기 정리를 시행착오로 학습하며 성공·실패 데이터를 5분마다 중앙 서버로 업로드",
+        "미세조정된 최신 제어 모델을 5분 주기로 전체 로봇에 무선 업데이트(OTA)해 400대가 동시에 똑똑해지는 집단 학습 구현"
+      ],
+      "why_it_matters": "가정용 가사 로봇 상용화의 핵심이 '로봇 1대 훈련'에서 '400대 집단 5분 무선 동기화'로 넘어가고 있습니다.",
+      "access": {
+        "plan": "기업 연구 시설 공개 데모 (일반 판매 미해당)",
+        "price": "미공개 (상용 소비자 가격 미정)",
+        "region": "미국 연구 시설 공개 데모 (한국 출시 일정 미공개)"
+      },
+      "source_type": "official",
+      "source_name": "Figure AI 공식 발표",
+      "source_url": "https://www.figure.ai/news/the-loop"
+    },
+    {
+      "id": "NEWS-024-B2",
+      "date": "2026-12-23",
+      "content_type": "release",
+      "category": "빅테크 신기능",
+      "badge": "카드뉴스 · 이슈",
+      "title": "Google 공식 블로그 — 폰 한 손으로 클라우드 AI 에이전트 원격 지휘",
+      "highlight": "폰 한 손으로",
+      "summary": [
+        "노트북을 닫아둬도 구글 클라우드에서 계속 일하는 Remote Agents를 iOS·Android 네이티브 앱으로 실시간 관리",
+        "암호화 WebRTC·QR 페어링으로 내 데스크톱 작업까지 연결해 한 손으로 코드 diff 확인·터미널 승인·브라우저 프리뷰 점검",
+        "작업 완료나 사람 승인이 필요할 때만 푸시 알림을 보내 이동 중에도 스마트폰으로 바이브 코딩·AI 작업팀 지휘 가능"
+      ],
+      "why_it_matters": "이제 PC 앞에 앉아 있지 않아도 지하철이나 카페에서 스마트폰 한 손으로 클라우드 AI 에이전트에게 지시하고 승인할 수 있습니다.",
+      "access": {
+        "plan": "개인 구글 계정(@gmail.com) 및 일부 Workspace(Gemini Team 등) 지원",
+        "price": "앱 무료 다운로드 (계정 플랜 연동)",
+        "region": "EEA·영국·스위스 제외 지역 출시 (한국 포함 세부 지원 범위는 스토어 확인 필요)"
+      },
+      "source_type": "official",
+      "source_name": "Google 공식 블로그",
+      "source_url": "https://antigravity.google/blog/antigravity-mobile/"
+    },
+    {
+      "id": "NEWS-024",
+      "date": "2026-12-23",
+      "content_type": "release",
+      "category": "빅테크 공식",
+      "badge": "Tier 1 · 이슈",
+      "title": "카톡 20번 대신 AI끼리 약속? 메타 Muse Network 출시",
+      "highlight": "AI끼리 약속",
+      "summary": [
+        "내 AI와 친구 AI가 직접 약속·여행 일정 조율",
+        "승인한 지인만 연결, 격리 VM으로 일정 비공개",
+        "한국 Muse 기본 무료 · Network 적용은 미확인"
+      ],
+      "why_it_matters": "카톡·DM으로 번거롭게 시간 맞추지 않고 내 AI와 상대 AI가 캘린더를 조율해 저녁 약속과 여행 일정을 한 번에 잡기",
+      "access": {
+        "plan": "Muse 무료·Power·Maximum (Muse 앱·WhatsApp 순차 출시)",
+        "price": "기본 무료(주간 무료 토큰) / Power 월 29,000원 / Maximum 월 149,000원",
+        "region": "글로벌 순차 출시 (한국 Muse 기본 이용 가능, Muse Network 한국 적용 시점 미확인)"
+      },
+      "source_type": "official",
+      "source_name": "S1",
+      "source_url": "https://ai.meta.com/muse/"
+    },
     {
       "id": "NEWS-022-B2",
       "date": "2026-12-22",
