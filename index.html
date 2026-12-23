@@ -312,10 +312,14 @@
       padding: 0 3px;
     }
     .guide-desc {
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 600;
-      color: #334155;
-      line-height: 1.55;
+      color: #475569;
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
     .guide-preview-tags {
       display: flex;
@@ -800,10 +804,53 @@
       return map[String(st || "").toLowerCase()] || "";
     }
 
+    function compactChipText(raw, maxLen = 16) {
+      let s = String(raw || "").replace(/\([^)]*\)/g, "").replace(/\[[^\]]*\]/g, "").trim();
+      s = s.split(/[·,;—–|/]/)[0].trim();
+      if (!s || s === "미확인") return "";
+      return s.length > maxLen ? s.slice(0, maxLen).trim() + "…" : s;
+    }
+
     function formatAccessPills(acc) {
       if (!acc || typeof acc !== "object") return "";
-      const parts = [acc.price, acc.plan, acc.region].filter((v) => v && v !== "미확인");
-      return parts.map((p) => `<span class="mini-tag">${esc(p)}</span>`).join("");
+      const chips = [];
+      const priceRaw = String(acc.price || "");
+      if (priceRaw && priceRaw !== "미확인") {
+        if (priceRaw.includes("무료") && (priceRaw.includes("유료") || priceRaw.includes("구독") || priceRaw.includes("$") || priceRaw.includes("원"))) {
+          chips.push("💰 무료·유료");
+        } else if (priceRaw.includes("무료") || priceRaw.includes("0원")) {
+          chips.push("💰 무료");
+        } else {
+          const cp = compactChipText(priceRaw, 14);
+          if (cp) chips.push("💰 " + cp);
+        }
+      }
+      const planRaw = String(acc.plan || "");
+      if (planRaw && planRaw !== "미확인") {
+        const licMatch = planRaw.match(/(MIT|Apache\s*2\.0|GPL[^\s,)]*|AGPL[^\s,)]*|BSD[^\s,)]*|오픈소스|오픈웨이트)/i);
+        if (licMatch) {
+          chips.push("🔓 " + licMatch[1]);
+        } else {
+          const cp = compactChipText(planRaw, 14);
+          if (cp && !cp.includes("무료")) chips.push("📦 " + cp);
+        }
+      }
+      const regRaw = String(acc.region || "");
+      if (regRaw && regRaw !== "미확인") {
+        if (regRaw.includes("한국") && !regRaw.includes("미확인") && !regRaw.includes("불가")) {
+          chips.push("🇰🇷 한국 가능");
+        } else if (regRaw.includes("글로벌") || regRaw.includes("전 세계") || regRaw.includes("로컬")) {
+          chips.push("🌐 글로벌");
+        }
+      }
+      return chips.slice(0, 3).map((p) => `<span class="mini-tag">${esc(p)}</span>`).join("");
+    }
+
+    function isDuplicateText(a, b) {
+      const norm = (t) => String(t || "").replace(/\s+/g, "").replace(/[.,!?'"·\-]/g, "").toLowerCase();
+      const na = norm(a), nb = norm(b);
+      if (!na || !nb) return false;
+      return na === nb || na.includes(nb) || nb.includes(na);
     }
 
     function briefingCardHtml(b) {
@@ -837,34 +884,31 @@
       const stepsHtml = (g.how_to || [])
         .map((s, i) => `<li><span class="step-badge">STEP ${i + 1}</span><span>${esc(s)}</span></li>`)
         .join("");
-      const usesHtml = (g.use_cases || [])
+      const uniqueUses = (g.use_cases || []).filter((u) => !isDuplicateText(u, g.one_liner));
+      const usesHtml = uniqueUses
         .map((u) => `<li><span style="color:#CA8A04; font-weight:900;">✓</span><span>${esc(u)}</span></li>`)
         .join("");
       const mdBoxHtml = g.setup_md
         ? `
         <div class="md-box">
           <div style="flex:1; min-width:220px;">
-            <div style="font-size:14px; font-weight:900; color:#FACC15;">🤖 AI 자동 세팅 · 스킬 적용 (${esc(g.setup_md_filename || "setup.md")})</div>
-            <div style="font-size:13px; font-weight:600; color:#CBD5E1; margin-top:4px; line-height:1.45;">
-              다운로드 없이 <b>복사해서 Claude Code · Cursor · Antigravity · ChatGPT에 그대로 붙여넣으면</b> 자동으로 스킬·도구를 세팅해 줘요.
+            <div style="font-size:14.5px; font-weight:900; color:#FACC15;">🤖 AI 자동 세팅 · 원클릭 적용</div>
+            <div style="font-size:13px; font-weight:600; color:#CBD5E1; margin-top:4px; line-height:1.4;">
+              복사해서 <b>Claude · Cursor · ChatGPT</b>에 붙여넣으면 바로 세팅돼요.
             </div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="md-btn" id="detail-copy-md" type="button">📋 복붙해서 바로 세팅</button>
-            <button class="md-btn" id="detail-download-md" type="button">📥 .md 파일 받기</button>
+            <button class="md-btn" id="detail-download-md" type="button">📥 .md 받기</button>
           </div>
         </div>`
         : "";
 
       const accessPills = formatAccessPills(g.access);
       const srcBadge = formatSourceBadge(g.source_type);
-      const wf = g.workflow && (g.workflow.input || g.workflow.output)
-        ? `<div class="guide-preview-tags" style="margin-top:8px;">
-             ${g.workflow.input ? `<span class="mini-tag">입력: ${esc(g.workflow.input)}</span>` : ""}
-             ${g.workflow.output ? `<span class="mini-tag">결과: ${esc(g.workflow.output)}</span>` : ""}
-             ${accessPills}
-           </div>`
-        : (accessPills ? `<div class="guide-preview-tags" style="margin-top:8px;">${accessPills}</div>` : "");
+      const metaPillsHtml = accessPills
+        ? `<div class="guide-preview-tags" style="margin-top:10px;">${accessPills}</div>`
+        : "";
 
       const box = document.getElementById("detail-modal-box");
       box.innerHTML = `
@@ -874,29 +918,29 @@
               <span class="card-badge guide">${esc(g.category || "실전 사용법")}</span>
               <span class="card-date">${esc(g.date)}${srcBadge ? ` · ${srcBadge}` : ""}</span>
             </div>
-            <h3 style="font-size:23px; font-weight:900; line-height:1.3;">${renderTitle(g.title, g.highlight)}</h3>
-            <p style="font-size:14.5px; font-weight:600; color:#475569; margin-top:8px;">${esc(g.one_liner || "")}</p>
-            ${wf}
+            <h3 style="font-size:22px; font-weight:900; line-height:1.3;">${renderTitle(g.title, g.highlight)}</h3>
+            <p style="font-size:14.5px; font-weight:600; color:#475569; margin-top:8px; line-height:1.5;">${esc(g.one_liner || "")}</p>
+            ${metaPillsHtml}
           </div>
           <button class="modal-close" id="close-detail-modal" type="button">✕</button>
         </div>
 
+        ${mdBoxHtml}
+
         <div class="detail-section">
-          <div class="detail-label">⚡ 어떻게 사용하나요? (따라 하기)</div>
+          <div class="detail-label">⚡ 3단계 따라 하기</div>
           <ol class="step-list">${stepsHtml}</ol>
         </div>
 
         ${usesHtml ? `
           <div class="detail-section usecase">
-            <div class="detail-label">💡 이렇게 활용해 보세요!</div>
+            <div class="detail-label">💡 추천 활용 포인트</div>
             <ul class="step-list">${usesHtml}</ul>
           </div>` : ""}
 
-        ${mdBoxHtml}
-
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding-top:6px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding-top:4px;">
           <span style="font-size:13px; font-weight:700; color:#64748B;">출처 · ${esc(g.source_name || "")}</span>
-          ${g.source_url ? `<a class="social-btn" href="${esc(g.source_url)}" target="_blank" rel="noopener">공식 사이트 바로가기 ↗</a>` : ""}
+          ${g.source_url ? `<a class="social-btn" href="${esc(g.source_url)}" target="_blank" rel="noopener">공식 사이트 ↗</a>` : ""}
         </div>
       `;
 
