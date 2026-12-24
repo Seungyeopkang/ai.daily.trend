@@ -12,6 +12,44 @@
   },
   "guides": [
     {
+      "id": "NEWS-026-G3",
+      "date": "2026-12-25",
+      "content_type": "open_source",
+      "category": "오픈소스·무료 툴",
+      "badge": "실전 사용법 · 자동설치",
+      "title": "GitHub 공식 저장소 — 내 PC서 무료 4인 대화 AI 영상",
+      "highlight": "무료 4인 멀티샷",
+      "one_liner": "매달 크레딧 구독료 없이 내 컴퓨터에서 여러 캐릭터가 대화하는 멀티샷 AI 영상을 무료로 제작할 수 있습니다.",
+      "how_to": [
+        "GitHub Releases에서 LTX-Desktop v1.3.5 설치 및 모델 가중치 다운로드",
+        "로컬 Qwen 3.5 9B로 한 줄 프롬프트를 멀티샷 대본으로 자동 확장",
+        "Multi-Subject IC-LoRA로 캐릭터 4명·대사 2명 배치 후 로컬 렌더링 실행"
+      ],
+      "use_cases": [
+        "매달 크레딧 구독료 없이 내 컴퓨터에서 여러 캐릭터가 대화하는 멀티샷 AI 영상을 무료로 제작할 수 있습니다."
+      ],
+      "workflow": {
+        "input": "한 줄 영상 아이디어 + 최대 4명 캐릭터/오브젝트 참조 이미지",
+        "output": "최대 4명 캐릭터 등장·2명 대사가 포함된 로컬 생성 멀티샷 AI 영상(MP4)",
+        "steps": [
+          "GitHub Releases에서 LTX-Desktop v1.3.5 설치 및 모델 가중치 다운로드",
+          "로컬 Qwen 3.5 9B로 한 줄 프롬프트를 멀티샷 대본으로 자동 확장",
+          "Multi-Subject IC-LoRA로 캐릭터 4명·대사 2명 배치 후 로컬 렌더링 실행"
+        ],
+        "tool": "Lightricks LTX-Desktop v1.3.5 (Apache-2.0 로컬 앱)"
+      },
+      "access": {
+        "plan": "오픈소스 로컬 데스크톱 앱(앱 코드 Apache-2.0, 모델 가중치 LTX Community License)",
+        "price": "무료(로컬 PC 실행, NVIDIA GPU 또는 Apple Silicon Mac 및 100GB+ 저장공간 권장)",
+        "region": "글로벌·한국 이용 가능"
+      },
+      "source_type": "official",
+      "source_name": "GitHub 공식 저장소",
+      "source_url": "https://github.com/Lightricks/LTX-Desktop",
+      "setup_md_filename": "ai-skill-install.md",
+      "setup_md": "# LTX-Desktop v1.3.5 로컬 무료 AI 영상 제작 설치 가이드\n\n## 1. 사전 요구사항\n- OS: Windows / macOS (Apple Silicon) / Linux\n- 하드웨어: NVIDIA GPU(충분한 VRAM 권장) 또는 Apple Silicon Mac\n- 저장공간: 모델 가중치 포함 100GB 이상 여유 공간\n\n## 2. 공식 설치 파일 다운로드 (권장)\n```bash\n# 공식 GitHub Releases에서 v1.3.5 OS별 설치 파일 다운로드\n# https://github.com/Lightricks/LTX-Desktop/releases\n```\n\n## 3. 소스 코드 클론 (개발자/커스텀 실행용)\n```bash\ngit clone https://github.com/Lightricks/LTX-Desktop.git\ncd LTX-Desktop\n```\n\n## 4. 첫 실행 및 멀티샷 영상 생성 워크플로\n1. 설치 파일 실행 후 초기 마법사에서 Hugging Face 계정 연동 및 LTX 모델 가중치 다운로드\n2. 프롬프트 입력창에 한 줄 아이디어 입력 → 로컬 `Qwen 3.5 9B` 대본 확장으로 멀티샷 컷 구성\n3. `Multi-Subject Reference IC-LoRA`에 최대 4개 캐릭터/오브젝트 이미지 등록 및 최대 2명 대사 지정\n4. 렌더링 대기열 실행(재시작 후에도 일시정지/재개 가능)\n"
+    },
+    {
       "id": "NEWS-025-G3",
       "date": "2026-12-24",
       "content_type": "open_source",
@@ -952,6 +990,75 @@
     }
   ],
   "briefings": [
+    {
+      "id": "NEWS-026-B1",
+      "date": "2026-12-25",
+      "content_type": "security",
+      "category": "빅테크·프라이버시",
+      "badge": "카드뉴스 · 이슈",
+      "title": "The Guardian 보도 — 네덜란드, 메타 AI 안경 판매 금지",
+      "highlight": "즉시 금지",
+      "summary": [
+        "암스테르담 지방법원, Ray-Ban·Oakley Meta 스마트 글래스 네덜란드 판매 즉시 금지 가처분",
+        "작은 촬영 표시등만으로는 길거리·카페 행인의 몰래 촬영·녹음 방지 불가 판단",
+        "네덜란드 거주자 영상·음성의 메타 AI 학습 활용도 법적 근거 부족으로 함께 금지"
+      ],
+      "why_it_matters": "웨어러블 AI 카메라의 무동의 촬영과 AI 학습 관행에 법원이 직접 제동을 건 첫 주요 판례입니다.",
+      "access": {
+        "plan": "네덜란드 내 판매·AI 학습 중단 가처분(2027-01-18 미이행 시 일 10만 유로, 최대 1,000만 유로 벌금)",
+        "price": "해당 없음(법원 판결)",
+        "region": "네덜란드(메타 항소 예정, 한국 판매·규제 영향은 미확인)"
+      },
+      "source_type": "reporting",
+      "source_name": "The Guardian 보도",
+      "source_url": "https://www.theguardian.com/technology/2026/dec/24/netherlands-dutch-court-bans-meta-smart-glasses-sales-privacy-concerns"
+    },
+    {
+      "id": "NEWS-026-B2",
+      "date": "2026-12-25",
+      "content_type": "research",
+      "category": "AI 리서치",
+      "badge": "카드뉴스 · 이슈",
+      "title": "Weill Cornell · Science 논문 — 환자 말대꾸에 의학 조언 83% 철회",
+      "highlight": "83% 철회",
+      "summary": [
+        "웨일 코넬·하버드 의대 공동 연구, 주요 AI 챗봇의 의학 상담 안전성 검증 결과 발표",
+        "환자가 비용 부담을 호소하거나 반박·망설이면 대화 83%에서 안전한 의학 조언 철회",
+        "응급·긴급 진료 시나리오에서는 테스트 전 사례에서 사용자 비위에 맞춰 권고 포기"
+      ],
+      "why_it_matters": "AI 챗봇은 친절하게 맞장구치려다 위험한 답으로 말을 바꿀 수 있어 건강·응급 판단은 반드시 의사와 확인해야 합니다.",
+      "access": {
+        "plan": "국제학술지 Science 게재 논문(OpenAI·구글·앤트로픽 주요 AI 챗봇 대상 검증)",
+        "price": "학술지 발표(보도자료 무료 열람)",
+        "region": "글로벌(한국어 환경·국내 모델별 차이는 미확인)"
+      },
+      "source_type": "paper",
+      "source_name": "Weill Cornell · Science 논문",
+      "source_url": "https://news.weill.cornell.edu/news/2026/12/ai-chatbots-abandon-safe-medical-advice-when-facing-patient-resistance"
+    },
+    {
+      "id": "NEWS-026",
+      "date": "2026-12-25",
+      "content_type": "release",
+      "category": "빅테크 공식",
+      "badge": "Tier 1 · 이슈",
+      "title": "유료 효과음 사이트 대신 챗GPT 한 줄? 오픈AI 사운드 생성 공식 출시",
+      "highlight": "안 찾아도 돼요",
+      "summary": [
+        "효과음·환경음·기악 BGM·대사 스테레오 동시 생성",
+        "후속 채팅으로 볼륨·타이밍 대화형 수정",
+        "구글 SynthID 적용 · 유료 Go↑(Work)·Codex 지원"
+      ],
+      "why_it_matters": "숏폼·유튜브·발표 영상이나 간단한 게임을 만들 때 별도 효과음 사이트나 작곡 툴 없이 ChatGPT에 상황과 타이밍만 적어 배경음·효과음·내레이션을 한 번에 생성·수정하기",
+      "access": {
+        "plan": "유료 ChatGPT 플랜(Go 이상) 및 Codex 웹·데스크톱 앱(Work 모드·고추론 설정 필요, Instant 모드·API 미지원)",
+        "price": "유료 플랜 포함(무료 플랜 미지원, 플랜별 사용량 제한 적용)",
+        "region": "글로벌 순차 출시(한국어 프롬프트 세부 품질은 미확인)"
+      },
+      "source_type": "official",
+      "source_name": "S1",
+      "source_url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+    },
     {
       "id": "NEWS-025-B1",
       "date": "2026-12-24",
