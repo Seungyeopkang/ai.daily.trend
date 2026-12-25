@@ -12,6 +12,44 @@
   },
   "guides": [
     {
+      "id": "NEWS-027-G1",
+      "date": "2026-12-26",
+      "content_type": "open_source",
+      "category": "OPEN SOURCE",
+      "badge": "실전 사용법 · 자동설치",
+      "title": "GitHub (erfanzar/inferrax) — 맥북 23GB 램에서 95B 초대형 AI 무료 구동 'Inferrax'",
+      "highlight": "23GB 램 95B 구동",
+      "one_liner": "비싼 고용량 맥북으로 업그레이드하지 않아도 SSD 스트리밍 방식으로 초대형 MoE AI를 내 맥북에서 무료 로컬 실행할 수 있는 길을 열었습니다.",
+      "how_to": [
+        "GitHub에서 erfanzar/inferrax 저장소를 클론하고 Rust로 릴리스 빌드",
+        "지원하는 MoE 모델의 SafeTensors 가중치 경로와 GPU 전문가 캐시 상한선 지정",
+        "로컬 SSE API 서버를 실행해 코딩 에이전트나 채팅 클라이언트에 연결"
+      ],
+      "use_cases": [
+        "비싼 고용량 맥북으로 업그레이드하지 않아도 SSD 스트리밍 방식으로 초대형 MoE AI를 내 맥북에서 무료 로컬 실행할 수 있는 길을 열었습니다."
+      ],
+      "workflow": {
+        "input": "로컬에 저장된 MLX SafeTensors 형식의 초대형 MoE 모델(예: Mistral-Large-5-95B)",
+        "output": "스왑 없이 23GB대 램으로 동작하는 OpenAI·Anthropic 호환 무료 로컬 AI API 서버",
+        "steps": [
+          "GitHub에서 erfanzar/inferrax 저장소를 클론하고 Rust로 릴리스 빌드",
+          "지원하는 MoE 모델의 SafeTensors 가중치 경로와 GPU 전문가 캐시 상한선 지정",
+          "로컬 SSE API 서버를 실행해 코딩 에이전트나 채팅 클라이언트에 연결"
+        ],
+        "tool": "Inferrax (Rust + Apple Metal 4.1)"
+      },
+      "access": {
+        "plan": "오픈소스 (MIT 라이선스, Apple Silicon Mac / Metal 4.1 전용)",
+        "price": "무료 (GitHub 오픈소스, 외부 API 비용 0원)",
+        "region": "글로벌 (한국 이용 가능)"
+      },
+      "source_type": "official",
+      "source_name": "GitHub (erfanzar/inferrax)",
+      "source_url": "https://github.com/erfanzar/inferrax",
+      "setup_md_filename": "ai-skill-install.md",
+      "setup_md": "# Inferrax 로컬 설치 및 실행 가이드 (Apple Silicon Mac)\n\n## 1. 사전 준비\n- Apple Silicon Mac (Metal 4.1 지원 macOS 환경)\n- Rust 툴체인 (`curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh`)\n\n## 2. 저장소 클론 및 릴리스 빌드\n```bash\ngit clone https://github.com/erfanzar/inferrax.git\ncd inferrax\ncargo build --release\n```\n\n## 3. MLX SafeTensors 모델 연결 및 로컬 API 서버 실행\n```bash\n# 실행 옵션 확인 (모델 경로 및 전문가 캐시 상한선 지정)\n./target/release/inferrax --help\n\n# OpenAI / Anthropic 호환 로컬 SSE API 서버 실행 후\n# Cursor, Claude Code, 로컬 클라이언트의 Base URL을 http://localhost:<포트>/v1 으로 연결\n```\n\n> 참고: 모델별 권장 캐시 상한(예: 19 GiB 캡)과 지원 아키텍처(Mistral Large 5, Qwen4 MoE, Qwen3.5 등)는 공식 README를 확인하세요."
+    },
+    {
       "id": "NEWS-026-G3",
       "date": "2026-12-25",
       "content_type": "open_source",
@@ -990,6 +1028,75 @@
     }
   ],
   "briefings": [
+    {
+      "id": "NEWS-027-B2",
+      "date": "2026-12-26",
+      "content_type": "security",
+      "category": "BIGTECH POLICY",
+      "badge": "카드뉴스 · 이슈",
+      "title": "X 공개 제안 보도 — 샘 올트먼, 'AI 지능 상한선' 및 연방 AI 규제 기구 촉구",
+      "highlight": "AI 지능 상한선",
+      "summary": [
+        "샘 올트먼 오픈AI CEO가 12월 23일 X를 통해 'AI 모델이 일부 핵심 영역에서 이미 인간보다 똑똑해졌다'며 미국 연방 AI 전담 기구 신설을 촉구",
+        "최첨단 프론티어 연구소 대상으로 ▲공통 역량 제한 ▲안전성 입증(Safety Case) 의무화 ▲인간 대비 AI 지능 상한선(Intelligence Caps) 도입 등 5대 원칙 제안",
+        "주(State)별 파편화된 규제 대신 단일 연방 기준을 적용하고 향후 국제 안전·보안 표준까지 주도해야 한다고 강조"
+      ],
+      "why_it_matters": "챗GPT를 만든 오픈AI 수장이 직접 '인간 대비 AI 지능 상한제'를 꺼내 들면서, 향후 AI 성능 경쟁과 안전 규제의 기준점이 본격적으로 논의되기 시작했습니다.",
+      "access": {
+        "plan": "미확인 (미국 연방 AI 규제 기구 신설 촉구 CEO 공개 제안)",
+        "price": "해당 없음 (정책 제안 보도)",
+        "region": "미국 연방 규제 제안 (글로벌 AI 업계 영향)"
+      },
+      "source_type": "reporting",
+      "source_name": "X 공개 제안 보도",
+      "source_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGekEHK_uDKXLB1zrLt9M6wf873BpwtWv3Tujk8zTdcBD8jf0VHJfTRTtq7s4_OAnnNW53X2X3l-rbN9Si40NHqrAxEY5P2CzU9-NupYFefENOY24s_QGJJcM5nIdAjocUyZAwaXOXaBORltBtc7ypJSVrzK3QKyfF0NNJMoyrpuk08EytS23ttJGUaKdeW6UZ7l08U--twrSTdTTvK01EqIkXqcAr6oaU5p4K1_bdmBBwetitsBkF3y2ULuwGXScTrHQ=="
+    },
+    {
+      "id": "NEWS-027-B3",
+      "date": "2026-12-26",
+      "content_type": "update",
+      "category": "BIGTECH MODEL",
+      "badge": "카드뉴스 · 이슈",
+      "title": "xAI 로드맵 보도 — xAI, GPU 22만 개로 3.6T '루프 모델' 훈련 & Grok 4.8 교체",
+      "highlight": "3.6조 루프 모델",
+      "summary": [
+        "xAI가 크리스마스이브(12월 24일) 엔비디아 GB300 칩 22만 개와 자체 C/C++ 훈련 스택을 투입해 3.6조 파라미터 '루프 모델(k=2)' 학습에 돌입",
+        "기존 JAX 스택으로 6개월 이상 걸릴 3.6T 학습을 자체 C/C++ 스택으로 약 20일 수준까지 단축했다고 밝힘",
+        "기존 1.7T 비루프 모델 계획을 폐기하고 성능이 앞선 1.8T 루프 모델을 'Grok 4.8'로 앞당겨 배치해 크리스마스 직후 베타 출시 예고"
+      ],
+      "why_it_matters": "단순 파라미터 크기 경쟁을 넘어 추론을 반복하는 '루프 모델' 구조와 초대형 교사 AI 학습 방식이 차세대 프론티어 모델 경쟁의 핵심으로 떠올랐습니다.",
+      "access": {
+        "plan": "Grok 4.8 베타는 크리스마스 직후 공개 예정(요금제·한국 세부 조건 미확인), 3.6T 모델은 내부 교사·RL 평가용",
+        "price": "미확인",
+        "region": "미확인"
+      },
+      "source_type": "reporting",
+      "source_name": "xAI 로드맵 보도",
+      "source_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHomRZEKUdnhSV0Zgpch0tQYddmZ1KAvSC7ZTCKs9koB9YRqA04GqC9FfX8fQCRcBIL_IzakcQ3WkhiIxcyqCHlvdv0RQCz3Fe2LtuV_JXJJTvuolquqpstjLapGUdfD3EF_1ERsuU1otGUq38wY_Vg4MP4314L6WNHachs5HLT"
+    },
+    {
+      "id": "NEWS-027",
+      "date": "2026-12-26",
+      "content_type": "howto",
+      "category": "AI 이슈",
+      "badge": "Tier 3 · 이슈",
+      "title": "웹 주소 한 줄로 회사 PPT 디자인 자동 복제하는 무료 AI 툴 (감마 Brand Import)",
+      "highlight": "PPT 복제",
+      "summary": [
+        "Add brand에 URL 입력 → 브랜드 보드 자동 추출",
+        "Customize > Skills 저장 → '/'로 반복 보고서 호출",
+        "Free 400 크레딧·한국어 포함 40개+ 언어 무료 시작"
+      ],
+      "why_it_matters": "발표자료·주간보고서 만들 때마다 회사 로고·폰트·색상과 양식을 맞추느라 시간을 쓰던 직장인·대학생이 웹사이트 주소만 넣어 브랜드 킷을 자동 생성하고, 자주 쓰는 보고서 양식을 '/' 단축 명령으로 반복 생성한다.",
+      "access": {
+        "plan": "Free(가입 시 400 크레딧 1회 제공, 프롬프트당 최대 10슬라이드·워터마크 포함) / Plus / Pro / Ultra / Team 전체 플랜에서 Brand Import 및 Custom Skills 순차 제공",
+        "price": "무료 시작 가능 (유료 Plus 월 약 $9~$12, Pro 월 약 $18~$25 수준)",
+        "region": "글로벌 지원 (한국어 포함 40개 이상 언어 지원)"
+      },
+      "source_type": "official",
+      "source_name": "S3",
+      "source_url": "https://gamma.app"
+    },
     {
       "id": "NEWS-026-B1",
       "date": "2026-12-25",
