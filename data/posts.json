@@ -12,6 +12,44 @@
   },
   "guides": [
     {
+      "id": "NEWS-028-G1",
+      "date": "2026-12-27",
+      "content_type": "open_source",
+      "category": "FREE TOOL",
+      "badge": "실전 사용법 · 자동설치",
+      "title": "GitHub 공식 릴리스 (deepbeepmeep/WanGP) — 클릭 한 번에 누끼·3D 회전까지 무료 AI 편집기 'WanDini'",
+      "highlight": "포토샵 대체 무료 AI",
+      "one_liner": "유료 포토샵 없이 내 PC에서 레이어 분리·배경 복원·3D 회전 편집까지 무료로 처리할 수 있습니다.",
+      "how_to": [
+        "WanGP v24.00 로컬 웹 UI(wgp.py) 실행 후 WanDini 탭 열기",
+        "SAM 3.1 클릭·텍스트로 피사체 누끼 분리 및 자동 배경 복원 적용",
+        "필요 시 2D 피사체를 3D 텍스처 메시(.GLB)로 변환해 각도 조정 후 저장"
+      ],
+      "use_cases": [
+        "유료 포토샵 없이 내 PC에서 레이어 분리·배경 복원·3D 회전 편집까지 무료로 처리할 수 있습니다."
+      ],
+      "workflow": {
+        "input": "편집할 인물·제품 사진 1장",
+        "output": "레이어 분리·배경 복원 이미지 및 회전 가능한 3D 메시(.GLB)",
+        "steps": [
+          "WanGP v24.00 로컬 웹 UI(wgp.py) 실행 후 WanDini 탭 열기",
+          "SAM 3.1 클릭·텍스트로 피사체 누끼 분리 및 자동 배경 복원 적용",
+          "필요 시 2D 피사체를 3D 텍스처 메시(.GLB)로 변환해 각도 조정 후 저장"
+        ],
+        "tool": "deepbeepmeep/WanGP v24.00 (WanDini)"
+      },
+      "access": {
+        "plan": "로컬 PC 무료 설치 (GitHub 오픈소스)",
+        "price": "무료 (WanGP Community License 2.0, SaaS 재판매 제한)",
+        "region": "한국 이용 가능"
+      },
+      "source_type": "official",
+      "source_name": "GitHub 공식 릴리스 (deepbeepmeep/WanGP)",
+      "source_url": "https://github.com/deepbeepmeep/WanGP/releases",
+      "setup_md_filename": "ai-skill-install.md",
+      "setup_md": "## WanGP v24.00 (WanDini) 로컬 설치 가이드\n\n```bash\n# 1. 공식 저장소 복제\ngit clone https://github.com/deepbeepmeep/WanGP.git\ncd WanGP\n\n# 2. 의존성 설치 (가상환경 권장, GPU에 맞는 PyTorch 사전 설치 확인)\npip install -r requirements.txt\n\n# 3. 로컬 웹 UI 실행 (실행 후 내장 WanDini 편집기 탭 사용)\npython wgp.py\n```\n\n- 라이선스: WanGP Community License 2.0 (개인·상업용 이미지/영상 제작 무료, 소프트웨어 재판매 및 유료 SaaS/API 호스팅 제한)\n- 공식 릴리스: https://github.com/deepbeepmeep/WanGP/releases"
+    },
+    {
       "id": "NEWS-027-G1",
       "date": "2026-12-26",
       "content_type": "open_source",
@@ -1028,6 +1066,75 @@
     }
   ],
   "briefings": [
+    {
+      "id": "NEWS-028-B2",
+      "date": "2026-12-27",
+      "content_type": "security",
+      "category": "SECURITY",
+      "badge": "카드뉴스 · 이슈",
+      "title": "Al Jazeera 보도 (관세청 발표 인용) — 관세청 여행자 신고망 AI 해킹 의심, 86만 명 정보 유출 가능성",
+      "highlight": "86만 명 AI 해킹 의심",
+      "summary": [
+        "관세청 온라인 여행자 휴대품 신고 시스템에 AI 자동화 도구 동원 의심 해킹 발생, 약 86만 명 유출 가능성 발표",
+        "유출 의심 항목은 이름·생년월일·여권번호 앞 3자리(뒷자리 마스킹)·세관 신고 내역·동반 가족 수 등",
+        "관세청은 12월 22일 비정상 접속 차단 후 국정원·KISA 합동 점검 요청 및 대상자 개별 통지 예정"
+      ],
+      "why_it_matters": "최근 해외여행 세관 신고 이력이 있다면 관세청 공식 통지를 확인하고 사칭 스미싱 링크를 주의하세요.",
+      "access": {
+        "plan": "관세청 유출 의심 대상자 개별 통지 진행 예정",
+        "price": "무료 (국내 일반 여행자 대상 확인)",
+        "region": "한국"
+      },
+      "source_type": "reporting",
+      "source_name": "Al Jazeera 보도 (관세청 발표 인용)",
+      "source_url": "https://www.aljazeera.com/news/2026/12/25/suspected-ai-hack-compromises-data-of-860000-travellers-to-south-korea"
+    },
+    {
+      "id": "NEWS-028-B3",
+      "date": "2026-12-27",
+      "content_type": "release",
+      "category": "WORKFLOW",
+      "badge": "카드뉴스 · 이슈",
+      "title": "OpenAI 공식 발표 — 녹음 봇 눈치 없이 회의록·귓속말 질문까지, ChatGPT 'dot' 출시",
+      "highlight": "녹음 봇 없는 AI 회의록",
+      "summary": [
+        "macOS용 ChatGPT 앱(v26.1218.0+)의 AI 비서 'dot'이 별도 녹음 봇 입장 없이 Mac 오디오로 회의록·액션아이템 자동 정리",
+        "회의 중 다른 참여자 눈에 띄지 않게 dot에게 비공개 귓속말 질문으로 놓친 맥락 즉시 확인 가능",
+        "구두로 약속한 후속 업무를 추적해 초안 작성을 제안하고 결과를 ChatGPT Space에 자동 저장"
+      ],
+      "why_it_matters": "'녹음 봇이 입장했습니다' 알림 부담 없이 화상회의 정리와 실시간 맥락 확인을 동시에 해결합니다.",
+      "access": {
+        "plan": "ChatGPT Business·Enterprise macOS 앱 v26.1218.0+ (무료·Plus·Windows 미지원)",
+        "price": "Business 월 $20~$25/인 (추가 비용 없음)",
+        "region": "글로벌 출시 (한국어 전사 품질 미확인)"
+      },
+      "source_type": "official",
+      "source_name": "OpenAI 공식 발표",
+      "source_url": "https://openai.com"
+    },
+    {
+      "id": "NEWS-028",
+      "date": "2026-12-27",
+      "content_type": "open_source",
+      "category": "AI 이슈",
+      "badge": "Tier 2 · 이슈",
+      "title": "AI 영상, 구도 고치려 또 다시 뽑아요? 엔비디아 무료 3D 코드 오픈소스 & 토큰 69% 절감 스킬",
+      "highlight": "또 다시 뽑으셨죠?",
+      "summary": [
+        "블렌더 3D 코드로 직접 수정되는 4K 영상",
+        "nano-skill로 토큰 69% · 비용 53% 절감",
+        "클로드·커서·제미나이 무료 오픈소스 적용"
+      ],
+      "why_it_matters": "수정 불가능한 기존 AI 영상 대신 블렌더 3D 코드로 씬을 생성해 직접 편집하고, 클로드·커서·제미나이에 nano-skill을 설치해 AI 코딩 토큰과 API 비용을 절감하기",
+      "access": {
+        "plan": "GitHub 오픈소스 (Claude Code·Cursor·Codex·Gemini CLI 스킬 지원)",
+        "price": "무료 (Apache 2.0 오픈소스, 외부 LLM API·GPU 컴퓨트 비용 별도)",
+        "region": "한국 이용 가능"
+      },
+      "source_type": "official",
+      "source_name": "S2",
+      "source_url": "https://github.com/NVlabs/nanolize"
+    },
     {
       "id": "NEWS-027-B2",
       "date": "2026-12-26",
