@@ -12,6 +12,44 @@
   },
   "guides": [
     {
+      "id": "NEWS-029-G3",
+      "date": "2026-12-28",
+      "content_type": "open_source",
+      "category": "무료 AI 툴",
+      "badge": "실전 사용법 · 자동설치",
+      "title": "GitHub 4만+ ★ — PDF로 만드는 무료 AI 과외 교실",
+      "highlight": "무료 AI 과외",
+      "one_liner": "전공 자료나 자격증 PDF를 혼자 읽기 지루할 때, 내 PC에서 무료로 몰입형 AI 강의실과 복습 영상을 바로 만들 수 있어요.",
+      "how_to": [
+        "GitHub에서 THU-MAIC/OpenMAIC 저장소를 클론하고 pnpm install로 의존성을 설치한다",
+        ".env.local에 PostgreSQL 주소와 LLM API 키(또는 무료 Ollama)를 입력하고 openmaic.yml을 설정한다",
+        "pnpm dev 또는 docker compose up --build로 실행 후 localhost:3000에 PDF를 올려 AI 교실을 생성한다"
+      ],
+      "use_cases": [
+        "전공 자료나 자격증 PDF를 혼자 읽기 지루할 때, 내 PC에서 무료로 몰입형 AI 강의실과 복습 영상을 바로 만들 수 있어요."
+      ],
+      "workflow": {
+        "input": "전공·자격증 PDF 파일, 슬라이드 또는 학습 주제 한 줄",
+        "output": "AI 선생님 음성 강의·AI 반 친구 토론·인터랙티브 퀴즈 및 PPTX/HTML/MP4 복습 파일",
+        "steps": [
+          "GitHub에서 THU-MAIC/OpenMAIC 저장소를 클론하고 pnpm install로 의존성을 설치한다",
+          ".env.local에 PostgreSQL 주소와 LLM API 키(또는 무료 Ollama)를 입력하고 openmaic.yml을 설정한다",
+          "pnpm dev 또는 docker compose up --build로 실행 후 localhost:3000에 PDF를 올려 AI 교실을 생성한다"
+        ],
+        "tool": "OpenMAIC v1.7.1 (Node.js 22+ / Docker + LLM API 또는 로컬 Ollama)"
+      },
+      "access": {
+        "plan": "로컬 PC·서버 설치형 (API 키 또는 무료 Ollama 연동)",
+        "price": "무료 (MIT 오픈소스)",
+        "region": "글로벌 (한국 사용 가능)"
+      },
+      "source_type": "official",
+      "source_name": "GitHub 4만+ ★",
+      "source_url": "https://github.com/THU-MAIC/OpenMAIC",
+      "setup_md_filename": "ai-skill-install.md",
+      "setup_md": "# OpenMAIC v1.7.1 로컬 설치 가이드\n\n## 사전 준비\n- Node.js >= 22.19.0, pnpm >= 10.28.0\n- PostgreSQL (또는 Docker / Docker Compose)\n- LLM API 키 (OpenAI / Anthropic / Gemini / DeepSeek) 또는 무료 로컬 Ollama\n\n## 설치 및 설정\n```bash\ngit clone https://github.com/THU-MAIC/OpenMAIC.git\ncd OpenMAIC\npnpm install\ncp .env.example .env.local\ncp openmaic.example.yml openmaic.yml\n```\n\n## 환경 변수 설정 (`.env.local`)\n```env\nDATABASE_URL=\"postgresql://user:password@127.0.0.1:5432/openmaic\"\nOPENAI_API_KEY=\"sk-...\"\n```\n\n## 실행\n```bash\n# 소스 직접 실행\npnpm dev\n\n# 또는 Docker Compose 일괄 실행 (PostgreSQL 포함)\ndocker compose up --build\n```\n브라우저에서 `http://localhost:3000` 접속 후 PDF 또는 학습 주제를 입력하면 AI 교실이 생성됩니다."
+    },
+    {
       "id": "NEWS-028-G1",
       "date": "2026-12-27",
       "content_type": "open_source",
@@ -1066,6 +1104,75 @@
     }
   ],
   "briefings": [
+    {
+      "id": "NEWS-029-B1",
+      "date": "2026-12-28",
+      "content_type": "research",
+      "category": "AI 연구",
+      "badge": "카드뉴스 · 이슈",
+      "title": "OpenAI GitHub — OpenAI, 100만 달러 수학 난제 도전",
+      "highlight": "100만 달러",
+      "summary": [
+        "OpenAI가 공식 GitHub(openai/math)에 8편·총 2,478쪽 사전논문과 Lean 컴퓨터 검증 코드를 병합 공개했어요.",
+        "상금 100만 달러가 걸린 7대 밀레니엄 난제 '버치-스위너턴다이어(BSD) 추측'의 일반화된 완전 증명을 주장했습니다.",
+        "다만 수학계 공식 동료 심사는 아직 진행 중이며, 클레이수학연구소 공식 기준으로는 여전히 미해결 상태입니다."
+      ],
+      "why_it_matters": "AI가 코딩을 넘어 인류 최고 난이도의 수학 증명과 자동 검증 영역까지 정면 도전하는 상징적 흐름이에요.",
+      "access": {
+        "plan": "GitHub 공개 열람 (동료 심사 미완료)",
+        "price": "무료",
+        "region": "글로벌 (한국 포함)"
+      },
+      "source_type": "official",
+      "source_name": "OpenAI GitHub",
+      "source_url": "https://github.com/openai/math"
+    },
+    {
+      "id": "NEWS-029-B2",
+      "date": "2026-12-28",
+      "content_type": "security",
+      "category": "AI 보안",
+      "badge": "카드뉴스 · 이슈",
+      "title": "TechCrunch — 딥페이크 화상회의로 4억 달러 탈취",
+      "highlight": "딥페이크",
+      "summary": [
+        "FBI·WSJ 조사 결과 북한 연계 'FaceStealer'가 전 세계 1,400명 이상을 표적으로 4억 달러 이상을 탈취했어요.",
+        "공격 전 단계에 ChatGPT·Gemini·Claude·Grok 등 주요 AI를 악성코드 작성과 문서 분석에 악용했습니다.",
+        "가짜 화상회의로 웹캠을 녹화한 뒤, 지인 얼굴을 사칭한 딥페이크 영상통화로 동료까지 연쇄 감염시켰어요."
+      ],
+      "why_it_matters": "지인 얼굴이 보이는 화상회의라도 링크 클릭이나 프로그램 설치 요청이 오면 반드시 별도 채널로 교차 확인해야 해요.",
+      "access": {
+        "plan": "보도 기사 열람 (보안 사례 분석)",
+        "price": "무료",
+        "region": "글로벌"
+      },
+      "source_type": "reporting",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-powered-by-ai-and-social-engineering/"
+    },
+    {
+      "id": "NEWS-029",
+      "date": "2026-12-28",
+      "content_type": "demo",
+      "category": "AI 이슈",
+      "badge": "Tier 2 · 이슈",
+      "title": "손잡이 없이 에스컬레이터 혼자 타고 손인사까지 하는 로봇 공개 (EngineAI · AWKN)",
+      "highlight": "자율 탑승",
+      "summary": [
+        "원격·손잡이 없이 상·하행 자율 탑승",
+        "AWKN 발판 예측 + 10만 시간 학습",
+        "시연 데모 단계 (판매·가격 미확인)"
+      ],
+      "why_it_matters": "로봇이 고정된 계단을 넘어 움직이는 에스컬레이터까지 혼자 타는 기술이 어디까지 왔는지 1분 만에 확인한다.",
+      "access": {
+        "plan": "미확인 (일반 소비자 판매 미정)",
+        "price": "미확인 (연구·기업 시연 데모)",
+        "region": "중국 기업 공개 데모 (한국 출시 미확인)"
+      },
+      "source_type": "reporting",
+      "source_name": "S2",
+      "source_url": "https://pandaily.com/engineai-says-its-robots-can-ride-escalators-autonomously-using-awkn/"
+    },
     {
       "id": "NEWS-028-B2",
       "date": "2026-12-27",
