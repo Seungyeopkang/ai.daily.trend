@@ -12,6 +12,44 @@
   },
   "guides": [
     {
+      "id": "NEWS-030-G3",
+      "date": "2026-12-29",
+      "content_type": "open_source",
+      "category": "OPEN SOURCE",
+      "badge": "실전 사용법 · 자동설치",
+      "title": "GitHub 공식 저장소 — 폰으로 PC AI 직결",
+      "highlight": "와이파이 QR 직결",
+      "one_liner": "외부 클라우드 서버에 내 PC 권한을 맡기지 않고도, 집·사무실 와이파이 안에서 폰으로 AI 비서 작업을 안전하게 지휘할 수 있어요.",
+      "how_to": [
+        "PC와 스마트폰을 같은 로컬 와이파이(LAN) 네트워크에 연결",
+        "DSH Go 앱에서 암호화 QR 스캔 또는 SSH로 PC AI 에이전트와 직접 페어링",
+        "모바일 UI에서 작업 지시 후 승인 대기열로 중요 명령만 안전하게 최종 허가"
+      ],
+      "use_cases": [
+        "외부 클라우드 서버에 내 PC 권한을 맡기지 않고도, 집·사무실 와이파이 안에서 폰으로 AI 비서 작업을 안전하게 지휘할 수 있어요."
+      ],
+      "workflow": {
+        "input": "스마트폰에서의 자연어 작업 지시 및 위험 셸 명령 승인/거부 선택",
+        "output": "외부 클라우드 경유 없이 로컬 PC AI 에이전트(Claude Code·Codex 등) 작업 실행 결과",
+        "steps": [
+          "PC와 스마트폰을 같은 로컬 와이파이(LAN) 네트워크에 연결",
+          "DSH Go 앱에서 암호화 QR 스캔 또는 SSH로 PC AI 에이전트와 직접 페어링",
+          "모바일 UI에서 작업 지시 후 승인 대기열로 중요 명령만 안전하게 최종 허가"
+        ],
+        "tool": "DSH Go (Flutter 오픈소스 클라이언트 + Claude Code/Codex/DeepSeek Harness)"
+      },
+      "access": {
+        "plan": "오픈소스 자체 설치 (연동 모델 API 비용은 사용자 제공자 기준)",
+        "price": "무료 (코어 AGPL-3.0, SDK·예제 MIT)",
+        "region": "글로벌·한국 이용 가능"
+      },
+      "source_type": "official",
+      "source_name": "GitHub 공식 저장소",
+      "source_url": "https://github.com/ccch1mneyyy/dsh-Go",
+      "setup_md_filename": "ai-skill-install.md",
+      "setup_md": "# DSH Go (LAN QR 모바일↔PC AI 에이전트 직결) 빠른 시작\n\n## 1. 저장소 클론 및 확인\n```bash\ngit clone https://github.com/ccch1mneyyy/dsh-Go.git\ncd dsh-Go\n```\n\n## 2. PC 호스트 실행 및 LAN QR 페어링\n- PC와 스마트폰(iOS·Android·HarmonyOS)을 동일한 로컬 와이파이(LAN)에 연결합니다.\n- 저장소 README 안내에 따라 로컬 호스트와 Flutter 모바일 클라이언트를 빌드·실행한 뒤, PC 화면의 암호화 QR 코드를 스캔하거나 SSH로 직접 연결합니다.\n- Claude Code, Codex, DeepSeek Harness 작업 지시 후 셸 명령 승인 대기열에서 안전하게 실행을 허가합니다."
+    },
+    {
       "id": "NEWS-029-G3",
       "date": "2026-12-28",
       "content_type": "open_source",
@@ -1104,6 +1142,75 @@
     }
   ],
   "briefings": [
+    {
+      "id": "NEWS-030-B1",
+      "date": "2026-12-29",
+      "content_type": "security",
+      "category": "SECURITY",
+      "badge": "카드뉴스 · 이슈",
+      "title": "Gizmodo 보도 — 클로드 숨김 모듈 삭제",
+      "highlight": "전면 제거",
+      "summary": [
+        "Windows·macOS 클로드 데스크톱 내부에서 숨겨진 암호화 모듈 'umber-finch.bin' 발견",
+        "백신 상태·TCP 포트·가상머신 여부·5초간 마우스/키보드 입력 등 150여 개 항목 점검 논란",
+        "Anthropic은 어뷰징 방지 테스트였다고 해명하고 v20.3155.2 업데이트에서 모듈 전면 제거"
+      ],
+      "why_it_matters": "PC에 클로드 데스크톱을 설치해 두고 계신다면 지금 바로 v20.3155.2 이상 최신 버전으로 업데이트해 두시는 게 안전해요.",
+      "access": {
+        "plan": "Claude Desktop 앱 사용자 대상 업데이트 (무료·유료 플랜별 세부 차이 미확인)",
+        "price": "무료 업데이트 (v20.3155.2)",
+        "region": "글로벌 (한국 내 배포 시점 세부사항 미확인)"
+      },
+      "source_type": "reporting",
+      "source_name": "Gizmodo 보도",
+      "source_url": "https://gizmodo.com/anthropic-pulls-hidden-spyware-module-from-claude-desktop-after-backlash-2000857174"
+    },
+    {
+      "id": "NEWS-030-B2",
+      "date": "2026-12-29",
+      "content_type": "demo",
+      "category": "ROBOTICS",
+      "badge": "카드뉴스 · 이슈",
+      "title": "1X 공식 X 발표 — 휴머노이드 5분 질주",
+      "highlight": "5분 무편집 질주",
+      "summary": [
+        "OpenAI 투자 로봇 기업 1X, 휴머노이드 'NEO'의 유타 소금 사막 질주 영상 공개",
+        "5분 4초 동안 컷 편집·안전줄·보조 인력 없이 야외 험지를 연속으로 달리는 모습 시연",
+        "실내 시연을 넘어 폭염과 미끄러운 지형에서도 안정적인 주행 보법을 유지하는 수준에 도달"
+      ],
+      "why_it_matters": "이제 휴머노이드 로봇이 실험실 안전줄을 벗어나 뜨거운 사막에서도 5분 넘게 스스로 달리는 단계까지 올라왔어요.",
+      "access": {
+        "plan": "X 공식 계정 무료 시청 (NEO 소비자 판매 플랜 미확인)",
+        "price": "영상 무료 시청 (로봇 소비자 가격 미확인)",
+        "region": "글로벌 시청 가능 (NEO 한국 출시 여부 미확인)"
+      },
+      "source_type": "official",
+      "source_name": "1X 공식 X 발표",
+      "source_url": "https://x.com/1x_tech/status/2137579347502346581"
+    },
+    {
+      "id": "NEWS-030",
+      "date": "2026-12-29",
+      "content_type": "open_source",
+      "category": "AI 이슈",
+      "badge": "Tier 4 · 이슈",
+      "title": "블렌더 없이 말 한 줄로 3D 분해 모형 무료 제작 (zoomin)",
+      "highlight": "3D 모형",
+      "summary": [
+        "MIT 무료 오픈소스, 개인·상업용 가능",
+        "코드 자동 검증으로 충돌·부유 방지",
+        "오프라인 단일 HTML로 회전·분해·확대"
+      ],
+      "why_it_matters": "블렌더나 코딩 없이 말 한 줄로 인체·기계·우주 작동 원리를 직접 회전하고 분해해 보는 오프라인 3D HTML 모형 무료 제작",
+      "access": {
+        "plan": "무료 (연동 AI 에이전트 Claude Code·Codex·Antigravity 별도 필요)",
+        "price": "무료 (MIT 오픈소스, 개인·상업용 모두 가능)",
+        "region": "글로벌·한국 이용 가능"
+      },
+      "source_type": "official",
+      "source_name": "S4",
+      "source_url": "https://github.com/qualixar/zoomin"
+    },
     {
       "id": "NEWS-029-B1",
       "date": "2026-12-28",
