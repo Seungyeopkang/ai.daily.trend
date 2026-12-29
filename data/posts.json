@@ -12,6 +12,44 @@
   },
   "guides": [
     {
+      "id": "NEWS-031-G3",
+      "date": "2026-12-30",
+      "content_type": "open_source",
+      "category": "무료 로컬 AI 툴",
+      "badge": "실전 사용법 · 자동설치",
+      "title": "GitHub (simeronAI/marlin) — 노트북서 24B 이기는 2.6GB 무료 AI 'Marlin-4B'",
+      "highlight": "2.6GB 공짜 AI",
+      "one_liner": "매달 유료 구독 없이도 내 노트북에서 Ollama 명령어 한 줄로 24B급 성능을 넘는 초고속 개인 AI 비서를 무료로 돌릴 수 있습니다.",
+      "how_to": [
+        "Ollama 설치 (또는 HF Spaces 웹 데모 페이지 접속)",
+        "터미널에서 `ollama run hf.co/SimeronAI/Marlin-4B --hidethinking` 실행",
+        "문서 요약·초안 작성·질문 등 오프라인 무료 활용"
+      ],
+      "use_cases": [
+        "매달 유료 구독 없이도 내 노트북에서 Ollama 명령어 한 줄로 24B급 성능을 넘는 초고속 개인 AI 비서를 무료로 돌릴 수 있습니다."
+      ],
+      "workflow": {
+        "input": "일반 노트북/맥북 터미널에 Ollama 명령어 1줄 입력 또는 웹 데모 접속",
+        "output": "인터넷·구독료 없이 초당 최대 114토큰 속도로 즉각 응답하는 개인 로컬 AI 비서",
+        "steps": [
+          "Ollama 설치 (또는 HF Spaces 웹 데모 페이지 접속)",
+          "터미널에서 `ollama run hf.co/SimeronAI/Marlin-4B --hidethinking` 실행",
+          "문서 요약·초안 작성·질문 등 오프라인 무료 활용"
+        ],
+        "tool": "SimeronAI Marlin-4B + Ollama"
+      },
+      "access": {
+        "plan": "완전 무료 오픈소스 (Apache-2.0) / Ollama 로컬 실행 및 HF Spaces 브라우저 데모 제공",
+        "price": "무료 (API 비용 0원)",
+        "region": "글로벌 · 한국 제한 없음"
+      },
+      "source_type": "official",
+      "source_name": "GitHub (simeronAI/marlin)",
+      "source_url": "https://github.com/simeronAI/marlin",
+      "setup_md_filename": "ai-skill-install.md",
+      "setup_md": "### Marlin-4B 로컬 무료 설치 & 실행 가이드\n\n1. **Ollama 설치** (macOS / Windows / Linux): https://ollama.com\n2. **터미널에서 한 줄 실행** (2.6GB 자동 다운로드 후 바로 대화 시작):\n```bash\nollama run hf.co/SimeronAI/Marlin-4B --hidethinking\n```\n3. **설치 없이 브라우저에서 바로 체험**:\n- Hugging Face Spaces 데모: https://huggingface.co/spaces/SimeronAI/Marlin-4B-Demo\n- GitHub 소스코드: https://github.com/simeronAI/marlin\n"
+    },
+    {
       "id": "NEWS-030-G3",
       "date": "2026-12-29",
       "content_type": "open_source",
@@ -1142,6 +1180,75 @@
     }
   ],
   "briefings": [
+    {
+      "id": "NEWS-031-B1",
+      "date": "2026-12-30",
+      "content_type": "security",
+      "category": "빅테크 보안 이슈",
+      "badge": "카드뉴스 · 이슈",
+      "title": "Google 공식 블로그 — 구글 제미나이 4 모델 코드 유출 공지",
+      "highlight": "제미나이4 유출",
+      "summary": [
+        "12월 24~25일 독립형 클라우드 테스트 환경 해킹 침투 발생",
+        "탈취한 직원 계정 인증 정보로 'Gemini 4 Hydrogen·Carbon' 모델 코드 사본 유출",
+        "구글 공식 확인: 접근 즉시 차단, 고객·일반 사용자·학습 데이터 및 차세대 미공개 모델 피해 없음"
+      ],
+      "why_it_matters": "내 제미나이 계정·대화 기록은 안전하지만, 빅테크 내부 AI 모델 코드 보안 경쟁이 얼마나 치열해졌는지 보여주는 사건입니다.",
+      "access": {
+        "plan": "구글 공식 보안 블로그 및 SEC Form 8-K 무료 열람 가능",
+        "price": "무료 열람",
+        "region": "글로벌 (일반 사용자·고객·학습 데이터 유출 없음 공식 확인)"
+      },
+      "source_type": "official",
+      "source_name": "Google 공식 블로그",
+      "source_url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+    },
+    {
+      "id": "NEWS-031-B2",
+      "date": "2026-12-30",
+      "content_type": "research",
+      "category": "직장인 AI 트렌드",
+      "badge": "카드뉴스 · 이슈",
+      "title": "조선일보 · Blind AI — 구글·메타 직원도 쓰는 1위 AI는 클로드",
+      "highlight": "클로드 1위",
+      "summary": [
+        "미국 AI 기업 직원 긍정 언급: 클로드 2,324건으로 2~7위 합산(1,765건) 압도",
+        "구글·메타 직원들조차 자사 모델(제미나이·라마) 대신 클로드를 1위로 꼽아",
+        "한국 IT 기업(네카라·삼성·LG·통신사) 직원 조사에서도 클로드 42%(649건)로 챗GPT(363)·제미나이(292) 제치고 1위"
+      ],
+      "why_it_matters": "유료 AI 구독 하나만 고민 중이라면, 한·미 현직 IT 실무자들이 실제 업무에서 가장 높게 평가한 클로드를 비교 후보 1순위로 살펴볼 만합니다.",
+      "access": {
+        "plan": "조선일보 영문판 기사 무료 열람 가능 (블라인드 Blind AI 커뮤니티 분석 기반)",
+        "price": "무료 열람",
+        "region": "한·미 직장인 대상 조사"
+      },
+      "source_type": "reporting",
+      "source_name": "조선일보 · Blind AI",
+      "source_url": "https://www.chosun.com/english/industry-en/2026/12/29/TWW44OMM6VDYZPTIEDLD443VGI/"
+    },
+    {
+      "id": "NEWS-031",
+      "date": "2026-12-30",
+      "content_type": "release",
+      "category": "AI 이슈",
+      "badge": "Tier 2 · 이슈",
+      "title": "키 174cm·최대 103자유도 'AI 아이돌' 휴머노이드 NORA 공개 — 0.2초 표정에 피아노까지",
+      "highlight": "AI 아이돌",
+      "summary": [
+        "키 174cm · 49kg · 최대 103자유도 실물 휴머노이드",
+        "0.2초 이내 30종+ 미세 표정 · 대화 기억 지원",
+        "피아노·30여 종 댄스 시연 · 2027년 상용화 예정"
+      ],
+      "why_it_matters": "화면 속 가상 아이돌을 넘어 실제 무대·테마파크·매장에서 사람과 눈을 맞추며 공연·접객할 실물 AI 휴머노이드의 현재 기술 수준과 2027년 상용화 흐름을 미리 확인하기",
+      "access": {
+        "plan": "콘셉트 데모 공개 및 브랜드 협업 문의 접수 중 (2027년 상용화 예정)",
+        "price": "미공개 (상용화 시점 미정)",
+        "region": "중국 주하이 창롱 우주선 공원 오프라인 첫 공개 (한국 출시 여부 미확인)"
+      },
+      "source_type": "official",
+      "source_name": "S2",
+      "source_url": "https://www.agibot.com/news/newsroom/agibot-unveils-nora-an-advanced-ai-powered-hyper-vb4epx"
+    },
     {
       "id": "NEWS-030-B1",
       "date": "2026-12-29",
