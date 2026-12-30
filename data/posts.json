@@ -12,6 +12,44 @@
   },
   "guides": [
     {
+      "id": "NEWS-032-G2",
+      "date": "2026-12-31",
+      "content_type": "open_source",
+      "category": "OPEN-SOURCE SKILL",
+      "badge": "실전 사용법 · 자동설치",
+      "title": "GitHub 공식 저장소 (17만+ ★) — 촌스러운 AI 웹사이트를 프로급으로 바꾸는 무료 스킬",
+      "highlight": "17만 스타 무료 스킬",
+      "one_liner": "바이브 코딩으로 랜딩페이지나 포트폴리오를 만들 때 명령어 한 줄만 추가하면 디자인 완성도가 눈에 띄게 달라집니다.",
+      "how_to": [
+        "터미널에서 `npm install -g ui-ux-pro-max-cli@latest` 실행",
+        "작업 폴더에서 `uipro init --ai claude` 또는 `--ai cursor`로 스킬 연결",
+        "AI 코딩 툴에 원하는 페이지 주제와 분위기 입력 후 자동 디자인 규칙 적용 확인"
+      ],
+      "use_cases": [
+        "바이브 코딩으로 랜딩페이지나 포트폴리오를 만들 때 명령어 한 줄만 추가하면 디자인 완성도가 눈에 띄게 달라집니다."
+      ],
+      "workflow": {
+        "input": "만들고 싶은 웹·앱 서비스 설명 한 줄 (예: 2030 직장인용 포트폴리오·쇼핑몰 랜딩페이지)",
+        "output": "컬러 팔레트·폰트 조합·반응형 레이아웃이 정돈된 프로급 UI 코드",
+        "steps": [
+          "터미널에서 `npm install -g ui-ux-pro-max-cli@latest` 실행",
+          "작업 폴더에서 `uipro init --ai claude` 또는 `--ai cursor`로 스킬 연결",
+          "AI 코딩 툴에 원하는 페이지 주제와 분위기 입력 후 자동 디자인 규칙 적용 확인"
+        ],
+        "tool": "UI/UX Pro Max Skill + Claude Code / Cursor"
+      },
+      "access": {
+        "plan": "MIT 라이선스 무료 오픈소스 CLI 스킬 (Claude Code·Cursor·Codex·Gemini CLI 연동 무료)",
+        "price": "무료 (연동하는 AI 코딩 툴 자체 구독/API 비용은 사용자 계정 기준)",
+        "region": "글로벌 npm·GitHub 배포 (한국 사용 가능, 지역 제한 미확인)"
+      },
+      "source_type": "official",
+      "source_name": "GitHub 공식 저장소 (17만+ ★)",
+      "source_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "setup_md_filename": "ai-skill-install.md",
+      "setup_md": "## UI/UX Pro Max Skill 빠른 설치 (Claude Code · Cursor)\n\n```bash\n# 1. 공식 CLI 전역 설치\nnpm install -g ui-ux-pro-max-cli@latest\n\n# 2. 프로젝트 폴더에서 사용 중인 AI 코딩 툴에 초기화\nuipro init --ai claude\n# Cursor 사용 시:\n# uipro init --ai cursor\n```\n\n### npx로 설치 없이 바로 실행\n```bash\nnpx ui-ux-pro-max-cli init --ai claude\n```\n\n### 프롬프트 활용 예시\n> \"방금 설치한 UI/UX Pro Max 디자인 규칙을 참고해서, 2030 직장인용 무료 가계부 랜딩페이지를 벤토 그리드 스타일로 설계하고 코드로 구현해 줘.\""
+    },
+    {
       "id": "NEWS-031-G3",
       "date": "2026-12-30",
       "content_type": "open_source",
@@ -1180,6 +1218,75 @@
     }
   ],
   "briefings": [
+    {
+      "id": "NEWS-032-B1",
+      "date": "2026-12-31",
+      "content_type": "release",
+      "category": "4D WORLD MODEL",
+      "badge": "카드뉴스 · 이슈",
+      "title": "ByteDance Seed 공식 페이지 — 마우스로 시간 정지·궤적 조종하는 4D AI 세계",
+      "highlight": "4D 월드 모델",
+      "summary": [
+        "사진·스케치·3D 레이아웃을 입력하면 중력·관성·충돌과 공간 기억을 갖춘 4D 가상 세계를 생성합니다.",
+        "마우스로 달걀 궤적을 그리면 고양이 시선·발 반응까지 추론하고, 시간 정지(불릿 타임)와 키보드 이동을 지원합니다.",
+        "배경음·효과음·대사까지 화면에 맞춰 실시간 동시 생성하며, 로봇 강화학습 시뮬레이터로도 활용 가능합니다."
+      ],
+      "why_it_matters": "영상을 한 번 뽑고 끝나는 시대를 넘어, 게임처럼 직접 들어가 사물과 시간을 조종하는 4D 월드 모델 경쟁이 본격화됐습니다.",
+      "access": {
+        "plan": "기업 파트너·선정 협력사 대상 초대 전용(Invite-only) 프리뷰 및 공식 대기자 명단(Waitlist) 신청 운영",
+        "price": "미확인 (일반 유료·무료 요금제 미공개)",
+        "region": "미확인 (한국 정식 출시 여부 미확인)"
+      },
+      "source_type": "official",
+      "source_name": "ByteDance Seed 공식 페이지",
+      "source_url": "https://seed.bytedance.com/seedworld"
+    },
+    {
+      "id": "NEWS-032-B3",
+      "date": "2026-12-31",
+      "content_type": "update",
+      "category": "HUMANOID ROBOT",
+      "badge": "카드뉴스 · 이슈",
+      "title": "1X Technologies 공식 발표 — 원격 인간 조종 없앤 가정용 로봇 NEO 첫 배송",
+      "highlight": "원격 조종 완전 폐기",
+      "summary": [
+        "1X가 가정용 휴머노이드 로봇 'NEO'의 첫 물량을 샌프란시스코 베이 지역 초기 사용자에게 배송하기 시작했습니다.",
+        "집안일 중 원격 인간 오퍼레이터가 개입하던 'Expert Mode'를 사생활 보호와 자율 전환을 위해 핵심 제품에서 완전 폐기했습니다.",
+        "로봇 머리 내부의 NVIDIA Thor 칩에서 자체 1X World Model과 내비게이션을 100% 온보드로 실행합니다."
+      ],
+      "why_it_matters": "'뒤에서 사람이 조종하는 것 아니냐'는 의심과 사생활 우려를 덜고, 로봇 자체 온보드 AI만으로 작동하는 가정용 휴머노이드 배송이 시작됐습니다.",
+      "access": {
+        "plan": "미국 샌프란시스코 베이 지역 Friends & Family 초기 배송 시작, 승인 개발자용 2027년 예정",
+        "price": "미확인 (일반 소비자 판매가·구독료 미공개)",
+        "region": "미국 샌프란시스코 베이 지역 한정 초기 배송 (한국 출시 여부 미확인)"
+      },
+      "source_type": "official",
+      "source_name": "1X Technologies 공식 발표",
+      "source_url": "https://www.1x.tech/discover/2026-update"
+    },
+    {
+      "id": "NEWS-032",
+      "date": "2026-12-31",
+      "content_type": "open_source",
+      "category": "AI 이슈",
+      "badge": "Tier 4 · 이슈",
+      "title": "구독료 0원, 말만 하면 내 PC 대신 클릭해 주는 4.4만 스타 무료 AI 비서 (Freefall v0.6.0)",
+      "highlight": "구독료 0원",
+      "summary": [
+        "MIT 무료 오픈소스, 말로 PC 화면 자동 조작",
+        "비번 자동 가림·드라이런·10초 승인·Esc 중단",
+        "오프라인 데모 0원, 로컬 Ollama·외부 API 지원"
+      ],
+      "why_it_matters": "코딩 없이 말로 지시하면 AI가 내 PC 화면을 보고 브라우저 클릭·파일 정리·앱 조작을 안전하게 대신 처리하게 하기",
+      "access": {
+        "plan": "MIT 라이선스 무료 오픈소스 (로컬 Ollama·LM Studio·vLLM 또는 개인 OpenAI·Claude·Gemini API 키 연동, API 키 없는 오프라인 데모 모드 포함)",
+        "price": "무료 (앱·오프라인 데모 0원, 외부 클라우드 LLM 연동 시 개인 API 비용 발생)",
+        "region": "글로벌 GitHub 배포 (한국 다운로드 가능, 별도 지역 제한 미확인)"
+      },
+      "source_type": "official",
+      "source_name": "S4",
+      "source_url": "https://github.com/walidboulanouar/freefall"
+    },
     {
       "id": "NEWS-031-B1",
       "date": "2026-12-30",
