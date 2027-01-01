@@ -12,6 +12,44 @@
   },
   "guides": [
     {
+      "id": "NEWS-034-G1",
+      "date": "2027-01-02",
+      "content_type": "open_source",
+      "category": "OPEN SOURCE",
+      "badge": "실전 사용법 · 자동설치",
+      "title": "GitHub · OpenBMB — 7.58GB 램 로컬 AI 비서 MiniCPM-o 5.5",
+      "highlight": "7.58GB",
+      "one_liner": "비싼 월 구독이나 클라우드 API 없이도 내 맥북·아이패드에서 화면과 카메라를 보며 실시간 대화하는 오픈소스 라이브 AI 시대가 열렸습니다.",
+      "how_to": [
+        "GitHub에서 OpenBMB/MiniCPM-o 저장소와 데모 코드를 내려받습니다.",
+        "Python 3.10 환경에 의존성을 설치하고 openbmb/MiniCPM-o-5_5 모델을 불러옵니다.",
+        "로컬 웹 데모를 실행해 화면·카메라 권한을 허용하고 말로 실시간 작업을 지시합니다."
+      ],
+      "use_cases": [
+        "비싼 월 구독이나 클라우드 API 없이도 내 맥북·아이패드에서 화면과 카메라를 보며 실시간 대화하는 오픈소스 라이브 AI 시대가 열렸습니다."
+      ],
+      "workflow": {
+        "input": "PC 화면 공유 또는 웹캠 영상 + 실시간 음성 지시",
+        "output": "지연 없는 실시간 음성 답변 및 자율 도구 실행 결과",
+        "steps": [
+          "GitHub에서 OpenBMB/MiniCPM-o 저장소와 데모 코드를 내려받습니다.",
+          "Python 3.10 환경에 의존성을 설치하고 openbmb/MiniCPM-o-5_5 모델을 불러옵니다.",
+          "로컬 웹 데모를 실행해 화면·카메라 권한을 허용하고 말로 실시간 작업을 지시합니다."
+        ],
+        "tool": "OpenBMB MiniCPM-o 5.5 (Apache 2.0 로컬 오픈소스)"
+      },
+      "access": {
+        "plan": "완전 무료 오픈소스(Apache 2.0) / 로컬 실행(LES 2.0 적용 시 최소 7.58GiB RAM)",
+        "price": "무료 (API 비용 0원)",
+        "region": "글로벌(한국 제한 없이 로컬 설치·구동 가능)"
+      },
+      "source_type": "official",
+      "source_name": "GitHub · OpenBMB",
+      "source_url": "https://github.com/OpenBMB/MiniCPM-o",
+      "setup_md_filename": "ai-skill-install.md",
+      "setup_md": "## MiniCPM-o 5.5 로컬 설치 가이드 (Apache 2.0 무료)\n\n```bash\n# 1. 공식 저장소 클론 및 이동\ngit clone https://github.com/OpenBMB/MiniCPM-o.git\ncd MiniCPM-o\n\n# 2. 가상환경 생성 및 필수 패키지 설치\nconda create -n minicpmo python=3.10 -y\nconda activate minicpmo\npip install -r requirements.txt\n\n# 3. Hugging Face 모델 가중치 확인 및 웹 데모 실행\n# 공식 모델: openbmb/MiniCPM-o-5_5 (LES 2.0 양자화 적용 시 최소 7.58GiB RAM)\ngit clone https://github.com/OpenBMB/MiniCPM-o-Demo.git\n```\n\n### 활용 팁\n- 웹캠 또는 PC 화면 공유를 켠 상태에서 음성으로 실시간 질문하면, 답변 도중 끼어들어 지시를 수정할 수 있습니다.\n- 클라우드 API 키 없이 로컬 PC·맥북·M4 아이패드 환경에서 무료로 테스트해 보세요."
+    },
+    {
       "id": "NEWS-033-G3",
       "date": "2027-01-01",
       "content_type": "open_source",
@@ -1256,6 +1294,75 @@
     }
   ],
   "briefings": [
+    {
+      "id": "NEWS-034-B2",
+      "date": "2027-01-02",
+      "content_type": "security",
+      "category": "AI SECURITY",
+      "badge": "카드뉴스 · 이슈",
+      "title": "Anthropic 공식 공지 — 클로드 대화 제목 2.5년 외부 전송 사과",
+      "highlight": "대화 제목",
+      "summary": [
+        "앤트로픽 엔지니어링 총괄이 2024년 6월~2026년 12월 사이 발생한 프라이버시 사고 공식 사과",
+        "무료·유료 전 요금제 사용자의 대화 제목·프로젝트명·아티팩트 제목이 외부 사기 방지 업체 'Sift'로 전송",
+        "일부 모바일 앱 버전에서는 위치 정보까지 전달된 사실이 확인돼, 업무·개인정보 입력 시 제목 관리 주의 필요"
+      ],
+      "why_it_matters": "AI 서비스에 회사 기밀이나 개인 고민을 입력할 때는 본문뿐 아니라 자동 생성되는 '대화 제목'과 '프로젝트명'에도 민감 정보가 남지 않도록 점검하는 습관이 필요합니다.",
+      "access": {
+        "plan": "클로드 웹·데스크톱 전 요금제(Free, Pro, Team, Enterprise) 영향 / API·Bedrock·Vertex AI·Claude Code CLI 제외",
+        "price": "무료 및 유료 전 요금제 해당",
+        "region": "글로벌 웹·데스크톱 공통 이슈(한국 사용자 개별 포함 여부 미확인)"
+      },
+      "source_type": "official",
+      "source_name": "Anthropic 공식 공지",
+      "source_url": "https://www.anthropic.com/news/privacy-incident-sift"
+    },
+    {
+      "id": "NEWS-034-B3",
+      "date": "2027-01-02",
+      "content_type": "release",
+      "category": "ROBOTICS",
+      "badge": "카드뉴스 · 이슈",
+      "title": "Xiaomi 공식 발표 — 샤오미 로봇 20시간 상자 3,294개 접기",
+      "highlight": "20시간",
+      "summary": [
+        "샤오미가 100억+ 파라미터 범용 로봇 파운데이션 모델 'Xiaomi-Robotics-2(XR-2)' 공식 공개",
+        "베이징 전기차 슈퍼팩토리에서 휴머노이드 2대가 20시간 16분 무중단으로 부품 상자 3,294개 자율 접기 성공",
+        "단일 AI 두뇌만으로 추가 학습 없이 세탁·옷장 정리 등 가정 내 업무 포함 200종 이상 오픈월드 작업 수행"
+      ],
+      "why_it_matters": "짧은 홍보 영상을 넘어 실제 자동차 공장에서 20시간 연속 작업과 집안 정리까지 단일 두뇌로 처리하는 범용 피지컬 AI가 빠르게 현실화하고 있습니다.",
+      "access": {
+        "plan": "공식 GitHub 저장소(XiaomiRobotics/Xiaomi-Robotics-2) 공개 및 오픈소스·API 제공 계획 발표",
+        "price": "미확인 (오픈소스 공개 예정)",
+        "region": "중국 베이징 공장 시연 / 한국 출시 여부 미확인"
+      },
+      "source_type": "official",
+      "source_name": "Xiaomi 공식 발표",
+      "source_url": "https://robotics.xiaomi.com/xiaomi-robotics-2.html"
+    },
+    {
+      "id": "NEWS-034",
+      "date": "2027-01-02",
+      "content_type": "release",
+      "category": "빅테크 공식",
+      "badge": "Tier 1 · 이슈",
+      "title": "AI가 혼자 만든 3D 맨해튼, 지금 무료로 걸어보세요 (일론 머스크 Grok 5)",
+      "highlight": "3D 맨해튼",
+      "summary": [
+        "SpaceXSI 'Grok 5' 1.8조 파라미터 베타 출시",
+        "AI 에이전트 2.9만 개로 3D 맨해튼 구현",
+        "로그인 없이 브라우저에서 무료 체험 가능"
+      ],
+      "why_it_matters": "로그인 없이 브라우저에서 AI가 만든 3D 맨해튼을 걷고 택시·헬기·지하철을 타며 차세대 AI 코딩·에이전트 수준을 직접 체험한다",
+      "access": {
+        "plan": "Grok 5 모델은 Ultra 구독자 및 선정 테스터 대상 제한 베타(grok.com 신청 가능) / 3D 맨해튼 웹 데모는 누구나 무료 이용",
+        "price": "3D 맨해튼 웹 데모 무료(로그인 불필요) / Grok 5 API 입력 100만 토큰당 $1.00~$2.00(베타 50% 할인가)",
+        "region": "3D 웹 데모 글로벌 접속 가능 / Grok 5 한국 정식 지원 세부 조건 미확인"
+      },
+      "source_type": "official",
+      "source_name": "S1",
+      "source_url": "https://spacexsi.com/news/grok-5"
+    },
     {
       "id": "NEWS-033-B1",
       "date": "2027-01-01",
